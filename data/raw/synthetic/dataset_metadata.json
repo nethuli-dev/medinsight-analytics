@@ -15,7 +15,9 @@
     "appointments.csv",
     "doctor_schedules.csv",
     "payments.csv",
-    "satisfaction.csv"
+    "satisfaction.csv",
+    "capacity_audit.csv"
   ],
+  "planned_doctor_capacity_assumption": "3,200 appointments per doctor per year",
   "warning": "Do not represent these simulated records or metrics as observed hospital facts."
 }
