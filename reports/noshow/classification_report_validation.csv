@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+Completed,0.9322,0.907,0.9194,12957.0
+No Show,0.2004,0.261,0.2267,1157.0
+accuracy,0.854,0.854,0.854,0.854
+macro avg,0.5663,0.584,0.5731,14114.0
+weighted avg,0.8722,0.854,0.8626,14114.0

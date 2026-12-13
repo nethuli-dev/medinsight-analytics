@@ -1,0 +1,103 @@
+{
+  "selection": {
+    "model": "logreg_C0.1_none",
+    "family": "Logistic Regression",
+    "imbalance": "none",
+    "threshold": 0.1140493772572121,
+    "threshold_rule": "maximum F1 on the validation set",
+    "selection_metric": "validation PR-AUC with one-standard-error rule; ties -> lowest Brier",
+    "selection_details": {
+      "best_val_pr_auc_model": "logreg_C1.0_undersample",
+      "best_val_pr_auc": 0.1474507877251034,
+      "pr_auc_bootstrap_se": 0.008711982724884052,
+      "tied_within_1se": [
+        "logreg_C1.0_undersample",
+        "logreg_C0.1_none",
+        "logreg_C0.1_class_weight",
+        "logreg_C1.0_class_weight",
+        "logreg_C1.0_none",
+        "random_forest_none"
+      ],
+      "chosen": "logreg_C0.1_none",
+      "rule": "one-standard-error rule on validation PR-AUC, then lowest validation Brier score"
+    }
+  },
+  "selection_frozen_sha256": "cb870eb0533b7f135c040428185ff3ab1c6ff46177e01f6946b8523ce518bca6",
+  "validation_metrics": {
+    "n": 14114,
+    "positives": 1157,
+    "prevalence_pct": 8.2,
+    "roc_auc": 0.5940583069496077,
+    "pr_auc": 0.1467380324707267,
+    "brier": 0.07336733770285789,
+    "log_loss": 0.2747288578963077,
+    "mean_predicted_pct": 8.36,
+    "threshold": 0.114,
+    "flagged_pct": 10.68,
+    "precision": 0.20039814200398143,
+    "recall": 0.2610198789974071,
+    "f1": 0.22672672672672672,
+    "specificity": 0.9070000771783592,
+    "accuracy": 0.8540456284540173,
+    "tp": 302,
+    "fp": 1205,
+    "fn": 855,
+    "tn": 11752
+  },
+  "test_metrics": {
+    "n": 14164,
+    "positives": 1132,
+    "prevalence_pct": 7.99,
+    "roc_auc": 0.5940873728598481,
+    "pr_auc": 0.13477567506300997,
+    "brier": 0.07211028925068484,
+    "log_loss": 0.2713415945315084,
+    "mean_predicted_pct": 8.4,
+    "threshold": 0.114,
+    "flagged_pct": 10.67,
+    "precision": 0.17935142289874256,
+    "recall": 0.2393992932862191,
+    "f1": 0.20506999621642075,
+    "specificity": 0.9048496009821977,
+    "accuracy": 0.8516661959898334,
+    "tp": 271,
+    "fp": 1240,
+    "fn": 861,
+    "tn": 11792,
+    "roc_auc_ci95": [
+      0.5752992088453858,
+      0.6130868437421847
+    ],
+    "pr_auc_ci95": [
+      0.12253518870519915,
+      0.1498502462653986
+    ]
+  },
+  "test_baselines": {
+    "baseline_prior": {
+      "n": 14164,
+      "positives": 1132,
+      "prevalence_pct": 7.99,
+      "roc_auc": 0.5,
+      "pr_auc": 0.07992092629200791,
+      "brier": 0.07353751792543782,
+      "log_loss": 0.27860263724382606,
+      "mean_predicted_pct": 8.19
+    },
+    "baseline_lead_time_only": {
+      "n": 14164,
+      "positives": 1132,
+      "prevalence_pct": 7.99,
+      "roc_auc": 0.597199140956645,
+      "pr_auc": 0.13436192787426748,
+      "brier": 0.0719684216292912,
+      "log_loss": 0.27046775645409266,
+      "mean_predicted_pct": 8.2
+    }
+  },
+  "data_note": "SYNTHETIC data (Module 1 simulation). Metrics do not represent real hospital performance.",
+  "model_file_sha256": {
+    "noshow_model.joblib": "0e40fa95fe84f9b171d56d31aa2af9a4d17c01315eb3e9737879b32bb898d836",
+    "preprocessor.joblib": "24e65adcf2bd3eb0c96ff01fe81f03eae0d461d916410add5251bf656f8af6b7"
+  }
+}

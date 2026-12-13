@@ -1,0 +1,19 @@
+model,family,imbalance,n_features_in,train_rows_used,train_roc_auc,val_roc_auc,val_pr_auc,val_brier,val_log_loss,val_mean_predicted_pct,val_best_f1_threshold,val_flagged_pct_at_best_f1,val_precision_at_best_f1,val_recall_at_best_f1,val_f1_at_best_f1,train_minus_val_roc_auc
+baseline_lead_time_only,Baseline (lead time only),none,1,66331,0.5915,0.5944,0.148,0.0733,0.2741,8.19,0.1287,8.94,0.2139,0.2334,0.2232,-0.0029
+logreg_C1.0_undersample,Logistic Regression,undersample,24,10866,0.6048,0.5941,0.1475,0.2377,0.6722,48.28,0.6356,8.64,0.2172,0.229,0.223,0.0107
+logreg_C0.1_none,Logistic Regression,none,24,66331,0.6077,0.5941,0.1467,0.0734,0.2747,8.36,0.114,10.68,0.2004,0.261,0.2267,0.0137
+logreg_C0.1_class_weight,Logistic Regression,class_weight,24,66331,0.6099,0.5924,0.1464,0.2389,0.6744,48.5,0.5923,10.55,0.2015,0.2593,0.2268,0.0175
+logreg_C1.0_class_weight,Logistic Regression,class_weight,24,66331,0.61,0.5923,0.1463,0.2389,0.6745,48.49,0.5926,10.55,0.2015,0.2593,0.2268,0.0176
+logreg_C1.0_none,Logistic Regression,none,24,66331,0.6078,0.5934,0.1461,0.0734,0.2748,8.36,0.1137,10.69,0.2001,0.261,0.2266,0.0144
+random_forest_none,Random Forest,none,24,66331,0.9141,0.583,0.139,0.0737,0.2763,8.35,0.11,9.03,0.2133,0.2351,0.2237,0.3311
+hist_gradient_boosting_undersample,Gradient Boosting (HistGB),undersample,24,10866,0.6935,0.5725,0.1383,0.2415,0.6798,48.22,0.6831,6.93,0.228,0.1927,0.2089,0.1209
+hist_gradient_boosting_class_weight,Gradient Boosting (HistGB),class_weight,24,66331,0.7625,0.5809,0.1374,0.2208,0.6358,45.83,0.5991,8.74,0.2092,0.223,0.2159,0.1816
+hist_gradient_boosting_none,Gradient Boosting (HistGB),none,24,66331,0.7432,0.5805,0.1361,0.0738,0.277,8.35,0.1501,7.45,0.2284,0.2074,0.2174,0.1627
+tree_depth6_none,Decision Tree,none,24,66331,0.6048,0.5857,0.1358,0.0736,0.276,8.45,0.1534,7.33,0.2215,0.1979,0.209,0.0192
+tree_depth6_class_weight,Decision Tree,class_weight,24,66331,0.6037,0.5912,0.1356,0.2361,0.6689,48.11,0.6675,7.18,0.232,0.2031,0.2166,0.0125
+random_forest_class_weight,Random Forest,class_weight,24,66331,0.9254,0.5838,0.1349,0.1761,0.5418,39.9,0.5169,8.15,0.2226,0.2213,0.2219,0.3417
+random_forest_undersample,Random Forest,undersample,24,10866,0.7089,0.5929,0.1346,0.235,0.6636,48.29,0.5834,7.86,0.2261,0.2169,0.2214,0.116
+tree_depth4_class_weight,Decision Tree,class_weight,24,66331,0.5956,0.5927,0.1325,0.2338,0.6646,47.98,0.5931,8.69,0.2153,0.2282,0.2216,0.0029
+tree_depth4_none,Decision Tree,none,24,66331,0.5949,0.593,0.1294,0.0734,0.2747,8.19,0.1151,8.71,0.2146,0.2282,0.2212,0.0019
+tree_depth6_undersample,Decision Tree,undersample,24,10866,0.6043,0.5722,0.1238,0.2376,0.6755,47.99,0.5577,15.5,0.1559,0.2947,0.2039,0.0321
+baseline_prior,Baseline (no-skill),none,24,66331,0.5,0.5,0.082,0.0753,0.2836,8.19,0.0819,100.0,0.082,1.0,0.1515,0.0
