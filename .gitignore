@@ -17,12 +17,15 @@ notebooks/*_backup.ipynb
 .env.*
 !.env.example
 
-# Generated datasets and raw source data
+# Raw data: only the synthetic and real source folders are tracked.
+# Anything else under data/raw/ (for example local backups) stays ignored.
 data/raw/*
-!data/raw/.gitkeep
+!data/raw/synthetic/
+!data/raw/real/
+data/raw/synthetic_backup_*/
 
-data/processed/*
-!data/processed/.gitkeep
+# Processed data is generated locally by the notebooks and pipelines.
+data/processed/
 
 # Operating system and editor files
 .DS_Store

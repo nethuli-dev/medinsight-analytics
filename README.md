@@ -38,9 +38,19 @@ Managers need clear, data-driven answers: where capacity is lost, when demand pe
 | Hospital network operations data | **Synthetic** (generated in this project) | 100,000 appointments in 2025 | Main dataset used for all analysis |
 | Kaggle "Medical Appointment No Shows" (Brazil, 2016) | Real, public | 110,527 appointments | Prepared only; not yet analysed |
 
-**Synthetic dataset.** The simulated network has 4 branches, 8 departments, 49 doctors and 25,000 patients, using Sri Lanka-inspired assumptions and amounts in LKR. It includes appointments, doctor schedules, payments and patient satisfaction tables. Generation is seeded (seed 42), so the data can be recreated exactly. Every synthetic record table is labelled `data_provenance = SYNTHETIC_SIMULATION`.
+**Synthetic dataset.** The simulated network has 4 branches, 8 departments, 49 doctors and 25,000 patients, using Sri Lanka-inspired assumptions and amounts in LKR. It includes appointments, doctor schedules, payments and patient satisfaction tables. Generation is seeded (seed 42), so the data can be recreated exactly. Every synthetic record table is labelled `data_provenance = SYNTHETIC_SIMULATION`. The exception is `capacity_audit.csv`, a small synthetic capacity summary (one row per branch and department) with no row-level provenance column. It is listed as synthetic in `dataset_metadata.json`. File checksums are in `data/raw/synthetic/SHA256SUMS`.
 
-**Public dataset.** ["Medical Appointment No Shows"](https://www.kaggle.com/datasets/joniarroba/noshowappointments) by Joni Hoppen (Kaggle user `joniarroba`), who also asks for credit to Aquarela Analytics. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): free to share and adapt with attribution, for non-commercial use only, and adaptations must use the same licence. The original file is kept unchanged in `data/raw/real/`. Module 1 writes a separate prepared copy (standardised column names, a 0/1 no-show flag and the label `REAL_PUBLIC_DATA_BRAZIL_2016`), which is generated locally and not stored in the repository. The dataset has been prepared but not yet analysed.
+**Public dataset.** ["Medical Appointment No Shows"](https://www.kaggle.com/datasets/joniarroba/noshowappointments) by Joni Hoppen (Kaggle user `joniarroba`), who also asks for credit to Aquarela Analytics. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): free to share and adapt with attribution, for non-commercial use only, and adaptations must use the same licence. The original file is kept unchanged in `data/raw/real/`. Source details and its checksum are in `data/raw/real/SOURCE.md`. Module 1 writes a separate prepared copy with standardised column names and five added columns, generated locally and not stored in the repository:
+
+| Added column | Meaning |
+|---|---|
+| `no_show` | 1 if the patient missed the appointment, otherwise 0 |
+| `lead_time_days` | Days between booking and appointment |
+| `age_valid` | False if age is outside 0–110 |
+| `date_order_valid` | False if the appointment date is before the booking date |
+| `data_provenance` | Always `REAL_PUBLIC_DATA_BRAZIL_2016` |
+
+Questionable records are flagged, not removed. The dataset has been prepared but not yet analysed.
 
 Real and synthetic data are kept in separate folders and are never combined.
 
@@ -163,7 +173,7 @@ The notebooks `03_eda.ipynb`, `04_machine_learning.ipynb` and `05_forecasting.ip
 
 The pinned packages in `requirements.txt` require Python 3.12 or newer. Only Python 3.14.3 has been tested.
 
-On a fresh clone, run step 1 first: `capacity_audit.csv` and everything under `data/processed/` are generated, not stored in the repository.
+A fresh clone already contains all raw data: the 10 synthetic files and the original Kaggle file. Everything under `data/processed/` is generated locally, so run the steps below in order. Step 1 rebuilds the synthetic files (byte-identical, seed 42) and creates the prepared Kaggle copy. To check the synthetic files without regenerating them, run `cd data/raw/synthetic && shasum -a 256 -c SHA256SUMS`.
 
 ```bash
 python -m venv venv
