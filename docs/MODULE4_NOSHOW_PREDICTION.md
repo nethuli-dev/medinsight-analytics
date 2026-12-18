@@ -59,7 +59,7 @@ Every candidate is a scikit-learn `Pipeline`: **preprocessing → classifier**. 
 | Random Forest | 300 trees, min 25 samples per leaf, `max_features="sqrt"` |
 | Gradient boosting | `HistGradientBoostingClassifier` (300 iterations, learning rate 0.05, 15 leaves) |
 
-**XGBoost.** It is listed in `requirements.txt` and was installed into `venv` (version 3.4.1). It cannot load on this Mac because the system OpenMP runtime is missing (`brew install libomp`). Installing system libraries was out of scope, so scikit-learn's histogram gradient boosting, the same algorithm family, is used instead. The code switches to XGBoost automatically once it imports successfully.
+**XGBoost.** XGBoost is not part of the project's supported requirements, and the delivered model results were generated without it: it could not load on the development Mac because the system OpenMP runtime was missing. Scikit-learn's histogram gradient boosting, the same algorithm family, is used instead. The optional import fallback remains in `src/noshow_model.py`: if XGBoost is installed separately and loads, the code adds XGBoost candidates automatically, which could change the model comparison and selection.
 
 ### Class imbalance (about 1 no-show per 11 completed visits)
 

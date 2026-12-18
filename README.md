@@ -171,14 +171,19 @@ The notebooks `03_eda.ipynb`, `04_machine_learning.ipynb` and `05_forecasting.ip
 
 ## How to Run
 
-The pinned packages in `requirements.txt` require Python 3.12 or newer. Only Python 3.14.3 has been tested.
+The project uses Python 3.14 (see `.python-version`). The pinned packages need Python 3.12 or newer, but only Python 3.14.3 has been tested. There are two ways to install the packages:
+
+- **Recommended (reproducible):** `pip install -r requirements-lock.txt` installs every package, including indirect dependencies, at the exact versions verified on Python 3.14.3 and macOS.
+- **Alternative:** `pip install -r requirements.txt` installs only the direct dependencies at exact versions and lets pip choose their sub-dependencies.
+
+XGBoost is not required and is not part of the supported setup.
 
 A fresh clone already contains all raw data: the 10 synthetic files and the original Kaggle file. Everything under `data/processed/` is generated locally, so run the steps below in order. Step 1 rebuilds the synthetic files (byte-identical, seed 42) and creates the prepared Kaggle copy. To check the synthetic files without regenerating them, run `cd data/raw/synthetic && shasum -a 256 -c SHA256SUMS`.
 
 ```bash
 python -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt   # recommended; use only one install option (see above)
 
 # 1. Generate the synthetic dataset and prepare the public dataset (seed 42)
 cd notebooks
