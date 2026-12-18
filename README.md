@@ -1,12 +1,25 @@
 # MedInsight Analytics
 
-### Healthcare Appointment Optimization & Hospital Operations Intelligence
+### Healthcare Appointment Analytics & Hospital Operations Intelligence
 
-MedInsight Analytics is a data analytics and predictive intelligence portfolio project that explores healthcare appointment management and hospital operational efficiency.
+## Project Overview
 
-It turns appointment and operational data into insights through data analysis, machine learning, forecasting and optimisation. A business intelligence dashboard, a backend API and a web front end are planned but not built yet (see [Current Progress](#current-progress)).
+MedInsight Analytics is a healthcare data analytics and business intelligence project. It explores hospital appointment patterns, patient no-shows, waiting times, doctor utilisation, departmental demand and operational performance.
 
-> **Synthetic data notice:** every analytical result in Modules 2–6 comes from a **synthetic** dataset generated in Module 1. The results describe a simulated hospital. They are not observations of real patients, doctors or hospitals.
+The project uses Python to turn appointment data into insights and recommendations that can support better hospital management decisions. SQL analysis and a Power BI dashboard are the next planned stages.
+
+> **Data notice:** the main dataset is **synthetic**. It simulates a hospital network and is not real patient or hospital data. All results describe the simulation, not a real hospital.
+
+## Business Problem
+
+Hospitals lose capacity and patient goodwill when appointments are not managed well:
+
+- **No-shows and cancellations** leave booked slots empty and waste doctor time.
+- **Long waiting times** lower patient satisfaction.
+- **Uneven doctor workloads** leave some doctors overloaded while others are under-used.
+- **Unpredictable demand** makes it hard to plan staff and clinic sessions.
+
+Managers need clear, data-driven answers: where capacity is lost, when demand peaks, which departments are under pressure and what can be improved.
 
 ## Project Objectives
 
@@ -18,76 +31,133 @@ It turns appointment and operational data into insights through data analysis, m
 - Forecast future appointment demand.
 - Develop data-driven recommendations for improving hospital operations.
 
-## Technology Stack
+## Dataset Overview
 
-**Used in Modules 1–6**
+| Dataset | Type | Size | Status |
+|---|---|---|---|
+| Hospital network operations data | **Synthetic** (generated in this project) | 100,000 appointments in 2025 | Main dataset used for all analysis |
+| Kaggle "Medical Appointment No Shows" (Brazil, 2016) | Real, public | 110,527 appointments | Prepared only; not yet analysed |
 
-- Python (developed and tested with 3.14.3; exact package versions in `requirements.txt`)
-- pandas and NumPy
-- scikit-learn and joblib
-- SciPy (`scipy.optimize.milp` with the HiGHS solver)
-- Matplotlib and Seaborn
-- Jupyter Notebook and nbconvert
-- `unittest` for automated tests
+**Synthetic dataset.** The simulated network has 4 branches, 8 departments, 49 doctors and 25,000 patients, using Sri Lanka-inspired assumptions and amounts in LKR. It includes appointments, doctor schedules, payments and patient satisfaction tables. Generation is seeded (seed 42), so the data can be recreated exactly. Every synthetic record table is labelled `data_provenance = SYNTHETIC_SIMULATION`.
 
-**Planned, not yet implemented**
+**Public dataset.** ["Medical Appointment No Shows"](https://www.kaggle.com/datasets/joniarroba/noshowappointments) by Joni Hoppen (Kaggle user `joniarroba`), who also asks for credit to Aquarela Analytics. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): free to share and adapt with attribution, for non-commercial use only, and adaptations must use the same licence. The original file is kept unchanged in `data/raw/real/`. Module 1 writes a separate prepared copy (standardised column names, a 0/1 no-show flag and the label `REAL_PUBLIC_DATA_BRAZIL_2016`), which is generated locally and not stored in the repository. The dataset has been prepared but not yet analysed.
 
-- PostgreSQL
-- FastAPI
-- Power BI
-- React and TypeScript
+Real and synthetic data are kept in separate folders and are never combined.
 
-## Dataset Strategy
+## Tools and Technologies
 
-This project follows a hybrid dataset strategy. Real and synthetic data are kept in separate folders and are never combined.
+**Main data analytics tools**
 
-**1. Synthetic hospital operations dataset (used by Modules 2–6)**
+| Tool | Use in this project |
+|---|---|
+| Python | Data generation, cleaning, analysis and modelling |
+| pandas and NumPy | Data manipulation and calculations |
+| Matplotlib and Seaborn | Charts and visualisations |
+| Jupyter Notebook | Step-by-step analysis notebooks |
+| SQL | *Planned:* business analytics queries |
+| Power BI | *Planned:* interactive dashboard |
 
-Module 1 generates 100,000 simulated appointments for 2025: 25,000 patients, 49 doctors, 4 branches and 8 departments, using Sri Lanka-inspired assumptions and amounts in LKR. Generation is seeded (seed 42). Every synthetic record table carries `data_provenance = SYNTHETIC_SIMULATION`; the small `capacity_audit.csv` summary has no provenance column, and `dataset_metadata.json` records the dataset type as `synthetic_simulation`. The data demonstrates doctor workloads, waiting times, appointment outcomes and financial metrics. It is not presented as real hospital records.
+**Advanced analytical techniques**
 
-**2. Real-world dataset (prepared, not yet analysed)**
+- Statistical analysis (distributions, outlier detection, group comparisons)
+- Machine learning with scikit-learn (logistic regression, decision trees, random forests, gradient boosting)
+- Time-series forecasting (seasonal baselines, Holt-Winters, machine learning models)
+- Operations research / mixed-integer linear programming (experimental extension; see [Future Development](#future-development--advanced-operations-optimization))
 
-The public Kaggle medical appointment no-show dataset (Brazil, 2016; 110,527 appointments) is kept unchanged in `data/raw/real/`. Module 1 writes a separate prepared copy labelled `REAL_PUBLIC_DATA_BRAZIL_2016`. No module analyses it yet. Its redistribution licence is still being verified.
+## Analytical Workflow
+
+| Stage | What it does | Notebook | Status |
+|---|---|---|---|
+| 1. Synthetic data generation | Creates realistic simulated appointment and hospital operations data, plus a prepared copy of the public dataset | `01_data_generation.ipynb` | Complete |
+| 2. Exploratory data analysis | Explores appointment trends, no-shows and cancellations, waiting times, doctor utilisation, departmental demand, revenue and satisfaction; flags outliers | `02_data_cleaning.ipynb` | Complete |
+| 3. Data cleaning & feature engineering | Checks data quality, handles missing values, creates analytical features and prepares model-ready datasets, with documented decisions | `03_data_cleaning_feature_engineering.ipynb` | Complete |
+| 4. No-show prediction | Additional analysis: estimates how likely a booking is to be missed | `04_noshow_prediction.ipynb` | Complete |
+| 5. Appointment demand forecasting | Uses past booking patterns to estimate daily demand 1–7 days ahead, for capacity and staff planning | `05_demand_forecasting.ipynb` | Complete |
+| 6. SQL business analytics | KPI queries using joins, aggregations, CTEs and window functions | – | Planned |
+| 7. Power BI dashboard | Interactive dashboard of hospital KPIs, trends and findings | – | Planned |
+| 8. Business insights & recommendations | Turns findings into management recommendations | `02_data_cleaning.ipynb` (section 18) | Started: initial recommendations from the EDA; a consolidated report is planned |
+
+## Key Analytical Results
+
+All figures come from the **synthetic** dataset. They show what the analysis can reveal, not facts about a real hospital.
+
+**Exploratory data analysis**
+
+- 86.9% of bookings were completed, 7.7% were no-shows and 5.4% were cancelled, leaving 13,113 booked slots unused.
+- The no-show rate rises from 6.3% for same-day bookings to 17.0% for bookings made 31–90 days ahead.
+- Across the network, 45.7% of available doctor slots were booked; individual doctors ranged from 22% to 69%.
+- Average satisfaction falls from 4.44/5 for patients who did not wait to 3.79/5 for waits over 30 minutes.
+- No-shows represent an estimated LKR 36.0M of unrealised billing.
+
+**No-show prediction:** the selected logistic regression model performs only modestly (ROC-AUC 0.594). A simple model that uses only booking lead time performs about as well (ROC-AUC 0.597), so lead time is the main warning sign in this data.
+
+**Demand forecasting:** forecasts of total daily network bookings, 1–7 days ahead, were tested on the final 54 days of 2025, a period kept aside until the model was chosen. The error measure is WAPE: total forecast error as a percentage of total actual bookings (lower is better).
+
+| Model (same test period, network level) | WAPE |
+|---|---|
+| Selected model: booking rate of the last 4 weeks applied to the upcoming roster | 3.3% |
+| Backup model: average of past same weekdays (no roster needed) | 3.1% |
+| Simple baseline: same weekday last week | 4.7% |
+
+Both models beat the simple baseline. The model chosen on the validation period did slightly worse on test than the simpler backup, and its uncertainty ranges were too narrow (95% ranges covered only 89% of actual values, averaged across the four reporting levels).
+
+Detailed methods and limitations:
+
+- Data cleaning & feature engineering: [feature documentation](docs/MODULE3_FEATURE_DOCUMENTATION.md), [data dictionary](docs/MODULE3_DATA_DICTIONARY.md), [validation report](docs/MODULE3_VALIDATION_REPORT.md)
+- No-show prediction: [docs/MODULE4_NOSHOW_PREDICTION.md](docs/MODULE4_NOSHOW_PREDICTION.md)
+- Demand forecasting: [docs/MODULE5_DEMAND_FORECASTING.md](docs/MODULE5_DEMAND_FORECASTING.md)
+
+## Planned Power BI Dashboard
+
+The dashboard is planned and not yet built. It is intended to show:
+
+- **Executive overview:** appointments, completion, no-show and cancellation rates, revenue and collection rate.
+- **Appointments and no-shows:** trends by month, weekday, lead time, branch and department.
+- **Patient experience:** waiting times and satisfaction.
+- **Doctor and department performance:** utilisation and workload.
+- **Demand outlook:** forecast appointment demand.
+
+## Expected Business Value
+
+If applied to real hospital data, this type of analysis could help managers:
+
+- Target no-show prevention, such as reminders for bookings made far in advance.
+- Reduce waiting times by adjusting slot lengths where consultations often overrun.
+- Balance doctor sessions to match demand.
+- Plan clinic capacity using demand forecasts.
+- Track hospital performance through a single KPI dashboard.
+
+## Future Development – Advanced Operations Optimization
+
+An experimental extension explores how appointment operations could be optimised:
+
+- Doctor scheduling optimisation
+- Workload balancing between doctors
+- Appointment capacity allocation
+- Appointment respacing during the day
+- What-if operational simulations
+- Mathematical optimisation using mixed-integer linear programming (MILP)
+
+An experimental implementation already exists in the repository: `src/operations_optimization.py`, `notebooks/06_operations_optimization.ipynb`, its tests, reports in `reports/optimization/` and documentation in `docs/MODULE6_OPERATIONS_OPTIMIZATION.md`. It sits outside the main data analytics workflow and is kept as an advanced extension for further exploration. It runs on the synthetic data only and has not been validated in a real hospital.
+
+Possible future engineering extensions (planned, not started): a PostgreSQL database, an API and a web front end.
 
 ## Project Structure
 
-- `data/raw/synthetic/` – Synthetic hospital tables produced by Module 1 (appointments, patients, doctors, branches, departments, doctor_schedules, payments, satisfaction, capacity_audit, dataset_metadata.json). `capacity_audit.csv` is generated by notebook 01 and is not currently stored in the repository.
-- `data/raw/real/KaggleV2-May-2016.csv` – Original public Kaggle no-show dataset (Brazil, 2016), kept unchanged.
-- `data/processed/` – Generated locally and not stored in the repository:
-  - `real/` – Prepared copy of the real dataset (`real_no_show_prepared.csv`).
-  - `eda/` – EDA output tables, the enriched appointment dataset and `eda_manifest.json` (Module 2).
-  - `module3/` – Cleaned appointments, no-show modelling dataset with chronological train/validation/test files, demand-forecasting dataset, data dictionary and validation results (Module 3).
-- `reports/figures/` – EDA charts (PNG); `reports/figures/module3/` – Module 3 charts.
-- `models/noshow/` – Saved no-show model pipeline, fitted preprocessor and metadata (Module 4).
-- `reports/noshow/` – Module 4 model comparison, threshold, subgroup, explainability and test-metric reports; charts in `reports/noshow/figures/`.
-- `models/forecasting/` – Selected and fallback demand-forecasting models, interval calibration and metadata (Module 5).
-- `reports/forecasting/` – Module 5 model comparison, per-level/series/horizon metrics, forecasts with intervals, coverage and checks; charts in `reports/forecasting/figures/`.
-- `models/optimization/` – Module 6 configuration: frozen planning policy (with SHA-256), rules, seeds and input hashes.
-- `reports/optimization/` – Module 6 baseline capacity, capacity-gap, policy and scenario comparisons, allocations, simulation and constraint-validation reports; charts in `reports/optimization/figures/`.
-- `notebooks/` – Numbered notebooks, run in order.
-- `src/validate_synthetic_data.py` – Independent validation of the synthetic dataset (also reused by Module 3).
-- `src/module3_pipeline.py` – Reusable Module 3 pipeline: quality assessment, cleaning, feature engineering, splits, leakage validation, export.
-- `src/noshow_model.py` – Module 4 no-show modelling: model comparison, selection, threshold tuning, test evaluation, subgroups, explainability, save/load.
-- `src/demand_forecasting.py` – Module 5 demand forecasting: data validation, leakage-safe origin features, baselines, Holt-Winters, global ML models, rolling-origin evaluation, intervals, save/load.
-- `src/operations_optimization.py` – Module 6 operations optimisation: baseline KPIs, capacity-gap engine, lexicographic MILP roster and workload models (SciPy/HiGHS), demand-shock scenarios, waiting-time simulation, independent constraint validator.
-- `tests/` – Automated unit tests for Modules 5 and 6 (`python -m unittest discover -s tests`). Modules 1–4 currently rely on the validation checks built into their pipelines.
-- `docs/` – Project documentation, including the Module 1–2 change log.
+```
+data/
+  raw/synthetic/      Synthetic hospital tables (Module 1)
+  raw/real/           Public Kaggle dataset, unchanged
+  processed/          Cleaned and analysis-ready data (generated locally, not stored in the repository)
+notebooks/            Analysis notebooks, run in numbered order
+src/                  Reusable Python code for cleaning, modelling, forecasting and data validation
+models/               Saved no-show and forecasting models; optimisation settings
+reports/              Charts and result tables for each stage
+docs/                 Detailed documentation for each module
+tests/                Automated tests (forecasting and optimisation code)
+```
 
-## Notebooks
-
-| Notebook | Module | Status |
-|---|---|---|
-| `01_data_generation.ipynb` | Module 1: synthetic data generation + real-data preparation | Complete |
-| `02_data_cleaning.ipynb` | Module 2: data-quality checks, dataset preparation and EDA | Complete |
-| `03_data_cleaning_feature_engineering.ipynb` | Module 3: data cleaning, feature engineering, modelling datasets | Complete |
-| `03_eda.ipynb` | Reserved (empty placeholder) | Not used |
-| `04_noshow_prediction.ipynb` | Module 4: no-show prediction (synthetic data) | Complete |
-| `04_machine_learning.ipynb` | Reserved (empty placeholder) | Not used |
-| `05_demand_forecasting.ipynb` | Module 5: demand forecasting, 1–7 days ahead (synthetic data) | Complete |
-| `05_forecasting.ipynb` | Reserved (empty placeholder) | Not used |
-| `06_operations_optimization.ipynb` | Module 6: hospital operations optimisation and simulation (synthetic data) | Complete |
-
-> Module 2's EDA lives in `02_data_cleaning.ipynb`; `03_eda.ipynb` is an empty placeholder.
+The notebooks `03_eda.ipynb`, `04_machine_learning.ipynb` and `05_forecasting.ipynb` are empty placeholders and are not used.
 
 ## How to Run
 
@@ -100,89 +170,36 @@ python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 
-# 1. Generate the synthetic dataset and prepare the real dataset (deterministic, seed 42)
+# 1. Generate the synthetic dataset and prepare the public dataset (seed 42)
 cd notebooks
 jupyter nbconvert --to notebook --execute --inplace 01_data_generation.ipynb
 
-# 2. Run the EDA (reads data/raw, writes data/processed/eda and reports/figures)
+# 2. Exploratory data analysis
 jupyter nbconvert --to notebook --execute --inplace 02_data_cleaning.ipynb
 
-# 3. Optional: independent validation of the synthetic tables
-cd .. && python src/validate_synthetic_data.py
+# 3. Data cleaning and feature engineering
+cd .. && python src/module3_pipeline.py
 
-# 4. Module 3: cleaning + feature engineering (either command produces identical outputs)
-python src/module3_pipeline.py
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 03_data_cleaning_feature_engineering.ipynb
+# 4. No-show prediction
+python src/noshow_model.py
 
-# 5. Module 4: no-show prediction (either command produces identical models and reports)
-cd .. && python src/noshow_model.py
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 04_noshow_prediction.ipynb
+# 5. Demand forecasting
+python src/demand_forecasting.py
 
-# 6. Module 5: demand forecasting (either command produces identical models and reports)
-cd .. && python src/demand_forecasting.py
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 05_demand_forecasting.ipynb
+# Optional: experimental operations optimisation (needs step 5 outputs)
+python src/operations_optimization.py
 
-# 7. Module 6: operations optimisation (either command produces identical reports; needs Module 5 outputs)
-cd .. && python src/operations_optimization.py
-cd notebooks && jupyter nbconvert --to notebook --execute --inplace 06_operations_optimization.ipynb
-
-# 8. Automated tests (Modules 5 and 6; run after steps 1-7)
-cd .. && python -m unittest discover -s tests -v
+# Optional: automated tests (run after the steps above)
+python -m unittest discover -s tests -v
 ```
 
-`--inplace` overwrites each notebook's saved outputs with the new run.
+Steps 3–5 can also be run through their notebooks (`03_…`, `04_…`, `05_…`) with the same `jupyter nbconvert` command. `--inplace` overwrites each notebook's saved outputs with the new run.
 
-Module 3 documentation: `docs/MODULE3_FEATURE_DOCUMENTATION.md`, `docs/MODULE3_DATA_DICTIONARY.md` and `docs/MODULE3_VALIDATION_REPORT.md` (the last two are regenerated on every run). Module 4 documentation: `docs/MODULE4_NOSHOW_PREDICTION.md`. Module 5 documentation: `docs/MODULE5_DEMAND_FORECASTING.md`. Module 6 documentation: `docs/MODULE6_OPERATIONS_OPTIMIZATION.md`.
+## Data Disclaimer and Limitations
 
-## Key Results (synthetic data; simulated, not real-world outcomes)
-
-| Module | Result |
-|---|---|
-| 4 – No-show prediction | Logistic regression was selected from 18 candidates on the validation set. On the test set (8.0% no-shows) it reaches ROC-AUC 0.594 and PR-AUC 0.135. A baseline that uses booking lead time alone reaches 0.597 and 0.134, so the full model adds little beyond lead time on this data. XGBoost was not evaluated. |
-| 5 – Demand forecasting | The selected model (`roster_utilisation_4w`) has a test network WAPE of 3.32%, against 4.71% for a seasonal-naive baseline. The fallback model (`weekday_historical_average`) did slightly better on the test period (3.08%). Prediction intervals are too narrow: 95% interval coverage averages 89.1% across the four hierarchy levels (82.2% at network level). |
-| 6 – Operations optimisation | The demand-aware roster (S2) releases 64 of 2,093 rostered doctor-days, which hold 862 of 31,808 rostered slots (2.7%), with 5 unserved bookings. Workload balancing (S3) narrows the within-clinic workload gap from 3.9% to 1.1%. Hypothetical booking respacing (S5) cuts the mean simulated wait from 4.4 to 2.6 minutes; this depends on an untested assumption that patients accept the new times. |
-
-Methods, limitations and full results are in each module's documentation in `docs/`.
-
-## Verification
-
-| Check | Result |
-|---|---|
-| Synthetic data validator (`src/validate_synthetic_data.py`) | 72/72 checks passed |
-| Module 3 pipeline checks (`data/processed/module3/validation_results.json`) | 54/54 passed |
-| Module 4 pipeline checks (`reports/noshow/validation_checks.json`) | 25/25 passed |
-| Module 5 pipeline checks (`reports/forecasting/validation_checks.json`) | 21/21 passed |
-| Module 6 pipeline checks (`reports/optimization/constraint_validation.json`) | 122/122 passed |
-| Unit tests (`tests/`) | 68/68 passed (29 Module 5, 39 Module 6) |
-| Reproducibility | Fixed seeds throughout. Re-running the Module 5 and Module 6 pipelines into temporary folders reproduced every saved model and report file byte-for-byte (24 and 30 files). |
-
-## Current Progress
-
-- [x] Module 1: synthetic hospital dataset generation, relational structure and validation
-- [x] Module 1: real-world dataset preparation (prepared copy only)
-- [x] Module 2: exploratory data analysis (synthetic operations data)
-- [x] Module 3: data cleaning and feature engineering
-- [x] Module 4: no-show prediction (synthetic data)
-- [x] Module 5: appointment demand forecasting, 1–7 days ahead (synthetic data)
-- [x] Module 6: operations optimisation and scenario simulation (synthetic data)
-- [ ] Analysis of the real-world dataset
-- [ ] Module 7: Power BI dashboard
-- [ ] Module 8: PostgreSQL database and FastAPI backend
-- [ ] Module 9: React/TypeScript frontend
-- [ ] Module 10: integration, CI and deployment
-- [ ] Recommendations report
-
-## Repository History
-
-Commit `6ea2900` is titled "Add Module 5: 1-7 day appointment demand forecasting", but it contains no Module 5 files. It added Module 3 (`src/module3_pipeline.py`, notebook 03 and the `docs/MODULE3_*` files), the Module 2 EDA and Module 3 charts in `reports/figures/`, `src/validate_synthetic_data.py` and `docs/CHANGELOG_module1_module2.md`. History has not been rewritten. The commits that follow complete the record:
-
-| Commit | Contents |
-|---|---|
-| `5767392` | Module 1 payment-method correction and the completed Module 2 EDA notebook |
-| `452a39c` | Privacy cleanup of notebooks 03 and 04 (no analytical outputs changed) |
-| `4514301` | Module 5: demand forecasting code, tests, notebook, documentation, models and reports |
-| `69e4942` | Module 6: operations optimisation code, tests, notebook, documentation, configuration and reports |
-
-## Disclaimer
-
-This is an educational and portfolio project. Synthetic data is used to simulate hospital operations and does not represent actual patient or hospital records. Results from Modules 2–6 are simulated decision support, not evidence about real hospitals.
+- **Synthetic data:** the hospital network data is simulated. All findings describe the simulation and must be validated on real data before being used for decisions.
+- **Public dataset:** the Kaggle dataset has only been prepared, not analysed. It is used under CC BY-NC-SA 4.0 (non-commercial, attribution required).
+- **No-show model:** predictive performance is modest and close to a simple lead-time-only model.
+- **Demand forecasts:** accuracy was measured on synthetic data; the selected model did not beat the simpler backup on test, and its uncertainty ranges are too narrow.
+- **Operations optimisation:** an experimental extension that has not been validated in a real hospital.
+- This is an educational portfolio project, not a production system.
