@@ -1,0 +1,10 @@
+department_id,observed_mean_wait,simulated_mean_wait,simulated_min_of_replicates,simulated_max_of_replicates,observed_p90_wait,simulated_p90_wait,observed_within_replicate_range
+DEP01,3.2992,3.3802,3.2889,3.4882,14.0,14.05,True
+DEP02,8.5065,8.4983,8.263,8.7293,30.0,29.9,True
+DEP03,2.9911,2.9768,2.8209,3.0842,12.0,12.25,True
+DEP04,5.527,5.4872,5.2384,5.6874,22.0,21.05,True
+DEP05,1.9566,1.9227,1.8402,2.0369,7.0,6.95,True
+DEP06,4.9031,4.8445,4.6474,5.0329,20.0,19.85,True
+DEP07,2.0303,1.9574,1.7722,2.1965,7.0,6.9,True
+DEP08,3.0152,2.8872,2.7485,3.0804,12.0,11.9,True
+ALL,4.2922,4.2813,4.2402,4.3517,17.0,17.25,True

@@ -1,0 +1,10 @@
+multiplier,planning_demand,baseline_slots,slots_retained,planned_unserved_on_rostered_days,planned_unserved_on_unrostered_days,clinic_weeks_infeasible_if_all_demand_must_be_served,clinic_weeks_short_on_rostered_days,clinic_weeks_total,extra_slots_needed_on_rostered_days_hypothetical,extra_slots_needed_on_unrostered_days_hypothetical,extra_doctor_day_equivalents_rostered_days,scaled_actual_bookings,realised_unserved_scaled_actual,clinics_short_on_rostered_days
+0.8,17357,31808,26026,5,255,50,2,288,5,255,0.3125,11640,5,2
+0.9,19522,31808,28456,29,281,67,19,288,29,281,1.8125,13070,8,7
+1.0,21681,31808,30946,63,318,76,28,288,63,318,3.9375,14560,5,9
+1.1,23670,31808,31572,116,340,94,49,288,116,340,7.25,16050,1,13
+1.2,25709,31808,31758,243,374,114,71,288,243,374,15.1875,17480,10,16
+1.3,27809,31808,31758,620,399,143,105,288,620,399,38.75,18893,39,18
+1.5,31940,31808,31758,2318,456,168,138,288,2318,456,144.875,21839,248,21
+2.0,42433,31808,31808,10265,605,260,246,288,10265,605,641.5625,29120,2924,28
+2.5,52860,31808,31808,20304,748,288,282,288,20304,748,1269.0,36401,7883,32

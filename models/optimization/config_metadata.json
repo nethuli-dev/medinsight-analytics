@@ -1,0 +1,131 @@
+{
+  "data_note": "SYNTHETIC data (Module 1 simulation). Results are simulated decision support, not real hospital outcomes.",
+  "solver": "scipy.optimize.milp (HiGHS), scipy 1.18.1",
+  "lexicographic": true,
+  "frozen_selection": {
+    "policy": "upper_95",
+    "reason": "approved conservative default (upper-95 forecast bound); validation comparison recorded for transparency",
+    "keep_coverage": true,
+    "objective_order": [
+      "min unserved planned demand",
+      "min retained slots",
+      "min max doctor load"
+    ],
+    "validation_policy_comparison": [
+      {
+        "policy": "baseline (no change)",
+        "slots_retained": 33900,
+        "unserved_bookings": 0,
+        "booked_utilisation_pct": 46.086
+      },
+      {
+        "policy": "point",
+        "slots_retained": 27144,
+        "unserved_bookings": 100,
+        "booked_utilisation_pct": 57.188
+      },
+      {
+        "policy": "upper_80",
+        "slots_retained": 31208,
+        "unserved_bookings": 9,
+        "booked_utilisation_pct": 50.032
+      },
+      {
+        "policy": "upper_95",
+        "slots_retained": 32920,
+        "unserved_bookings": 0,
+        "booked_utilisation_pct": 47.457
+      }
+    ]
+  },
+  "frozen_sha256": "aa1f293ae0d434712b13a3ec9a851753fff93ba8f0e8a00bc39f3f15118f3017",
+  "periods": {
+    "validation": [
+      "2025-09-15",
+      "2025-11-07"
+    ],
+    "test": [
+      "2025-11-08",
+      "2025-12-31"
+    ]
+  },
+  "forecast_source": {
+    "files": [
+      "forecasts_fallback_validation.csv",
+      "forecasts_fallback_test.csv"
+    ],
+    "model": "weekday_historical_average",
+    "why": "the selected Module 5 model uses the roster (forecast capped at slots), which would make a capacity comparison circular; the fallback model uses only past demand and the calendar"
+  },
+  "planning_cadence": "forecasts made on Sunday for Monday-Saturday (horizons 1-6)",
+  "classification_rules": "Transparent rules (no arbitrary percentages), checked in this order:\nno_roster_but_demand_forecast : no slot rostered that day although the forecast expects bookings\n                                (in this data: Saturdays on which the clinic's doctor(s) were not rostered)\nlikely_shortage    : point forecast > capacity\nshortage_risk      : upper-95 bound > capacity (but point forecast fits)\nreleasable_surplus : capacity - ceil(upper-95) >= the slots of ONE doctor-day (16 weekday, 10 Saturday)\nadequate           : everything else",
+  "simulation_rules": {
+    "arrival_mean": 4.0,
+    "arrival_sd": 13.0,
+    "arrival_min": -35,
+    "arrival_max": 60,
+    "duration_shift": 0.0,
+    "duration_sd": 5.0,
+    "duration_min": 8,
+    "duration_max": 65,
+    "buffer_min": 3,
+    "buffer_max": 7
+  },
+  "sensitivity": {
+    "arrival_sd=8": {
+      "arrival_sd": 8.0
+    },
+    "arrival_sd=18": {
+      "arrival_sd": 18.0
+    },
+    "arrival_mean=0": {
+      "arrival_mean": 0.0
+    },
+    "arrival_mean=10": {
+      "arrival_mean": 10.0
+    },
+    "duration_sd=3": {
+      "duration_sd": 3.0
+    },
+    "duration_sd=8": {
+      "duration_sd": 8.0
+    },
+    "duration_-3min": {
+      "duration_shift": -3.0
+    },
+    "duration_+3min": {
+      "duration_shift": 3.0
+    },
+    "buffer_0-2": {
+      "buffer_min": 0,
+      "buffer_max": 2
+    },
+    "buffer_5-10": {
+      "buffer_min": 5,
+      "buffer_max": 10
+    }
+  },
+  "replicates": 20,
+  "common_random_numbers": true,
+  "seed": 42,
+  "shock_multipliers": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.5,
+    2.0,
+    2.5
+  ],
+  "input_sha256": {
+    "raw/doctor_schedules.csv": "549aef760a0bd6ca8d5247f5a001513227053f0f37f353502190331eef630190",
+    "raw/doctors.csv": "52a61bd0f10beb56ad24eadbdceb28a2c06ed3c51f975e66fb0841bc7aaf7179",
+    "raw/departments.csv": "181b3e11b7aee06193bc7092cfc3470cba60626cd47356207e9a204a2ef530e3",
+    "raw/branches.csv": "2e08a8d7c9a1bca215f891df37323500f09bb8624cb6e946db353c1b723a26cb",
+    "raw/appointments.csv": "fd7c753df3af9f6b03eabdf5c76c11cd42ae8e126b87a82fdd998b1aad4d7641",
+    "forecasting/forecasts_fallback_validation.csv": "36f9fb14af028035d9db036691fd50105008be00734f5f55b5fd606a70ee6c5b",
+    "forecasting/forecasts_fallback_test.csv": "97b27b53ced37eb0a1d583e90d2f77448e87d7fb69f2c75aa9f1f0433ca7cfd8"
+  }
+}

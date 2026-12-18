@@ -1,0 +1,734 @@
+[
+  {
+    "stage": "inputs",
+    "check": "every schedule slot is at the doctor's own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "no doctor has two slots at the same time",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "no rostered slot on a Sunday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "every appointment occupies a rostered slot",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "no slot holds two appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "all slots are 30 minutes apart",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "Module 5 forecasts cover every clinic",
+    "passed": true,
+    "detail": "32 clinics"
+  },
+  {
+    "stage": "inputs",
+    "check": "every planning day is a rostered network day",
+    "passed": true,
+    "detail": "92 days"
+  },
+  {
+    "stage": "inputs",
+    "check": "every planning day has a forecast for every clinic",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "simulation",
+    "check": "simulated baseline mean wait matches observed synthetic waits (observed mean inside the replicate range, every department)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "baseline",
+    "check": "baseline booked utilisation recomputed from raw rows",
+    "passed": true,
+    "detail": "45.74%"
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "15,523 assigned, 100 unserved"
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "only kept doctor-days receive appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "kept doctor-days are real roster entries with their rostered slot count",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "released capacity is between 0 and the rostered capacity for every clinic-day",
+    "passed": true,
+    "detail": "6,756 slots released"
+  },
+  {
+    "stage": "validator:S2-point-validation",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "plan uses only rostered doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "planned appointments <= slots of kept doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "planned values are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "planned + extra + unserved = planning demand (unserved computed correctly)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "kept capacity <= baseline capacity",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-point-validation",
+    "check": "all MILPs optimal and higher priorities preserved",
+    "passed": true,
+    "detail": "256 models"
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "15,614 assigned, 9 unserved"
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "only kept doctor-days receive appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "kept doctor-days are real roster entries with their rostered slot count",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "released capacity is between 0 and the rostered capacity for every clinic-day",
+    "passed": true,
+    "detail": "2,692 slots released"
+  },
+  {
+    "stage": "validator:S2-upper_80-validation",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "plan uses only rostered doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "planned appointments <= slots of kept doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "planned values are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "planned + extra + unserved = planning demand (unserved computed correctly)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "kept capacity <= baseline capacity",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_80-validation",
+    "check": "all MILPs optimal and higher priorities preserved",
+    "passed": true,
+    "detail": "256 models"
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "15,623 assigned, 0 unserved"
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "only kept doctor-days receive appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "kept doctor-days are real roster entries with their rostered slot count",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "released capacity is between 0 and the rostered capacity for every clinic-day",
+    "passed": true,
+    "detail": "980 slots released"
+  },
+  {
+    "stage": "validator:S2-upper_95-validation",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "plan uses only rostered doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "planned appointments <= slots of kept doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "planned values are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "planned + extra + unserved = planning demand (unserved computed correctly)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "kept capacity <= baseline capacity",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-upper_95-validation",
+    "check": "all MILPs optimal and higher priorities preserved",
+    "passed": true,
+    "detail": "256 models"
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "plan uses only rostered doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "planned appointments <= slots of kept doctor-days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "planned values are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "planned + extra + unserved = planning demand (unserved computed correctly)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "kept capacity <= baseline capacity",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "14,555 assigned, 5 unserved"
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "only kept doctor-days receive appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "kept doctor-days are real roster entries with their rostered slot count",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "released capacity is between 0 and the rostered capacity for every clinic-day",
+    "passed": true,
+    "detail": "862 slots released"
+  },
+  {
+    "stage": "validator:S2-test",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S2-test",
+    "check": "all MILPs optimal and higher priorities preserved",
+    "passed": true,
+    "detail": "288 models"
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "14,560 assigned, 0 unserved"
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S3-test",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "plan:S3-test",
+    "check": "all balancing MILPs optimal, priorities preserved, x within [floor, ceil] of the proportional target and <= K",
+    "passed": true,
+    "detail": "13 clinics"
+  },
+  {
+    "stage": "plan:S3-test",
+    "check": "realised doctor-day bookings equal the balanced allocation",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "14,560 assigned, 0 unserved"
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5a respaced baseline",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "every assignment uses a rostered slot of that doctor",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "every appointment stays with a doctor of its own branch and department",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "no slot is double-booked",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "no appointment on a Sunday or public holiday",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "appointments keep their original date",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "every actual appointment is either assigned once or reported unserved",
+    "passed": true,
+    "detail": "14,555 assigned, 5 unserved"
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "no doctor-day exceeds its rostered slots (working hours)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "only kept doctor-days receive appointments",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "kept doctor-days are real roster entries with their rostered slot count",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "released capacity is between 0 and the rostered capacity for every clinic-day",
+    "passed": true,
+    "detail": "862 slots released"
+  },
+  {
+    "stage": "validator:S5b respaced S2",
+    "check": "counts are non-negative integers",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x0.8: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x0.9: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x1.0: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x1.1: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x1.2: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x1.3: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x1.5: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x2.0: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "S4",
+    "check": "x2.5: models optimal with priorities preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "simulation",
+    "check": "direction of the S2-vs-S1 simulated wait change is the same under every sensitivity assumption",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "kpi",
+    "check": "S1 booked utilisation equals raw bookings / raw slots on test days",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "kpi",
+    "check": "every scenario serves or reports every actual test booking",
+    "passed": true,
+    "detail": "14,560 bookings"
+  },
+  {
+    "stage": "reproducibility",
+    "check": "re-solving S2 gives an identical plan",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "raw data and Module 5 forecasts unchanged",
+    "passed": true,
+    "detail": ""
+  }
+]
