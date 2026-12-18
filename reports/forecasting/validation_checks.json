@@ -1,0 +1,141 @@
+[
+  {
+    "stage": "data",
+    "check": "branch series sum to the network total every day",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "data",
+    "check": "department series sum to the network total every day",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "data",
+    "check": "branch_department series sum to the network total every day",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "data",
+    "check": "45 series x 365 consecutive dates, no duplicates",
+    "passed": true,
+    "detail": "(365, 45)"
+  },
+  {
+    "stage": "leakage",
+    "check": "origin features unchanged when all demand after the origin is randomised",
+    "passed": true,
+    "detail": "6 random origins"
+  },
+  {
+    "stage": "leakage",
+    "check": "Holt-Winters state at the origin unchanged when future demand is randomised",
+    "passed": true,
+    "detail": "6 random origins"
+  },
+  {
+    "stage": "leakage",
+    "check": "every forecast row has target_date = origin_date + horizon",
+    "passed": true,
+    "detail": "103,005 rows"
+  },
+  {
+    "stage": "leakage",
+    "check": "same-weekday lags never come after the origin (target - 7 <= origin)",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "splits",
+    "check": "train < validation < test date ranges",
+    "passed": true,
+    "detail": {
+      "train": [
+        "2025-01-01",
+        "2025-09-13"
+      ],
+      "validation": [
+        "2025-09-14",
+        "2025-11-07"
+      ],
+      "test": [
+        "2025-11-08",
+        "2025-12-31"
+      ]
+    }
+  },
+  {
+    "stage": "splits",
+    "check": "model-fitting rows for validation have target dates <= train end",
+    "passed": true,
+    "detail": "2025-09-13"
+  },
+  {
+    "stage": "splits",
+    "check": "model-fitting rows for test have target dates <= validation end",
+    "passed": true,
+    "detail": "2025-11-07"
+  },
+  {
+    "stage": "splits",
+    "check": "validation rows have targets inside validation",
+    "passed": true,
+    "detail": "14,805 rows"
+  },
+  {
+    "stage": "splits",
+    "check": "test rows have targets inside test",
+    "passed": true,
+    "detail": "14,175 rows"
+  },
+  {
+    "stage": "splits",
+    "check": "every series and horizon is evaluated in validation and test",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "reproducibility",
+    "check": "refitting the selected model reproduces validation forecasts",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "serialization",
+    "check": "reloaded selected model reproduces test forecasts exactly",
+    "passed": true,
+    "detail": "roster_utilisation_4w"
+  },
+  {
+    "stage": "serialization",
+    "check": "reloaded fallback model reproduces test forecasts exactly",
+    "passed": true,
+    "detail": "weekday_historical_average"
+  },
+  {
+    "stage": "outputs",
+    "check": "all forecasts and interval bounds are non-negative",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "outputs",
+    "check": "lower <= point forecast <= upper for the selected model",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "outputs",
+    "check": "prediction output has the documented schema",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "stage": "inputs",
+    "check": "Module 3 demand dataset unchanged",
+    "passed": true,
+    "detail": "7746652f9104aea8"
+  }
+]

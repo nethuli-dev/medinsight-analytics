@@ -1,0 +1,699 @@
+{
+  "data_note": "SYNTHETIC data (Module 1 simulation). Results do not describe a real hospital.",
+  "target": "scheduled_appointments: all bookings for the date (completed + no-show + cancelled)",
+  "horizons_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "selection": {
+    "selected_model": "roster_utilisation_4w",
+    "selected_info": {
+      "best_score_model": "gradient_boosting_roster",
+      "best_score": 0.6786159801342896,
+      "tied_within_tolerance": [
+        "gradient_boosting_roster",
+        "roster_utilisation_4w"
+      ],
+      "chosen": "roster_utilisation_4w",
+      "rule": "lowest validation level-balanced MASE; models within 2% are tied and the simplest is chosen"
+    },
+    "fallback_model_without_roster": "weekday_historical_average",
+    "fallback_info": {
+      "best_score_model": "weekday_historical_average",
+      "best_score": 0.7021233078733315,
+      "tied_within_tolerance": [
+        "weekday_historical_average",
+        "holt_winters"
+      ],
+      "chosen": "weekday_historical_average",
+      "rule": "lowest validation level-balanced MASE; models within 2% are tied and the simplest is chosen"
+    },
+    "metric": "validation level-balanced MASE (mean of per-level mean MASE)",
+    "intervals": "empirical validation residual quantiles per series (80% and 95%)"
+  },
+  "selection_frozen_sha256": "e586d790b186664c963dc1e308b19bde848df8d80bcd59ffbcf3bebf3eb0c783",
+  "periods": {
+    "train": [
+      "2025-01-01",
+      "2025-09-13"
+    ],
+    "validation": [
+      "2025-09-14",
+      "2025-11-07"
+    ],
+    "test": [
+      "2025-11-08",
+      "2025-12-31"
+    ]
+  },
+  "fit_for_validation": "data <= 2025-09-13",
+  "fit_for_test": "data <= 2025-11-07",
+  "models": {
+    "naive_last_value": {
+      "family": "Baseline",
+      "kind": "rule",
+      "uses_roster": false,
+      "description": "Demand on the most recent open day before the origin",
+      "hyperparameters": {},
+      "features": []
+    },
+    "seasonal_naive": {
+      "family": "Baseline",
+      "kind": "rule",
+      "uses_roster": false,
+      "description": "Demand on the same weekday one week earlier (two weeks if that day was a holiday)",
+      "hyperparameters": {},
+      "features": []
+    },
+    "moving_average_7d": {
+      "family": "Baseline",
+      "kind": "rule",
+      "uses_roster": false,
+      "description": "Mean demand over the open days in the 7 days ending at the origin (ignores weekday)",
+      "hyperparameters": {},
+      "features": []
+    },
+    "seasonal_moving_average_4w": {
+      "family": "Baseline",
+      "kind": "rule",
+      "uses_roster": false,
+      "description": "Mean of the last 4 same-weekday values",
+      "hyperparameters": {},
+      "features": []
+    },
+    "weekday_historical_average": {
+      "family": "Baseline",
+      "kind": "rule",
+      "uses_roster": false,
+      "description": "Mean of ALL past same-weekday values up to the origin (expanding window)",
+      "hyperparameters": {},
+      "features": []
+    },
+    "roster_utilisation_4w": {
+      "family": "Baseline (roster)",
+      "kind": "rule",
+      "uses_roster": true,
+      "description": "Target-day roster slots x mean booking rate per slot on the last 4 same weekdays",
+      "hyperparameters": {},
+      "features": []
+    },
+    "holt_winters": {
+      "family": "Exponential smoothing",
+      "kind": "holt_winters",
+      "uses_roster": false,
+      "description": "Additive Holt-Winters, weekly season, no trend; alpha/gamma fitted per series",
+      "hyperparameters": {
+        "seasonal_period": 7,
+        "trend": null,
+        "init_weeks": 2,
+        "holiday_handling": "holiday zeros replaced by the value 7 days earlier before fitting"
+      },
+      "features": []
+    },
+    "random_forest": {
+      "family": "Random Forest (global, direct multi-horizon)",
+      "kind": "ml",
+      "uses_roster": false,
+      "description": "One model for all 45 series and horizons 1-7; scaled target",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 20,
+        "max_features": 0.5
+      },
+      "features": [
+        "horizon",
+        "target_day_of_week",
+        "target_is_saturday",
+        "level_code",
+        "log_scale",
+        "sw_lag_1",
+        "sw_lag_2",
+        "sw_lag_3",
+        "sw_lag_4",
+        "seasonal_mean_4w",
+        "weekday_history_mean",
+        "last_open_value",
+        "rolling_mean_7"
+      ]
+    },
+    "gradient_boosting": {
+      "family": "Gradient Boosting (HistGB, Poisson loss)",
+      "kind": "ml",
+      "uses_roster": false,
+      "description": "One model for all 45 series and horizons 1-7; scaled target",
+      "hyperparameters": {
+        "loss": "poisson",
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "features": [
+        "horizon",
+        "target_day_of_week",
+        "target_is_saturday",
+        "level_code",
+        "log_scale",
+        "sw_lag_1",
+        "sw_lag_2",
+        "sw_lag_3",
+        "sw_lag_4",
+        "seasonal_mean_4w",
+        "weekday_history_mean",
+        "last_open_value",
+        "rolling_mean_7"
+      ]
+    },
+    "random_forest_roster": {
+      "family": "Random Forest (global, direct multi-horizon)",
+      "kind": "ml",
+      "uses_roster": true,
+      "description": "One model for all 45 series and horizons 1-7; scaled target",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 20,
+        "max_features": 0.5
+      },
+      "features": [
+        "horizon",
+        "target_day_of_week",
+        "target_is_saturday",
+        "level_code",
+        "log_scale",
+        "sw_lag_1",
+        "sw_lag_2",
+        "sw_lag_3",
+        "sw_lag_4",
+        "seasonal_mean_4w",
+        "weekday_history_mean",
+        "last_open_value",
+        "rolling_mean_7",
+        "target_slots",
+        "slots_ratio_vs_last_week",
+        "utilisation_mean_4w"
+      ]
+    },
+    "gradient_boosting_roster": {
+      "family": "Gradient Boosting (HistGB, Poisson loss)",
+      "kind": "ml",
+      "uses_roster": true,
+      "description": "One model for all 45 series and horizons 1-7; scaled target",
+      "hyperparameters": {
+        "loss": "poisson",
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "features": [
+        "horizon",
+        "target_day_of_week",
+        "target_is_saturday",
+        "level_code",
+        "log_scale",
+        "sw_lag_1",
+        "sw_lag_2",
+        "sw_lag_3",
+        "sw_lag_4",
+        "seasonal_mean_4w",
+        "weekday_history_mean",
+        "last_open_value",
+        "rolling_mean_7",
+        "target_slots",
+        "slots_ratio_vs_last_week",
+        "utilisation_mean_4w"
+      ]
+    }
+  },
+  "holt_winters_params_fit_on_train": {
+    "ALL": {
+      "alpha": 0.013868243666190931,
+      "gamma": 0.08319889033665413,
+      "train_mse": 221.02780620791154
+    },
+    "BR01": {
+      "alpha": 0.02976445991459744,
+      "gamma": 0.03650605000594948,
+      "train_mse": 103.08805596368471
+    },
+    "BR02": {
+      "alpha": 0.11099741192355321,
+      "gamma": 0.060097784510491005,
+      "train_mse": 39.654668886939206
+    },
+    "BR03": {
+      "alpha": 0.001,
+      "gamma": 0.11733787268836622,
+      "train_mse": 40.29199434936713
+    },
+    "BR04": {
+      "alpha": 0.005481527256276897,
+      "gamma": 0.09703955168879254,
+      "train_mse": 26.614439769755442
+    },
+    "DEP01": {
+      "alpha": 0.01407804430713078,
+      "gamma": 0.11323302601423779,
+      "train_mse": 52.56663294049106
+    },
+    "DEP02": {
+      "alpha": 0.033564583827425484,
+      "gamma": 0.11308313751670378,
+      "train_mse": 29.908534210832478
+    },
+    "DEP03": {
+      "alpha": 0.001,
+      "gamma": 0.08930354402806522,
+      "train_mse": 32.19483104277298
+    },
+    "DEP04": {
+      "alpha": 0.010684489611341687,
+      "gamma": 0.06650462443490093,
+      "train_mse": 24.583792603919242
+    },
+    "DEP05": {
+      "alpha": 0.001,
+      "gamma": 0.0906666633853698,
+      "train_mse": 19.16087701125232
+    },
+    "DEP06": {
+      "alpha": 0.008022123707611548,
+      "gamma": 0.18957890986774795,
+      "train_mse": 21.032655564791835
+    },
+    "DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.1254499207139187,
+      "train_mse": 19.37658063538362
+    },
+    "DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.09651601058530222,
+      "train_mse": 19.019456699959168
+    },
+    "BR01|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.08862144630904376,
+      "train_mse": 17.62359657270301
+    },
+    "BR01|DEP02": {
+      "alpha": 0.024685974203362326,
+      "gamma": 0.11729009721045114,
+      "train_mse": 16.131294300577242
+    },
+    "BR01|DEP03": {
+      "alpha": 0.007077710652672501,
+      "gamma": 0.07716312834184465,
+      "train_mse": 16.911852477018858
+    },
+    "BR01|DEP04": {
+      "alpha": 0.004631198670966121,
+      "gamma": 0.08103322203581592,
+      "train_mse": 9.800452681266478
+    },
+    "BR01|DEP05": {
+      "alpha": 0.001027116780295455,
+      "gamma": 0.09191403842926228,
+      "train_mse": 9.149208339745448
+    },
+    "BR01|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.15972150482404776,
+      "train_mse": 10.25099263871317
+    },
+    "BR01|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.11142975899472776,
+      "train_mse": 7.4965814556529775
+    },
+    "BR01|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.07317868131344946,
+      "train_mse": 7.527140341465973
+    },
+    "BR02|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.18736705747563975,
+      "train_mse": 9.724057685796616
+    },
+    "BR02|DEP02": {
+      "alpha": 0.001,
+      "gamma": 0.16440398064006786,
+      "train_mse": 7.883482552517057
+    },
+    "BR02|DEP03": {
+      "alpha": 0.09819907338377099,
+      "gamma": 0.014163520297157783,
+      "train_mse": 6.111968272974587
+    },
+    "BR02|DEP04": {
+      "alpha": 0.001116522381379922,
+      "gamma": 0.10783126995024198,
+      "train_mse": 4.896666208396515
+    },
+    "BR02|DEP05": {
+      "alpha": 0.02461235608968515,
+      "gamma": 0.10993448221234253,
+      "train_mse": 5.180440316760924
+    },
+    "BR02|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.16044338959431945,
+      "train_mse": 4.7740829325491765
+    },
+    "BR02|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.08397938456323355,
+      "train_mse": 3.214666551423418
+    },
+    "BR02|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.0993873786439495,
+      "train_mse": 3.484205584795743
+    },
+    "BR03|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.13931591786742875,
+      "train_mse": 9.897494730748218
+    },
+    "BR03|DEP02": {
+      "alpha": 0.015474804509671732,
+      "gamma": 0.0654636686898495,
+      "train_mse": 4.142377769130548
+    },
+    "BR03|DEP03": {
+      "alpha": 0.001,
+      "gamma": 0.12987985682851075,
+      "train_mse": 4.372531860058018
+    },
+    "BR03|DEP04": {
+      "alpha": 0.022338052258052677,
+      "gamma": 0.11127954312771825,
+      "train_mse": 5.154454339918563
+    },
+    "BR03|DEP05": {
+      "alpha": 0.001,
+      "gamma": 0.08944114853830396,
+      "train_mse": 4.144998950812024
+    },
+    "BR03|DEP06": {
+      "alpha": 0.031259967305125654,
+      "gamma": 0.11028319480488015,
+      "train_mse": 3.812167086629144
+    },
+    "BR03|DEP07": {
+      "alpha": 0.025658098977004273,
+      "gamma": 0.11461163816021966,
+      "train_mse": 3.631793762559199
+    },
+    "BR03|DEP08": {
+      "alpha": 0.0017416030139365381,
+      "gamma": 0.0850740719017946,
+      "train_mse": 3.6588417374660422
+    },
+    "BR04|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.06535685173284561,
+      "train_mse": 7.826755471303793
+    },
+    "BR04|DEP02": {
+      "alpha": 0.004518482203467038,
+      "gamma": 0.1384406270070284,
+      "train_mse": 3.3914442307660297
+    },
+    "BR04|DEP03": {
+      "alpha": 0.0071282885034935585,
+      "gamma": 0.059173019555765226,
+      "train_mse": 4.287516163411433
+    },
+    "BR04|DEP04": {
+      "alpha": 0.001,
+      "gamma": 0.056580969680570616,
+      "train_mse": 3.7001789689507514
+    },
+    "BR04|DEP05": {
+      "alpha": 0.006330184559101742,
+      "gamma": 0.0825450849262986,
+      "train_mse": 3.30510426044691
+    },
+    "BR04|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.09851499898442247,
+      "train_mse": 2.8830373413709465
+    },
+    "BR04|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.09633354672173683,
+      "train_mse": 3.008519480650982
+    },
+    "BR04|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.06923373160305418,
+      "train_mse": 3.0222078194929707
+    }
+  },
+  "holt_winters_params_fit_on_train_validation": {
+    "ALL": {
+      "alpha": 0.016100775285710463,
+      "gamma": 0.08069207410365169,
+      "train_mse": 212.874536804416
+    },
+    "BR01": {
+      "alpha": 0.03031094357943724,
+      "gamma": 0.03569836245969984,
+      "train_mse": 96.0587310894035
+    },
+    "BR02": {
+      "alpha": 0.09400795818131019,
+      "gamma": 0.065025096951158,
+      "train_mse": 38.051141473220106
+    },
+    "BR03": {
+      "alpha": 0.001,
+      "gamma": 0.10923749994357902,
+      "train_mse": 37.624296981825616
+    },
+    "BR04": {
+      "alpha": 0.004279915272654967,
+      "gamma": 0.09765546920746185,
+      "train_mse": 30.7530673459734
+    },
+    "DEP01": {
+      "alpha": 0.012087483602854044,
+      "gamma": 0.09910642445377116,
+      "train_mse": 52.04935916642365
+    },
+    "DEP02": {
+      "alpha": 0.02228384164928164,
+      "gamma": 0.10170420450994519,
+      "train_mse": 29.027741318744752
+    },
+    "DEP03": {
+      "alpha": 0.001,
+      "gamma": 0.08096641378384127,
+      "train_mse": 30.47730795539726
+    },
+    "DEP04": {
+      "alpha": 0.00900635303632282,
+      "gamma": 0.06553746888933618,
+      "train_mse": 23.943962374866302
+    },
+    "DEP05": {
+      "alpha": 0.001037360140429266,
+      "gamma": 0.08006959072053724,
+      "train_mse": 19.588013177051643
+    },
+    "DEP06": {
+      "alpha": 0.010733297042219682,
+      "gamma": 0.1704767054354539,
+      "train_mse": 20.06696034832253
+    },
+    "DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.10797269913217172,
+      "train_mse": 20.902407000535145
+    },
+    "DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.09453905886960577,
+      "train_mse": 18.65760240293494
+    },
+    "BR01|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.0763036763272965,
+      "train_mse": 17.674220199883536
+    },
+    "BR01|DEP02": {
+      "alpha": 0.02003461412145321,
+      "gamma": 0.10047060851539912,
+      "train_mse": 15.273273210339703
+    },
+    "BR01|DEP03": {
+      "alpha": 0.01007159591561567,
+      "gamma": 0.07151231644492256,
+      "train_mse": 15.62690207439537
+    },
+    "BR01|DEP04": {
+      "alpha": 0.004097827501120295,
+      "gamma": 0.08085740647897702,
+      "train_mse": 9.367226682818714
+    },
+    "BR01|DEP05": {
+      "alpha": 0.0026551058163350265,
+      "gamma": 0.07839428964281006,
+      "train_mse": 9.191036705521922
+    },
+    "BR01|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.14950120176091083,
+      "train_mse": 9.458386692276058
+    },
+    "BR01|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.08850251643826326,
+      "train_mse": 8.20361254673548
+    },
+    "BR01|DEP08": {
+      "alpha": 0.018933360387379153,
+      "gamma": 0.07371816312189958,
+      "train_mse": 7.365210420388079
+    },
+    "BR02|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.16884733898498408,
+      "train_mse": 9.528294050383609
+    },
+    "BR02|DEP02": {
+      "alpha": 0.001,
+      "gamma": 0.1567333756147023,
+      "train_mse": 7.81715234104218
+    },
+    "BR02|DEP03": {
+      "alpha": 0.052202144278800724,
+      "gamma": 0.03784795772995535,
+      "train_mse": 6.489218061427742
+    },
+    "BR02|DEP04": {
+      "alpha": 0.001,
+      "gamma": 0.11296729827063257,
+      "train_mse": 4.651077158713812
+    },
+    "BR02|DEP05": {
+      "alpha": 0.025759493232064185,
+      "gamma": 0.0986944941442819,
+      "train_mse": 4.726491861382253
+    },
+    "BR02|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.14513450995794244,
+      "train_mse": 4.5110963577986105
+    },
+    "BR02|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.09564093134533355,
+      "train_mse": 3.1017587041063517
+    },
+    "BR02|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.08954496214962927,
+      "train_mse": 3.4738145942259817
+    },
+    "BR03|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.12477456582246577,
+      "train_mse": 9.366119741781956
+    },
+    "BR03|DEP02": {
+      "alpha": 0.015131734236935328,
+      "gamma": 0.0504773683232427,
+      "train_mse": 4.051558468034856
+    },
+    "BR03|DEP03": {
+      "alpha": 0.001,
+      "gamma": 0.1136449772194723,
+      "train_mse": 4.250741428354481
+    },
+    "BR03|DEP04": {
+      "alpha": 0.01778510798291689,
+      "gamma": 0.09622565264177668,
+      "train_mse": 5.146412774651682
+    },
+    "BR03|DEP05": {
+      "alpha": 0.001,
+      "gamma": 0.08601673773899829,
+      "train_mse": 4.219501845665568
+    },
+    "BR03|DEP06": {
+      "alpha": 0.03153383992051929,
+      "gamma": 0.10315206314101204,
+      "train_mse": 3.7762465325680656
+    },
+    "BR03|DEP07": {
+      "alpha": 0.023520066673050677,
+      "gamma": 0.1047133646057608,
+      "train_mse": 3.8233105649421377
+    },
+    "BR03|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.09167854449090446,
+      "train_mse": 3.486536235343722
+    },
+    "BR04|DEP01": {
+      "alpha": 0.001,
+      "gamma": 0.07569050874331996,
+      "train_mse": 8.527053954433782
+    },
+    "BR04|DEP02": {
+      "alpha": 0.0012079501938274432,
+      "gamma": 0.13503053982699345,
+      "train_mse": 3.5810385318384172
+    },
+    "BR04|DEP03": {
+      "alpha": 0.02653578688761349,
+      "gamma": 0.041393815711398024,
+      "train_mse": 4.438155285678938
+    },
+    "BR04|DEP04": {
+      "alpha": 0.001,
+      "gamma": 0.06533790591139058,
+      "train_mse": 3.816442689375009
+    },
+    "BR04|DEP05": {
+      "alpha": 0.0065807816990834656,
+      "gamma": 0.07243416476699345,
+      "train_mse": 3.5242922771705087
+    },
+    "BR04|DEP06": {
+      "alpha": 0.001,
+      "gamma": 0.08937373355137697,
+      "train_mse": 2.8825785539834627
+    },
+    "BR04|DEP07": {
+      "alpha": 0.001,
+      "gamma": 0.08403134924489472,
+      "train_mse": 2.9538835053356123
+    },
+    "BR04|DEP08": {
+      "alpha": 0.001,
+      "gamma": 0.06409788483359499,
+      "train_mse": 3.034641924839746
+    }
+  },
+  "roster_assumption": "available_slots for the next 7 days is known at the forecast origin",
+  "random_seed": 42,
+  "sklearn_version": "1.9.1",
+  "input_sha256": "7746652f9104aea8e6dfd89dfd18a3a6dc118d8b036eaefa4a823de23d5da3b3",
+  "model_file_sha256": {
+    "selected_model.joblib": "0d9c378552a3d8fca511b2046c56b375e6d6fc2f8d6217ab7917a61497777edd",
+    "fallback_model.joblib": "1206cda5bf8e3f0d0a5fddd92416c7fb7e5edb8a49ff2f93b7c5908bedcc912e"
+  }
+}

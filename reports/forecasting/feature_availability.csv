@@ -1,0 +1,12 @@
+feature,source dates,basis,available_at_origin
+horizon,-,design choice,True
+target_day_of_week / target_is_saturday,d (calendar),calendar is known in advance,True
+target_network_closed,d (calendar),Sundays and public holidays are published in advance,True
+same_weekday_lag_1..4,"d-7, d-14, d-21, d-28 (all <= t because h <= 7)",observed demand,True
+seasonal_mean_4w,d-7 .. d-28,observed demand,True
+weekday_history_mean,all same-weekday dates <= d-7 <= t,observed demand,True
+last_open_value,latest open day <= t,observed demand,True
+rolling_mean_7 / rolling_mean_28,t-6..t / t-27..t,observed demand,True
+scale (rolling_mean_28),t-27..t,observed demand,True
+utilisation_mean_4w,d-7 .. d-28 (demand / slots),observed demand and past roster,True
+"target_slots, slots_ratio_vs_last_week",d (roster),ASSUMPTION: roster for the next 7 days is published by t,True

@@ -1,0 +1,496 @@
+model,series_level,series_id,n,actual_total,mae,rmse,wape_pct,bias_pct,mase,series_name
+naive_last_value,total,ALL,329,109361.0,92.8116,141.3752,27.9213,-10.1672,6.0256,"All branches, all departments"
+naive_last_value,branch,BR01,329,50687.0,44.1611,65.8415,28.6642,-9.8704,3.9553,Colombo
+naive_last_value,branch,BR02,329,23702.0,23.1793,33.8609,32.1745,-10.708,3.3298,Kandy
+naive_last_value,branch,BR03,329,19460.0,18.3587,26.1714,31.038,-10.483,2.8014,Galle
+naive_last_value,branch,BR04,329,15512.0,14.9787,19.4045,31.769,-9.9149,2.4744,Negombo
+naive_last_value,department,DEP01,329,26089.0,24.6231,34.2667,31.0514,-10.054,3.3023,General Medicine
+naive_last_value,department,DEP02,329,18270.0,15.8997,22.181,28.6316,-9.2556,2.7781,Cardiology
+naive_last_value,department,DEP03,329,15925.0,16.0426,22.1915,33.1429,-10.1099,2.8367,Pediatrics
+naive_last_value,department,DEP04,329,13174.0,13.9909,18.7928,34.94,-11.8946,2.7874,Orthopedics
+naive_last_value,department,DEP05,329,11053.0,12.3191,16.2047,36.6688,-9.5268,2.6629,Dermatology
+naive_last_value,department,DEP06,329,9093.0,10.541,13.8518,38.1392,-10.0957,2.1021,Neurology
+naive_last_value,department,DEP07,329,7756.0,10.1033,13.0174,42.8571,-11.7329,2.168,ENT
+naive_last_value,department,DEP08,329,8001.0,7.7599,9.9977,31.9085,-9.3363,1.6844,Gastroenterology
+naive_last_value,branch_department,BR01|DEP01,329,12313.0,11.4863,15.6363,30.6911,-9.3803,2.6262,Colombo - General Medicine
+naive_last_value,branch_department,BR01|DEP02,329,8379.0,8.3526,11.0547,32.7963,-9.5954,1.9597,Colombo - Cardiology
+naive_last_value,branch_department,BR01|DEP03,329,7126.0,8.31,11.0915,38.3665,-10.188,1.8668,Colombo - Pediatrics
+naive_last_value,branch_department,BR01|DEP04,329,6132.0,6.3587,8.3064,34.1161,-9.9478,1.9011,Colombo - Orthopedics
+naive_last_value,branch_department,BR01|DEP05,329,5110.0,6.7903,8.8197,43.7182,-10.5675,2.0243,Colombo - Dermatology
+naive_last_value,branch_department,BR01|DEP06,329,4151.0,5.3891,6.9691,42.7126,-11.1539,1.557,Colombo - Neurology
+naive_last_value,branch_department,BR01|DEP07,329,3633.0,5.7933,7.1786,52.4635,-11.9461,2.0506,Colombo - ENT
+naive_last_value,branch_department,BR01|DEP08,329,3843.0,3.5957,4.6044,30.7832,-7.0518,1.2366,Colombo - Gastroenterology
+naive_last_value,branch_department,BR02|DEP01,329,5719.0,6.2188,8.3291,35.7755,-9.757,2.1603,Kandy - General Medicine
+naive_last_value,branch_department,BR02|DEP02,329,3976.0,5.1945,6.4627,42.9829,-10.337,1.8045,Kandy - Cardiology
+naive_last_value,branch_department,BR02|DEP03,329,3528.0,4.4407,5.571,41.4116,-7.6814,1.6633,Kandy - Pediatrics
+naive_last_value,branch_department,BR02|DEP04,329,2821.0,4.4286,5.8255,51.6484,-15.9163,1.9046,Kandy - Orthopedics
+naive_last_value,branch_department,BR02|DEP05,329,2457.0,3.003,3.8053,40.2116,-11.0704,1.1563,Kandy - Dermatology
+naive_last_value,branch_department,BR02|DEP06,329,1946.0,3.3313,4.1448,56.3207,-12.4358,1.4387,Kandy - Neurology
+naive_last_value,branch_department,BR02|DEP07,329,1624.0,2.6839,3.3212,54.3719,-13.3621,1.3387,Kandy - ENT
+naive_last_value,branch_department,BR02|DEP08,329,1631.0,2.5289,3.0923,51.0116,-7.2348,1.2404,Kandy - Gastroenterology
+naive_last_value,branch_department,BR03|DEP01,329,4704.0,5.8845,7.5926,41.1565,-11.4796,1.7774,Galle - General Medicine
+naive_last_value,branch_department,BR03|DEP02,329,3311.0,3.7477,4.9135,37.2395,-10.3594,1.7789,Galle - Cardiology
+naive_last_value,branch_department,BR03|DEP03,329,2779.0,3.4954,4.5563,41.3818,-11.0112,1.6477,Galle - Pediatrics
+naive_last_value,branch_department,BR03|DEP04,329,2303.0,3.228,4.0121,46.1138,-10.2475,1.4209,Galle - Orthopedics
+naive_last_value,branch_department,BR03|DEP05,329,1904.0,3.1611,3.9233,54.6218,-8.2983,1.497,Galle - Dermatology
+naive_last_value,branch_department,BR03|DEP06,329,1701.0,2.5745,3.249,49.7942,-6.9959,1.2935,Galle - Neurology
+naive_last_value,branch_department,BR03|DEP07,329,1400.0,2.8723,3.6005,67.5,-13.0714,1.4122,Galle - ENT
+naive_last_value,branch_department,BR03|DEP08,329,1358.0,2.2158,2.7472,53.6819,-11.4138,1.1326,Galle - Gastroenterology
+naive_last_value,branch_department,BR04|DEP01,329,3353.0,5.1611,6.428,50.6412,-11.0349,1.6612,Negombo - General Medicine
+naive_last_value,branch_department,BR04|DEP02,329,2604.0,2.6535,3.2668,33.5253,-5.1075,1.4088,Negombo - Cardiology
+naive_last_value,branch_department,BR04|DEP03,329,2492.0,3.2371,4.1795,42.7368,-12.3194,1.5053,Negombo - Pediatrics
+naive_last_value,branch_department,BR04|DEP04,329,1918.0,2.9605,3.6736,50.7821,-14.1814,1.4183,Negombo - Orthopedics
+naive_last_value,branch_department,BR04|DEP05,329,1582.0,2.5866,3.2019,53.7927,-5.2465,1.3255,Negombo - Dermatology
+naive_last_value,branch_department,BR04|DEP06,329,1295.0,2.152,2.6817,54.6718,-7.2587,1.1166,Negombo - Neurology
+naive_last_value,branch_department,BR04|DEP07,329,1099.0,1.8116,2.305,54.2311,-6.9154,0.9376,Negombo - ENT
+naive_last_value,branch_department,BR04|DEP08,329,1169.0,2.3678,2.9001,66.6382,-17.3653,1.2286,Negombo - Gastroenterology
+seasonal_naive,total,ALL,329,109361.0,13.6809,17.4813,4.1157,-0.6081,0.8882,"All branches, all departments"
+seasonal_naive,branch,BR01,329,50687.0,9.4255,12.1156,6.1179,-0.4005,0.8442,Colombo
+seasonal_naive,branch,BR02,329,23702.0,5.4255,7.242,7.531,-0.3249,0.7794,Kandy
+seasonal_naive,branch,BR03,329,19460.0,6.0213,7.1978,10.1799,-0.2518,0.9188,Galle
+seasonal_naive,branch,BR04,329,15512.0,6.8085,8.8101,14.4404,-2.1661,1.1247,Negombo
+seasonal_naive,department,DEP01,329,26089.0,8.3404,9.691,10.5178,-0.4293,1.1186,General Medicine
+seasonal_naive,department,DEP02,329,18270.0,6.0426,7.1963,10.8812,-0.3831,1.0558,Cardiology
+seasonal_naive,department,DEP03,329,15925.0,5.5532,6.7588,11.4725,-0.044,0.9819,Pediatrics
+seasonal_naive,department,DEP04,329,13174.0,5.4043,6.5914,13.4963,-1.9129,1.0767,Orthopedics
+seasonal_naive,department,DEP05,329,11053.0,5.5532,6.9205,16.5294,0.0633,1.2004,Dermatology
+seasonal_naive,department,DEP06,329,9093.0,4.6383,6.0035,16.7821,0.0,0.925,Neurology
+seasonal_naive,department,DEP07,329,7756.0,5.6596,7.2669,24.0072,-1.2635,1.2145,ENT
+seasonal_naive,department,DEP08,329,8001.0,4.1489,5.4324,17.0604,-1.6623,0.9006,Gastroenterology
+seasonal_naive,branch_department,BR01|DEP01,329,12313.0,4.7447,5.6361,12.6777,-0.6254,1.0848,Colombo - General Medicine
+seasonal_naive,branch_department,BR01|DEP02,329,8379.0,4.3617,5.3176,17.1261,-1.086,1.0234,Colombo - Cardiology
+seasonal_naive,branch_department,BR01|DEP03,329,7126.0,3.5957,4.5077,16.6012,1.0806,0.8078,Colombo - Pediatrics
+seasonal_naive,branch_department,BR01|DEP04,329,6132.0,2.9149,3.534,15.6393,-0.3425,0.8715,Colombo - Orthopedics
+seasonal_naive,branch_department,BR01|DEP05,329,5110.0,3.5957,4.5406,23.1507,0.137,1.072,Colombo - Dermatology
+seasonal_naive,branch_department,BR01|DEP06,329,4151.0,2.7447,3.4053,21.7538,-0.1686,0.793,Colombo - Neurology
+seasonal_naive,branch_department,BR01|DEP07,329,3633.0,3.8298,4.8772,34.6821,-1.5414,1.3556,Colombo - ENT
+seasonal_naive,branch_department,BR01|DEP08,329,3843.0,2.7021,3.5099,23.133,-0.9107,0.9293,Colombo - Gastroenterology
+seasonal_naive,branch_department,BR02|DEP01,329,5719.0,3.1064,3.9518,17.8703,0.4896,1.0791,Kandy - General Medicine
+seasonal_naive,branch_department,BR02|DEP02,329,3976.0,2.9362,3.667,24.2958,-0.3521,1.02,Kandy - Cardiology
+seasonal_naive,branch_department,BR02|DEP03,329,3528.0,2.7872,3.3802,25.9921,0.9921,1.0439,Kandy - Pediatrics
+seasonal_naive,branch_department,BR02|DEP04,329,2821.0,1.7872,2.4233,20.8437,-2.9777,0.7686,Kandy - Orthopedics
+seasonal_naive,branch_department,BR02|DEP05,329,2457.0,2.0426,2.5765,27.3504,-2.849,0.7865,Kandy - Dermatology
+seasonal_naive,branch_department,BR02|DEP06,329,1946.0,2.2766,2.7637,38.4892,0.3597,0.9832,Kandy - Neurology
+seasonal_naive,branch_department,BR02|DEP07,329,1624.0,1.6596,2.1438,33.6207,-1.7241,0.8278,Kandy - ENT
+seasonal_naive,branch_department,BR02|DEP08,329,1631.0,1.8936,2.2831,38.1974,3.0043,0.9288,Kandy - Gastroenterology
+seasonal_naive,branch_department,BR03|DEP01,329,4704.0,3.2553,4.0186,22.7679,-1.0417,0.9833,Galle - General Medicine
+seasonal_naive,branch_department,BR03|DEP02,329,3311.0,2.1915,2.6538,21.7759,1.0571,1.0402,Galle - Cardiology
+seasonal_naive,branch_department,BR03|DEP03,329,2779.0,2.2766,2.7791,26.9521,0.2519,1.0732,Galle - Pediatrics
+seasonal_naive,branch_department,BR03|DEP04,329,2303.0,2.4468,3.1251,34.9544,-0.304,1.077,Galle - Orthopedics
+seasonal_naive,branch_department,BR03|DEP05,329,1904.0,2.4468,2.9643,42.2794,1.1029,1.1587,Galle - Dermatology
+seasonal_naive,branch_department,BR03|DEP06,329,1701.0,2.1915,2.6857,42.3868,1.2346,1.1011,Galle - Neurology
+seasonal_naive,branch_department,BR03|DEP07,329,1400.0,2.2766,2.9571,53.5,-2.5,1.1193,Galle - ENT
+seasonal_naive,branch_department,BR03|DEP08,329,1358.0,1.7872,2.2503,43.299,-3.0928,0.9136,Galle - Gastroenterology
+seasonal_naive,branch_department,BR04|DEP01,329,3353.0,3.1915,4.1514,31.3152,-0.4175,1.0273,Negombo - General Medicine
+seasonal_naive,branch_department,BR04|DEP02,329,2604.0,2.2553,2.8209,28.4946,0.0,1.1974,Negombo - Cardiology
+seasonal_naive,branch_department,BR04|DEP03,329,2492.0,2.3404,2.9463,30.8989,-5.0562,1.0883,Negombo - Pediatrics
+seasonal_naive,branch_department,BR04|DEP04,329,1918.0,2.5957,3.0458,44.5255,-7.2993,1.2435,Negombo - Orthopedics
+seasonal_naive,branch_department,BR04|DEP05,329,1582.0,2.6596,3.0977,55.3097,3.0973,1.3629,Negombo - Dermatology
+seasonal_naive,branch_department,BR04|DEP06,329,1295.0,1.8085,2.4625,45.9459,-1.6216,0.9384,Negombo - Neurology
+seasonal_naive,branch_department,BR04|DEP07,329,1099.0,1.6383,2.0885,49.0446,1.9108,0.848,Negombo - ENT
+seasonal_naive,branch_department,BR04|DEP08,329,1169.0,1.9787,2.3835,55.6886,-8.982,1.0267,Negombo - Gastroenterology
+moving_average_7d,total,ALL,329,109361.0,64.0613,85.2608,19.2721,-1.8549,4.159,"All branches, all departments"
+moving_average_7d,branch,BR01,329,50687.0,29.6682,40.1072,19.2571,-1.6779,2.6572,Colombo
+moving_average_7d,branch,BR02,329,23702.0,14.9519,20.5015,20.7542,-1.5477,2.1479,Kandy
+moving_average_7d,branch,BR03,329,19460.0,11.7437,16.0236,19.8544,-1.5519,1.792,Galle
+moving_average_7d,branch,BR04,329,15512.0,9.4271,12.4124,19.9942,-3.2824,1.5573,Negombo
+moving_average_7d,department,DEP01,329,26089.0,15.1773,20.6247,19.1396,-1.7389,2.0355,General Medicine
+moving_average_7d,department,DEP02,329,18270.0,9.7933,13.7478,17.6355,-1.5672,1.7111,Cardiology
+moving_average_7d,department,DEP03,329,15925.0,9.614,13.5274,19.8619,-1.1554,1.7,Pediatrics
+moving_average_7d,department,DEP04,329,13174.0,8.9656,11.6456,22.3901,-3.1173,1.7862,Orthopedics
+moving_average_7d,department,DEP05,329,11053.0,7.8622,10.5838,23.4024,-1.4928,1.6995,Dermatology
+moving_average_7d,department,DEP06,329,9093.0,6.5552,8.788,23.7179,-1.0594,1.3072,Neurology
+moving_average_7d,department,DEP07,329,7756.0,6.5856,8.5607,27.9354,-2.5486,1.4132,ENT
+moving_average_7d,department,DEP08,329,8001.0,5.1879,6.7555,21.3328,-2.935,1.1261,Gastroenterology
+moving_average_7d,branch_department,BR01|DEP01,329,12313.0,6.9868,9.6437,18.6686,-2.0493,1.5974,Colombo - General Medicine
+moving_average_7d,branch_department,BR01|DEP02,329,8379.0,5.2497,7.1191,20.613,-2.011,1.2317,Colombo - Cardiology
+moving_average_7d,branch_department,BR01|DEP03,329,7126.0,5.0218,6.9115,23.1851,-0.1333,1.1281,Colombo - Pediatrics
+moving_average_7d,branch_department,BR01|DEP04,329,6132.0,4.0279,5.2442,21.6107,-1.7803,1.2043,Colombo - Orthopedics
+moving_average_7d,branch_department,BR01|DEP05,329,5110.0,4.2842,5.7944,27.5832,-1.7645,1.2772,Colombo - Dermatology
+moving_average_7d,branch_department,BR01|DEP06,329,4151.0,3.3501,4.4469,26.5518,-1.2728,0.9679,Colombo - Neurology
+moving_average_7d,branch_department,BR01|DEP07,329,3633.0,3.7842,4.8422,34.2692,-2.4222,1.3394,Colombo - ENT
+moving_average_7d,branch_department,BR01|DEP08,329,3843.0,2.4721,3.1945,21.164,-2.0817,0.8502,Colombo - Gastroenterology
+moving_average_7d,branch_department,BR02|DEP01,329,5719.0,3.7467,5.1692,21.5539,-0.2973,1.3016,Kandy - General Medicine
+moving_average_7d,branch_department,BR02|DEP02,329,3976.0,3.4828,4.2819,28.8187,-2.1253,1.2099,Kandy - Cardiology
+moving_average_7d,branch_department,BR02|DEP03,329,3528.0,2.9954,3.7898,27.9337,0.3071,1.1219,Kandy - Pediatrics
+moving_average_7d,branch_department,BR02|DEP04,329,2821.0,2.9098,3.7284,33.936,-4.4783,1.2514,Kandy - Orthopedics
+moving_average_7d,branch_department,BR02|DEP05,329,2457.0,2.0578,2.5509,27.5539,-3.4731,0.7923,Kandy - Dermatology
+moving_average_7d,branch_department,BR02|DEP06,329,1946.0,2.1388,2.6712,36.1596,-1.4731,0.9237,Kandy - Neurology
+moving_average_7d,branch_department,BR02|DEP07,329,1624.0,1.8561,2.2796,37.6026,-3.5714,0.9258,Kandy - ENT
+moving_average_7d,branch_department,BR02|DEP08,329,1631.0,1.7756,2.2188,35.8165,1.3591,0.8709,Kandy - Gastroenterology
+moving_average_7d,branch_department,BR03|DEP01,329,4704.0,3.7553,4.9569,26.2649,-2.4695,1.1343,Galle - General Medicine
+moving_average_7d,branch_department,BR03|DEP02,329,3311.0,2.2862,3.1172,22.7172,-0.6292,1.0852,Galle - Cardiology
+moving_average_7d,branch_department,BR03|DEP03,329,2779.0,2.1231,2.9386,25.1349,-1.0615,1.0008,Galle - Pediatrics
+moving_average_7d,branch_department,BR03|DEP04,329,2303.0,2.3384,2.797,33.4057,-0.9263,1.0293,Galle - Orthopedics
+moving_average_7d,branch_department,BR03|DEP05,329,1904.0,2.3131,2.8146,39.9685,-0.5252,1.0954,Galle - Dermatology
+moving_average_7d,branch_department,BR03|DEP06,329,1701.0,1.8825,2.3776,36.41,0.3135,0.9458,Galle - Neurology
+moving_average_7d,branch_department,BR03|DEP07,329,1400.0,2.0583,2.5509,48.369,-3.0119,1.0119,Galle - ENT
+moving_average_7d,branch_department,BR03|DEP08,329,1358.0,1.5724,1.9635,38.0952,-4.9583,0.8038,Galle - Gastroenterology
+moving_average_7d,branch_department,BR04|DEP01,329,3353.0,3.5304,4.3089,34.6406,-2.033,1.1363,Negombo - General Medicine
+moving_average_7d,branch_department,BR04|DEP02,329,2604.0,1.9245,2.3846,24.3152,-0.48,1.0218,Negombo - Cardiology
+moving_average_7d,branch_department,BR04|DEP03,329,2492.0,2.2011,2.6962,29.0597,-6.2533,1.0235,Negombo - Pediatrics
+moving_average_7d,branch_department,BR04|DEP04,329,1918.0,2.1859,2.6626,37.4957,-8.0205,1.0472,Negombo - Orthopedics
+moving_average_7d,branch_department,BR04|DEP05,329,1582.0,1.8566,2.3966,38.6115,1.2958,0.9514,Negombo - Dermatology
+moving_average_7d,branch_department,BR04|DEP06,329,1295.0,1.5912,1.9361,40.4247,-1.5573,0.8257,Negombo - Neurology
+moving_average_7d,branch_department,BR04|DEP07,329,1099.0,1.4554,1.7508,43.5699,-0.8644,0.7533,Negombo - ENT
+moving_average_7d,branch_department,BR04|DEP08,329,1169.0,1.8045,2.2123,50.7841,-9.3812,0.9363,Negombo - Gastroenterology
+seasonal_moving_average_4w,total,ALL,329,109361.0,10.0426,13.8814,3.0212,-0.9249,0.652,"All branches, all departments"
+seasonal_moving_average_4w,branch,BR01,329,50687.0,7.1702,8.9425,4.6541,-0.8562,0.6422,Colombo
+seasonal_moving_average_4w,branch,BR02,329,23702.0,4.3457,5.7664,6.0322,-0.2584,0.6243,Kandy
+seasonal_moving_average_4w,branch,BR03,329,19460.0,4.3777,5.5312,7.4011,0.1529,0.668,Galle
+seasonal_moving_average_4w,branch,BR04,329,15512.0,4.9787,7.2905,10.5596,-3.5199,0.8225,Negombo
+seasonal_moving_average_4w,department,DEP01,329,26089.0,6.016,7.53,7.5865,-1.1202,0.8068,General Medicine
+seasonal_moving_average_4w,department,DEP02,329,18270.0,4.1543,5.2414,7.4808,-0.9291,0.7258,Cardiology
+seasonal_moving_average_4w,department,DEP03,329,15925.0,4.266,5.0429,8.8132,0.2637,0.7543,Pediatrics
+seasonal_moving_average_4w,department,DEP04,329,13174.0,4.0053,5.1788,10.0027,-1.1823,0.798,Orthopedics
+seasonal_moving_average_4w,department,DEP05,329,11053.0,4.3564,5.234,12.9671,-1.5674,0.9417,Dermatology
+seasonal_moving_average_4w,department,DEP06,329,9093.0,3.4362,4.2736,12.4326,-0.4619,0.6852,Neurology
+seasonal_moving_average_4w,department,DEP07,329,7756.0,4.633,5.8176,19.6525,-0.0226,0.9942,ENT
+seasonal_moving_average_4w,department,DEP08,329,8001.0,3.3351,4.2662,13.7139,-2.734,0.724,Gastroenterology
+seasonal_moving_average_4w,branch_department,BR01|DEP01,329,12313.0,3.6543,4.7371,9.7641,-2.9136,0.8355,Colombo - General Medicine
+seasonal_moving_average_4w,branch_department,BR01|DEP02,329,8379.0,2.9947,3.7807,11.7586,-0.8145,0.7026,Colombo - Cardiology
+seasonal_moving_average_4w,branch_department,BR01|DEP03,329,7126.0,2.7447,3.3731,12.6719,3.2417,0.6166,Colombo - Pediatrics
+seasonal_moving_average_4w,branch_department,BR01|DEP04,329,6132.0,2.2819,2.9216,12.2432,-0.2568,0.6823,Colombo - Orthopedics
+seasonal_moving_average_4w,branch_department,BR01|DEP05,329,5110.0,2.9734,3.5421,19.1438,-2.089,0.8864,Colombo - Dermatology
+seasonal_moving_average_4w,branch_department,BR01|DEP06,329,4151.0,2.1968,2.6844,17.4115,-0.2951,0.6347,Colombo - Neurology
+seasonal_moving_average_4w,branch_department,BR01|DEP07,329,3633.0,2.8457,3.691,25.7707,0.3372,1.0073,Colombo - ENT
+seasonal_moving_average_4w,branch_department,BR01|DEP08,329,3843.0,1.8723,2.6508,16.0291,-3.0055,0.6439,Colombo - Gastroenterology
+seasonal_moving_average_4w,branch_department,BR02|DEP01,329,5719.0,2.4681,3.1046,14.1983,2.3256,0.8574,Kandy - General Medicine
+seasonal_moving_average_4w,branch_department,BR02|DEP02,329,3976.0,2.2766,2.8275,18.838,-2.4648,0.7909,Kandy - Cardiology
+seasonal_moving_average_4w,branch_department,BR02|DEP03,329,3528.0,2.1809,2.6946,20.3373,0.2976,0.8168,Kandy - Pediatrics
+seasonal_moving_average_4w,branch_department,BR02|DEP04,329,2821.0,1.5585,1.9396,18.1762,-4.5285,0.6703,Kandy - Orthopedics
+seasonal_moving_average_4w,branch_department,BR02|DEP05,329,2457.0,1.5904,1.9106,21.2963,-1.6382,0.6124,Kandy - Dermatology
+seasonal_moving_average_4w,branch_department,BR02|DEP06,329,1946.0,1.633,1.9416,27.6079,-1.1691,0.7052,Kandy - Neurology
+seasonal_moving_average_4w,branch_department,BR02|DEP07,329,1624.0,1.3404,1.7259,27.1552,0.0,0.6686,Kandy - ENT
+seasonal_moving_average_4w,branch_department,BR02|DEP08,329,1631.0,1.5745,2.0375,31.7597,5.1502,0.7722,Kandy - Gastroenterology
+seasonal_moving_average_4w,branch_department,BR03|DEP01,329,4704.0,2.3032,2.9061,16.1086,-1.4509,0.6957,Galle - General Medicine
+seasonal_moving_average_4w,branch_department,BR03|DEP02,329,3311.0,1.6809,2.0815,16.7019,0.5285,0.7978,Galle - Cardiology
+seasonal_moving_average_4w,branch_department,BR03|DEP03,329,2779.0,1.7181,2.126,20.3401,1.1965,0.8099,Galle - Pediatrics
+seasonal_moving_average_4w,branch_department,BR03|DEP04,329,2303.0,1.9681,2.4282,28.1155,6.231,0.8663,Galle - Orthopedics
+seasonal_moving_average_4w,branch_department,BR03|DEP05,329,1904.0,2.0426,2.3807,35.2941,0.0,0.9673,Galle - Dermatology
+seasonal_moving_average_4w,branch_department,BR03|DEP06,329,1701.0,1.5638,1.9447,30.2469,-0.4115,0.7857,Galle - Neurology
+seasonal_moving_average_4w,branch_department,BR03|DEP07,329,1400.0,1.9255,2.315,45.25,-1.0,0.9467,Galle - ENT
+seasonal_moving_average_4w,branch_department,BR03|DEP08,329,1358.0,1.4096,1.7704,34.1495,-5.5412,0.7205,Galle - Gastroenterology
+seasonal_moving_average_4w,branch_department,BR04|DEP01,329,3353.0,2.7181,3.3859,26.6701,0.0522,0.8749,Negombo - General Medicine
+seasonal_moving_average_4w,branch_department,BR04|DEP02,329,2604.0,1.6489,2.1075,20.8333,-0.8065,0.8755,Negombo - Cardiology
+seasonal_moving_average_4w,branch_department,BR04|DEP03,329,2492.0,2.1117,2.466,27.8792,-9.3399,0.982,Negombo - Pediatrics
+seasonal_moving_average_4w,branch_department,BR04|DEP04,329,1918.0,1.9415,2.3193,33.3029,-8.1204,0.9301,Negombo - Orthopedics
+seasonal_moving_average_4w,branch_department,BR04|DEP05,329,1582.0,1.8989,2.3307,39.4912,-1.6593,0.9731,Negombo - Dermatology
+seasonal_moving_average_4w,branch_department,BR04|DEP06,329,1295.0,1.4787,1.7902,37.5676,0.0,0.7673,Negombo - Neurology
+seasonal_moving_average_4w,branch_department,BR04|DEP07,329,1099.0,1.4894,1.8422,44.586,0.0,0.7709,Negombo - ENT
+seasonal_moving_average_4w,branch_department,BR04|DEP08,329,1169.0,1.5638,1.8941,44.012,-9.5808,0.8115,Negombo - Gastroenterology
+weekday_historical_average,total,ALL,329,109361.0,10.1645,13.309,3.0579,-1.0323,0.6599,"All branches, all departments"
+weekday_historical_average,branch,BR01,329,50687.0,6.7819,8.132,4.402,-1.8253,0.6074,Colombo
+weekday_historical_average,branch,BR02,329,23702.0,4.0976,5.6152,5.6878,0.4867,0.5886,Kandy
+weekday_historical_average,branch,BR03,329,19460.0,4.1837,5.1259,7.0732,0.2011,0.6384,Galle
+weekday_historical_average,branch,BR04,329,15512.0,5.1767,6.964,10.9794,-2.3095,0.8552,Negombo
+weekday_historical_average,department,DEP01,329,26089.0,5.6329,6.7954,7.1035,-0.1824,0.7555,General Medicine
+weekday_historical_average,department,DEP02,329,18270.0,4.0347,4.9683,7.2655,0.5892,0.705,Cardiology
+weekday_historical_average,department,DEP03,329,15925.0,3.9742,4.6293,8.2104,2.1969,0.7027,Pediatrics
+weekday_historical_average,department,DEP04,329,13174.0,3.689,4.596,9.2126,-1.5133,0.7349,Orthopedics
+weekday_historical_average,department,DEP05,329,11053.0,3.66,4.5066,10.8941,-2.1039,0.7911,Dermatology
+weekday_historical_average,department,DEP06,329,9093.0,3.0453,3.9208,11.0185,-4.6312,0.6073,Neurology
+weekday_historical_average,department,DEP07,329,7756.0,4.1796,5.1406,17.7293,-2.6063,0.8969,ENT
+weekday_historical_average,department,DEP08,329,8001.0,3.3038,4.1177,13.5852,-6.0458,0.7172,Gastroenterology
+weekday_historical_average,branch_department,BR01|DEP01,329,12313.0,3.2199,4.1217,8.6035,-3.0132,0.7362,Colombo - General Medicine
+weekday_historical_average,branch_department,BR01|DEP02,329,8379.0,2.6972,3.3221,10.5907,0.8328,0.6328,Colombo - Cardiology
+weekday_historical_average,branch_department,BR01|DEP03,329,7126.0,2.5368,3.1339,11.7123,5.417,0.5699,Colombo - Pediatrics
+weekday_historical_average,branch_department,BR01|DEP04,329,6132.0,2.2709,2.8168,12.184,-2.5362,0.679,Colombo - Orthopedics
+weekday_historical_average,branch_department,BR01|DEP05,329,5110.0,2.5118,3.0116,16.172,-3.1414,0.7488,Colombo - Dermatology
+weekday_historical_average,branch_department,BR01|DEP06,329,4151.0,1.9072,2.4484,15.1159,-3.6926,0.551,Colombo - Neurology
+weekday_historical_average,branch_department,BR01|DEP07,329,3633.0,2.4019,3.2417,21.7509,-3.7957,0.8501,Colombo - ENT
+weekday_historical_average,branch_department,BR01|DEP08,329,3843.0,2.0047,2.6924,17.1619,-10.4807,0.6894,Colombo - Gastroenterology
+weekday_historical_average,branch_department,BR02|DEP01,329,5719.0,2.2061,2.7748,12.6909,0.1718,0.7664,Kandy - General Medicine
+weekday_historical_average,branch_department,BR02|DEP02,329,3976.0,2.2701,2.8022,18.7843,1.5326,0.7886,Kandy - Cardiology
+weekday_historical_average,branch_department,BR02|DEP03,329,3528.0,2.0754,2.7128,19.3539,1.4101,0.7773,Kandy - Pediatrics
+weekday_historical_average,branch_department,BR02|DEP04,329,2821.0,1.5798,1.9779,18.4239,0.3505,0.6794,Kandy - Orthopedics
+weekday_historical_average,branch_department,BR02|DEP05,329,2457.0,1.3065,1.5943,17.4944,-2.802,0.5031,Kandy - Dermatology
+weekday_historical_average,branch_department,BR02|DEP06,329,1946.0,1.442,1.7192,24.3785,-2.2759,0.6227,Kandy - Neurology
+weekday_historical_average,branch_department,BR02|DEP07,329,1624.0,1.2781,1.6718,25.8929,3.0441,0.6375,Kandy - ENT
+weekday_historical_average,branch_department,BR02|DEP08,329,1631.0,1.4234,1.8034,28.7127,2.9832,0.6982,Kandy - Gastroenterology
+weekday_historical_average,branch_department,BR03|DEP01,329,4704.0,1.9781,2.5434,13.8351,-0.3757,0.5975,Galle - General Medicine
+weekday_historical_average,branch_department,BR03|DEP02,329,3311.0,1.5094,1.9017,14.9988,-0.2038,0.7165,Galle - Cardiology
+weekday_historical_average,branch_department,BR03|DEP03,329,2779.0,1.5752,1.8974,18.6482,6.0634,0.7425,Galle - Pediatrics
+weekday_historical_average,branch_department,BR03|DEP04,329,2303.0,1.7607,2.1227,25.1529,1.3953,0.775,Galle - Orthopedics
+weekday_historical_average,branch_department,BR03|DEP05,329,1904.0,1.7605,2.1146,30.4204,3.348,0.8337,Galle - Dermatology
+weekday_historical_average,branch_department,BR03|DEP06,329,1701.0,1.537,1.8986,29.7279,-8.2797,0.7722,Galle - Neurology
+weekday_historical_average,branch_department,BR03|DEP07,329,1400.0,1.7652,2.113,41.4818,-3.9243,0.8678,Galle - ENT
+weekday_historical_average,branch_department,BR03|DEP08,329,1358.0,1.4356,1.6968,34.7795,-0.372,0.7338,Galle - Gastroenterology
+weekday_historical_average,branch_department,BR04|DEP01,329,3353.0,2.8513,3.4786,27.9773,9.8798,0.9178,Negombo - General Medicine
+weekday_historical_average,branch_department,BR04|DEP02,329,2604.0,1.7199,2.081,21.7305,-0.6269,0.9132,Negombo - Cardiology
+weekday_historical_average,branch_department,BR04|DEP03,329,2492.0,1.9355,2.2913,25.5534,-10.2089,0.9,Negombo - Pediatrics
+weekday_historical_average,branch_department,BR04|DEP04,329,1918.0,1.7628,2.0743,30.2375,-4.4767,0.8445,Negombo - Orthopedics
+weekday_historical_average,branch_department,BR04|DEP05,329,1582.0,1.6456,2.0895,34.2224,-4.2301,0.8433,Negombo - Dermatology
+weekday_historical_average,branch_department,BR04|DEP06,329,1295.0,1.4791,1.6944,37.5775,-6.3868,0.7675,Negombo - Neurology
+weekday_historical_average,branch_department,BR04|DEP07,329,1099.0,1.334,1.5824,39.9361,-5.3451,0.6905,Negombo - ENT
+weekday_historical_average,branch_department,BR04|DEP08,329,1169.0,1.4438,1.7407,40.6344,-10.6551,0.7492,Negombo - Gastroenterology
+roster_utilisation_4w,total,ALL,329,109361.0,9.2966,12.5766,2.7968,-0.5723,0.6036,"All branches, all departments"
+roster_utilisation_4w,branch,BR01,329,50687.0,6.7432,7.9515,4.3769,-0.6132,0.604,Colombo
+roster_utilisation_4w,branch,BR02,329,23702.0,3.7411,5.0037,5.1929,0.1538,0.5374,Kandy
+roster_utilisation_4w,branch,BR03,329,19460.0,4.0105,4.8334,6.7804,0.4502,0.612,Galle
+roster_utilisation_4w,branch,BR04,329,15512.0,4.8417,7.036,10.2689,-2.8195,0.7998,Negombo
+roster_utilisation_4w,department,DEP01,329,26089.0,5.3059,6.781,6.6911,-0.7252,0.7116,General Medicine
+roster_utilisation_4w,department,DEP02,329,18270.0,3.6008,4.5126,6.4843,-0.7962,0.6292,Cardiology
+roster_utilisation_4w,department,DEP03,329,15925.0,3.7544,4.473,7.7564,0.7289,0.6639,Pediatrics
+roster_utilisation_4w,department,DEP04,329,13174.0,3.9836,5.2293,9.9484,-0.497,0.7936,Orthopedics
+roster_utilisation_4w,department,DEP05,329,11053.0,4.0895,5.055,12.1728,-1.8604,0.884,Dermatology
+roster_utilisation_4w,department,DEP06,329,9093.0,3.141,4.0586,11.3645,-0.1251,0.6264,Neurology
+roster_utilisation_4w,department,DEP07,329,7756.0,4.4605,5.7481,18.9211,0.6412,0.9572,ENT
+roster_utilisation_4w,department,DEP08,329,8001.0,3.1803,4.0315,13.0774,-2.3206,0.6904,Gastroenterology
+roster_utilisation_4w,branch_department,BR01|DEP01,329,12313.0,3.1525,3.8539,8.4233,-2.1461,0.7208,Colombo - General Medicine
+roster_utilisation_4w,branch_department,BR01|DEP02,329,8379.0,2.6986,3.3758,10.5959,-1.1417,0.6332,Colombo - Cardiology
+roster_utilisation_4w,branch_department,BR01|DEP03,329,7126.0,2.5718,3.3144,11.8738,3.4586,0.5777,Colombo - Pediatrics
+roster_utilisation_4w,branch_department,BR01|DEP04,329,6132.0,2.2154,2.8005,11.8864,-0.7848,0.6624,Colombo - Orthopedics
+roster_utilisation_4w,branch_department,BR01|DEP05,329,5110.0,2.4468,3.1016,15.7534,-2.1918,0.7294,Colombo - Dermatology
+roster_utilisation_4w,branch_department,BR01|DEP06,329,4151.0,2.1223,2.6316,16.8212,0.1686,0.6132,Colombo - Neurology
+roster_utilisation_4w,branch_department,BR01|DEP07,329,3633.0,2.75,3.6494,24.9037,0.6262,0.9734,Colombo - ENT
+roster_utilisation_4w,branch_department,BR01|DEP08,329,3843.0,1.8617,2.5222,15.9381,-2.1858,0.6403,Colombo - Gastroenterology
+roster_utilisation_4w,branch_department,BR02|DEP01,329,5719.0,2.1941,2.7151,12.6224,2.6979,0.7622,Kandy - General Medicine
+roster_utilisation_4w,branch_department,BR02|DEP02,329,3976.0,2.2154,2.8039,18.3319,-1.8266,0.7696,Kandy - Cardiology
+roster_utilisation_4w,branch_department,BR02|DEP03,329,3528.0,2.1011,2.6392,19.5933,0.6779,0.7869,Kandy - Pediatrics
+roster_utilisation_4w,branch_department,BR02|DEP04,329,2821.0,1.4468,1.8544,16.8734,-4.7146,0.6222,Kandy - Orthopedics
+roster_utilisation_4w,branch_department,BR02|DEP05,329,2457.0,1.4929,1.8278,19.9905,-2.0418,0.5748,Kandy - Dermatology
+roster_utilisation_4w,branch_department,BR02|DEP06,329,1946.0,1.4734,1.844,24.9101,-1.8885,0.6363,Kandy - Neurology
+roster_utilisation_4w,branch_department,BR02|DEP07,329,1624.0,1.1915,1.6325,24.1379,0.6466,0.5943,Kandy - ENT
+roster_utilisation_4w,branch_department,BR02|DEP08,329,1631.0,1.5177,1.9961,30.6152,5.5079,0.7444,Kandy - Gastroenterology
+roster_utilisation_4w,branch_department,BR03|DEP01,329,4704.0,2.0957,2.7411,14.6577,-1.7113,0.633,Galle - General Medicine
+roster_utilisation_4w,branch_department,BR03|DEP02,329,3311.0,1.6152,1.9675,16.05,0.9338,0.7667,Galle - Cardiology
+roster_utilisation_4w,branch_department,BR03|DEP03,329,2779.0,1.5053,1.8605,17.8212,1.7003,0.7096,Galle - Pediatrics
+roster_utilisation_4w,branch_department,BR03|DEP04,329,2303.0,1.9699,2.3795,28.1408,8.384,0.8671,Galle - Orthopedics
+roster_utilisation_4w,branch_department,BR03|DEP05,329,1904.0,2.0426,2.3979,35.2941,0.0,0.9673,Galle - Dermatology
+roster_utilisation_4w,branch_department,BR03|DEP06,329,1701.0,1.4167,1.8431,27.4005,-1.749,0.7118,Galle - Neurology
+roster_utilisation_4w,branch_department,BR03|DEP07,329,1400.0,1.8706,2.2913,43.9583,-0.625,0.9197,Galle - ENT
+roster_utilisation_4w,branch_department,BR03|DEP08,329,1358.0,1.3121,1.6838,31.7869,-5.756,0.6707,Galle - Gastroenterology
+roster_utilisation_4w,branch_department,BR04|DEP01,329,3353.0,2.6569,3.3036,26.0699,0.2871,0.8552,Negombo - General Medicine
+roster_utilisation_4w,branch_department,BR04|DEP02,329,2604.0,1.6489,2.1075,20.8333,-0.8065,0.8755,Negombo - Cardiology
+roster_utilisation_4w,branch_department,BR04|DEP03,329,2492.0,1.961,2.3041,25.8895,-7.0693,0.9119,Negombo - Pediatrics
+roster_utilisation_4w,branch_department,BR04|DEP04,329,1918.0,1.8191,2.2229,31.2044,-7.4818,0.8715,Negombo - Orthopedics
+roster_utilisation_4w,branch_department,BR04|DEP05,329,1582.0,1.8333,2.2901,38.1268,-1.2537,0.9395,Negombo - Dermatology
+roster_utilisation_4w,branch_department,BR04|DEP06,329,1295.0,1.2606,1.5891,32.027,-0.4054,0.6541,Negombo - Neurology
+roster_utilisation_4w,branch_department,BR04|DEP07,329,1099.0,1.477,1.8177,44.2144,1.2208,0.7645,Negombo - ENT
+roster_utilisation_4w,branch_department,BR04|DEP08,329,1169.0,1.5248,1.8802,42.9142,-9.1816,0.7912,Negombo - Gastroenterology
+holt_winters,total,ALL,329,109361.0,10.3013,13.3332,3.099,-1.112,0.6688,"All branches, all departments"
+holt_winters,branch,BR01,329,50687.0,6.5495,8.1145,4.2511,-1.3198,0.5866,Colombo
+holt_winters,branch,BR02,329,23702.0,3.9245,5.5456,5.4475,-0.2726,0.5638,Kandy
+holt_winters,branch,BR03,329,19460.0,4.0665,5.1054,6.875,-0.1,0.6205,Galle
+holt_winters,branch,BR04,329,15512.0,4.9683,6.9845,10.5374,-2.6755,0.8207,Negombo
+holt_winters,department,DEP01,329,26089.0,5.8785,7.0821,7.4132,-0.9583,0.7884,General Medicine
+holt_winters,department,DEP02,329,18270.0,4.07,5.0425,7.3291,-0.8087,0.7111,Cardiology
+holt_winters,department,DEP03,329,15925.0,4.1082,4.8005,8.4873,1.38,0.7264,Pediatrics
+holt_winters,department,DEP04,329,13174.0,3.6909,4.6038,9.2174,-1.0419,0.7353,Orthopedics
+holt_winters,department,DEP05,329,11053.0,3.7675,4.6406,11.2143,-2.133,0.8144,Dermatology
+holt_winters,department,DEP06,329,9093.0,3.0791,4.0,11.1406,-1.172,0.614,Neurology
+holt_winters,department,DEP07,329,7756.0,4.2584,5.2692,18.0637,-1.9273,0.9138,ENT
+holt_winters,department,DEP08,329,8001.0,3.2417,4.1339,13.3299,-5.3988,0.7037,Gastroenterology
+holt_winters,branch_department,BR01|DEP01,329,12313.0,3.3513,4.2416,8.9547,-3.4557,0.7662,Colombo - General Medicine
+holt_winters,branch_department,BR01|DEP02,329,8379.0,2.7754,3.4153,10.8977,-0.6142,0.6512,Colombo - Cardiology
+holt_winters,branch_department,BR01|DEP03,329,7126.0,2.5877,3.1688,11.9474,4.5825,0.5813,Colombo - Pediatrics
+holt_winters,branch_department,BR01|DEP04,329,6132.0,2.2079,2.7313,11.8461,-1.0766,0.6601,Colombo - Orthopedics
+holt_winters,branch_department,BR01|DEP05,329,5110.0,2.6169,3.0708,16.8483,-2.6208,0.7801,Colombo - Dermatology
+holt_winters,branch_department,BR01|DEP06,329,4151.0,1.9701,2.4541,15.6144,-0.774,0.5692,Colombo - Neurology
+holt_winters,branch_department,BR01|DEP07,329,3633.0,2.5061,3.3801,22.6946,-2.8749,0.887,Colombo - ENT
+holt_winters,branch_department,BR01|DEP08,329,3843.0,1.837,2.612,15.7269,-8.407,0.6318,Colombo - Gastroenterology
+holt_winters,branch_department,BR02|DEP01,329,5719.0,2.2741,2.9524,13.0825,1.1475,0.79,Kandy - General Medicine
+holt_winters,branch_department,BR02|DEP02,329,3976.0,2.2,2.7451,18.2042,-2.3819,0.7642,Kandy - Cardiology
+holt_winters,branch_department,BR02|DEP03,329,3528.0,2.2119,2.8678,20.6273,2.5248,0.8285,Kandy - Pediatrics
+holt_winters,branch_department,BR02|DEP04,329,2821.0,1.5587,1.8929,18.178,-2.4931,0.6703,Kandy - Orthopedics
+holt_winters,branch_department,BR02|DEP05,329,2457.0,1.3563,1.6751,18.1609,-2.3565,0.5222,Kandy - Dermatology
+holt_winters,branch_department,BR02|DEP06,329,1946.0,1.5498,1.84,26.2014,-0.9757,0.6693,Kandy - Neurology
+holt_winters,branch_department,BR02|DEP07,329,1624.0,1.2315,1.6207,24.948,2.6203,0.6142,Kandy - ENT
+holt_winters,branch_department,BR02|DEP08,329,1631.0,1.4569,1.8545,29.3876,2.3648,0.7146,Kandy - Gastroenterology
+holt_winters,branch_department,BR03|DEP01,329,4704.0,2.0829,2.6632,14.568,-1.2774,0.6292,Galle - General Medicine
+holt_winters,branch_department,BR03|DEP02,329,3311.0,1.5197,1.9227,15.1009,-0.215,0.7213,Galle - Cardiology
+holt_winters,branch_department,BR03|DEP03,329,2779.0,1.635,1.9355,19.3569,2.8979,0.7708,Galle - Pediatrics
+holt_winters,branch_department,BR03|DEP04,329,2303.0,1.8635,2.275,26.6217,5.7161,0.8203,Galle - Orthopedics
+holt_winters,branch_department,BR03|DEP05,329,1904.0,1.76,2.132,30.4115,2.2009,0.8335,Galle - Dermatology
+holt_winters,branch_department,BR03|DEP06,329,1701.0,1.5286,1.9145,29.5651,-2.3412,0.768,Galle - Neurology
+holt_winters,branch_department,BR03|DEP07,329,1400.0,1.7815,2.1664,41.8648,-2.405,0.8759,Galle - ENT
+holt_winters,branch_department,BR03|DEP08,329,1358.0,1.3879,1.6555,33.6238,-2.7712,0.7094,Galle - Gastroenterology
+holt_winters,branch_department,BR04|DEP01,329,3353.0,2.7924,3.4087,27.3995,8.4281,0.8988,Negombo - General Medicine
+holt_winters,branch_department,BR04|DEP02,329,2604.0,1.7017,2.1001,21.4996,-0.3025,0.9035,Negombo - Cardiology
+holt_winters,branch_department,BR04|DEP03,329,2492.0,1.9278,2.2919,25.451,-10.5308,0.8964,Negombo - Pediatrics
+holt_winters,branch_department,BR04|DEP04,329,1918.0,1.7817,2.0838,30.5623,-5.4764,0.8536,Negombo - Orthopedics
+holt_winters,branch_department,BR04|DEP05,329,1582.0,1.6682,2.1207,34.6935,-3.4721,0.8549,Negombo - Dermatology
+holt_winters,branch_department,BR04|DEP06,329,1295.0,1.4629,1.6987,37.1655,-3.4583,0.7591,Negombo - Neurology
+holt_winters,branch_department,BR04|DEP07,329,1099.0,1.3984,1.6524,41.8621,-3.7174,0.7238,Negombo - ENT
+holt_winters,branch_department,BR04|DEP08,329,1169.0,1.4553,1.7591,40.9563,-11.1362,0.7551,Negombo - Gastroenterology
+random_forest,total,ALL,329,109361.0,11.5469,14.887,3.4737,-0.6765,0.7497,"All branches, all departments"
+random_forest,branch,BR01,329,50687.0,7.5781,9.2852,4.9188,-1.5038,0.6787,Colombo
+random_forest,branch,BR02,329,23702.0,4.4414,6.045,6.165,0.0786,0.638,Kandy
+random_forest,branch,BR03,329,19460.0,4.4944,5.6156,7.5985,-0.1069,0.6858,Galle
+random_forest,branch,BR04,329,15512.0,5.2868,7.2896,11.2129,-3.0186,0.8734,Negombo
+random_forest,department,DEP01,329,26089.0,6.5102,7.5118,8.2098,-0.6993,0.8731,General Medicine
+random_forest,department,DEP02,329,18270.0,4.0971,5.2428,7.378,-0.4944,0.7159,Cardiology
+random_forest,department,DEP03,329,15925.0,3.7582,4.5709,7.7642,1.3901,0.6645,Pediatrics
+random_forest,department,DEP04,329,13174.0,3.6923,4.8195,9.2209,-1.3853,0.7356,Orthopedics
+random_forest,department,DEP05,329,11053.0,3.6912,4.5054,10.9873,-2.5458,0.7979,Dermatology
+random_forest,department,DEP06,329,9093.0,3.0203,3.8552,10.9278,-2.3002,0.6023,Neurology
+random_forest,department,DEP07,329,7756.0,4.1666,5.1897,17.674,-0.33,0.8941,ENT
+random_forest,department,DEP08,329,8001.0,3.2795,4.0275,13.4851,-3.7179,0.7119,Gastroenterology
+random_forest,branch_department,BR01|DEP01,329,12313.0,3.421,4.3509,9.1409,-3.5107,0.7822,Colombo - General Medicine
+random_forest,branch_department,BR01|DEP02,329,8379.0,2.8017,3.4613,11.001,0.0142,0.6574,Colombo - Cardiology
+random_forest,branch_department,BR01|DEP03,329,7126.0,2.5517,3.1036,11.7809,4.3449,0.5732,Colombo - Pediatrics
+random_forest,branch_department,BR01|DEP04,329,6132.0,2.2856,2.8503,12.2628,-1.3989,0.6834,Colombo - Orthopedics
+random_forest,branch_department,BR01|DEP05,329,5110.0,2.5543,3.0447,16.4455,-2.7185,0.7615,Colombo - Dermatology
+random_forest,branch_department,BR01|DEP06,329,4151.0,1.8609,2.3847,14.7495,-2.631,0.5377,Colombo - Neurology
+random_forest,branch_department,BR01|DEP07,329,3633.0,2.4359,3.2557,22.0589,-0.9964,0.8622,Colombo - ENT
+random_forest,branch_department,BR01|DEP08,329,3843.0,2.0362,2.64,17.4318,-5.1526,0.7003,Colombo - Gastroenterology
+random_forest,branch_department,BR02|DEP01,329,5719.0,2.2888,2.9387,13.1669,1.0653,0.7951,Kandy - General Medicine
+random_forest,branch_department,BR02|DEP02,329,3976.0,2.3824,2.8717,19.7131,-0.5801,0.8276,Kandy - Cardiology
+random_forest,branch_department,BR02|DEP03,329,3528.0,2.2075,2.8599,20.5855,1.2357,0.8268,Kandy - Pediatrics
+random_forest,branch_department,BR02|DEP04,329,2821.0,1.7552,2.26,20.4704,-0.2814,0.7549,Kandy - Orthopedics
+random_forest,branch_department,BR02|DEP05,329,2457.0,1.3287,1.6064,17.7915,-2.9528,0.5116,Kandy - Dermatology
+random_forest,branch_department,BR02|DEP06,329,1946.0,1.4576,1.7535,24.6426,-1.6619,0.6295,Kandy - Neurology
+random_forest,branch_department,BR02|DEP07,329,1624.0,1.4475,1.7793,29.3237,1.3658,0.722,Kandy - ENT
+random_forest,branch_department,BR02|DEP08,329,1631.0,1.5171,1.9038,30.6026,3.6361,0.7441,Kandy - Gastroenterology
+random_forest,branch_department,BR03|DEP01,329,4704.0,2.0478,2.5772,14.3227,-1.6229,0.6186,Galle - General Medicine
+random_forest,branch_department,BR03|DEP02,329,3311.0,1.6172,1.9914,16.0696,0.1719,0.7676,Galle - Cardiology
+random_forest,branch_department,BR03|DEP03,329,2779.0,1.5605,1.8972,18.4744,4.198,0.7356,Galle - Pediatrics
+random_forest,branch_department,BR03|DEP04,329,2303.0,1.7487,2.1235,24.9815,5.2251,0.7697,Galle - Orthopedics
+random_forest,branch_department,BR03|DEP05,329,1904.0,1.6107,1.9679,27.8312,-1.4012,0.7627,Galle - Dermatology
+random_forest,branch_department,BR03|DEP06,329,1701.0,1.5934,1.9487,30.8193,-4.1969,0.8006,Galle - Neurology
+random_forest,branch_department,BR03|DEP07,329,1400.0,1.71,2.1076,40.1846,-2.6218,0.8407,Galle - ENT
+random_forest,branch_department,BR03|DEP08,329,1358.0,1.4884,1.7761,36.0585,-1.0589,0.7608,Galle - Gastroenterology
+random_forest,branch_department,BR04|DEP01,329,3353.0,2.895,3.5198,28.4058,6.9957,0.9318,Negombo - General Medicine
+random_forest,branch_department,BR04|DEP02,329,2604.0,1.8951,2.2951,23.9438,-2.4289,1.0062,Negombo - Cardiology
+random_forest,branch_department,BR04|DEP03,329,2492.0,1.8875,2.2243,24.9196,-8.6785,0.8777,Negombo - Pediatrics
+random_forest,branch_department,BR04|DEP04,329,1918.0,1.817,2.1165,31.167,-7.0723,0.8705,Negombo - Orthopedics
+random_forest,branch_department,BR04|DEP05,329,1582.0,1.65,2.1023,34.3133,-3.6732,0.8455,Negombo - Dermatology
+random_forest,branch_department,BR04|DEP06,329,1295.0,1.4992,1.7471,38.0877,-4.2295,0.7779,Negombo - Neurology
+random_forest,branch_department,BR04|DEP07,329,1099.0,1.4015,1.684,41.9567,-1.6891,0.7254,Negombo - ENT
+random_forest,branch_department,BR04|DEP08,329,1169.0,1.4801,1.8036,41.6565,-8.4308,0.768,Negombo - Gastroenterology
+gradient_boosting,total,ALL,329,109361.0,10.7136,13.6966,3.2231,-1.1088,0.6956,"All branches, all departments"
+gradient_boosting,branch,BR01,329,50687.0,6.9027,8.4651,4.4804,-1.61,0.6182,Colombo
+gradient_boosting,branch,BR02,329,23702.0,4.2542,5.8144,5.9052,-0.0576,0.6111,Kandy
+gradient_boosting,branch,BR03,329,19460.0,4.1117,5.1673,6.9514,-0.0121,0.6274,Galle
+gradient_boosting,branch,BR04,329,15512.0,5.167,7.0164,10.959,-2.8637,0.8536,Negombo
+gradient_boosting,department,DEP01,329,26089.0,5.8421,7.0231,7.3672,-0.8054,0.7835,General Medicine
+gradient_boosting,department,DEP02,329,18270.0,4.0856,5.182,7.3572,-0.5413,0.7139,Cardiology
+gradient_boosting,department,DEP03,329,15925.0,3.828,4.4927,7.9085,0.9362,0.6769,Pediatrics
+gradient_boosting,department,DEP04,329,13174.0,3.722,4.6949,9.2951,-1.149,0.7415,Orthopedics
+gradient_boosting,department,DEP05,329,11053.0,3.6222,4.541,10.7818,-2.3152,0.783,Dermatology
+gradient_boosting,department,DEP06,329,9093.0,3.0584,3.8914,11.0659,-2.7593,0.6099,Neurology
+gradient_boosting,department,DEP07,329,7756.0,4.203,5.2025,17.8284,-1.5853,0.9019,ENT
+gradient_boosting,department,DEP08,329,8001.0,3.326,3.9976,13.6766,-4.8238,0.722,Gastroenterology
+gradient_boosting,branch_department,BR01|DEP01,329,12313.0,3.3647,4.2804,8.9904,-3.0316,0.7693,Colombo - General Medicine
+gradient_boosting,branch_department,BR01|DEP02,329,8379.0,2.7352,3.4711,10.7396,-0.4385,0.6417,Colombo - Cardiology
+gradient_boosting,branch_department,BR01|DEP03,329,7126.0,2.4792,3.0178,11.4461,4.1321,0.5569,Colombo - Pediatrics
+gradient_boosting,branch_department,BR01|DEP04,329,6132.0,2.2929,2.8217,12.3019,-1.5159,0.6855,Colombo - Orthopedics
+gradient_boosting,branch_department,BR01|DEP05,329,5110.0,2.5749,3.0332,16.5782,-2.9479,0.7676,Colombo - Dermatology
+gradient_boosting,branch_department,BR01|DEP06,329,4151.0,1.9161,2.4366,15.1865,-2.9933,0.5536,Colombo - Neurology
+gradient_boosting,branch_department,BR01|DEP07,329,3633.0,2.3806,3.2199,21.5584,-1.5351,0.8426,Colombo - ENT
+gradient_boosting,branch_department,BR01|DEP08,329,3843.0,2.1045,2.6579,18.0171,-6.7163,0.7238,Colombo - Gastroenterology
+gradient_boosting,branch_department,BR02|DEP01,329,5719.0,2.1752,2.801,12.5136,0.9295,0.7556,Kandy - General Medicine
+gradient_boosting,branch_department,BR02|DEP02,329,3976.0,2.3,2.8635,19.0315,-0.6233,0.799,Kandy - Cardiology
+gradient_boosting,branch_department,BR02|DEP03,329,3528.0,2.1391,2.7696,19.9476,0.4809,0.8012,Kandy - Pediatrics
+gradient_boosting,branch_department,BR02|DEP04,329,2821.0,1.7149,2.2222,20.0005,-0.5209,0.7375,Kandy - Orthopedics
+gradient_boosting,branch_department,BR02|DEP05,329,2457.0,1.3201,1.6257,17.6769,-2.9473,0.5083,Kandy - Dermatology
+gradient_boosting,branch_department,BR02|DEP06,329,1946.0,1.4595,1.7667,24.6746,-1.8107,0.6303,Kandy - Neurology
+gradient_boosting,branch_department,BR02|DEP07,329,1624.0,1.3857,1.7128,28.0724,-0.0389,0.6912,Kandy - ENT
+gradient_boosting,branch_department,BR02|DEP08,329,1631.0,1.5598,1.9618,31.4638,3.8187,0.765,Kandy - Gastroenterology
+gradient_boosting,branch_department,BR03|DEP01,329,4704.0,2.0097,2.5464,14.0556,-1.2311,0.607,Galle - General Medicine
+gradient_boosting,branch_department,BR03|DEP02,329,3311.0,1.5449,1.9059,15.3515,-0.26,0.7333,Galle - Cardiology
+gradient_boosting,branch_department,BR03|DEP03,329,2779.0,1.5393,1.8626,18.2238,4.2204,0.7256,Galle - Pediatrics
+gradient_boosting,branch_department,BR03|DEP04,329,2303.0,1.7331,2.0903,24.758,5.1056,0.7628,Galle - Orthopedics
+gradient_boosting,branch_department,BR03|DEP05,329,1904.0,1.6862,2.0423,29.137,-2.2217,0.7985,Galle - Dermatology
+gradient_boosting,branch_department,BR03|DEP06,329,1701.0,1.6285,1.9952,31.4984,-3.9498,0.8182,Galle - Neurology
+gradient_boosting,branch_department,BR03|DEP07,329,1400.0,1.7654,2.1546,41.4861,-2.7932,0.8679,Galle - ENT
+gradient_boosting,branch_department,BR03|DEP08,329,1358.0,1.4978,1.8288,36.2873,-1.7025,0.7656,Galle - Gastroenterology
+gradient_boosting,branch_department,BR04|DEP01,329,3353.0,2.8586,3.4721,28.0489,5.6189,0.9201,Negombo - General Medicine
+gradient_boosting,branch_department,BR04|DEP02,329,2604.0,1.8614,2.2826,23.5179,-0.9683,0.9883,Negombo - Cardiology
+gradient_boosting,branch_department,BR04|DEP03,329,2492.0,1.9089,2.2573,25.2022,-9.5849,0.8877,Negombo - Pediatrics
+gradient_boosting,branch_department,BR04|DEP04,329,1918.0,1.8015,2.1172,30.902,-7.4789,0.8631,Negombo - Orthopedics
+gradient_boosting,branch_department,BR04|DEP05,329,1582.0,1.677,2.1123,34.8766,-5.2957,0.8594,Negombo - Dermatology
+gradient_boosting,branch_department,BR04|DEP06,329,1295.0,1.5152,1.7893,38.4952,-5.8312,0.7862,Negombo - Neurology
+gradient_boosting,branch_department,BR04|DEP07,329,1099.0,1.4913,1.8376,44.645,-0.6996,0.7719,Negombo - ENT
+gradient_boosting,branch_department,BR04|DEP08,329,1169.0,1.486,1.8497,41.8217,-10.3982,0.7711,Negombo - Gastroenterology
+random_forest_roster,total,ALL,329,109361.0,10.751,13.9986,3.2343,-0.5309,0.698,"All branches, all departments"
+random_forest_roster,branch,BR01,329,50687.0,6.751,8.2216,4.3819,-1.2317,0.6047,Colombo
+random_forest_roster,branch,BR02,329,23702.0,4.116,5.4331,5.7132,0.3167,0.5913,Kandy
+random_forest_roster,branch,BR03,329,19460.0,4.071,4.8345,6.8826,0.3494,0.6212,Galle
+random_forest_roster,branch,BR04,329,15512.0,4.9464,6.939,10.4911,-2.4027,0.8171,Negombo
+random_forest_roster,department,DEP01,329,26089.0,5.6031,6.7107,7.0659,-0.3775,0.7515,General Medicine
+random_forest_roster,department,DEP02,329,18270.0,3.5436,4.4883,6.3812,0.285,0.6192,Cardiology
+random_forest_roster,department,DEP03,329,15925.0,3.4665,4.2937,7.1616,1.6775,0.613,Pediatrics
+random_forest_roster,department,DEP04,329,13174.0,3.7071,4.761,9.2579,-1.4895,0.7386,Orthopedics
+random_forest_roster,department,DEP05,329,11053.0,3.6909,4.5298,10.9862,-2.8414,0.7978,Dermatology
+random_forest_roster,department,DEP06,329,9093.0,2.9057,3.7697,10.5132,-2.5493,0.5794,Neurology
+random_forest_roster,department,DEP07,329,7756.0,4.3225,5.2997,18.3355,-0.1442,0.9275,ENT
+random_forest_roster,department,DEP08,329,8001.0,3.1647,3.8542,13.0131,-2.2695,0.687,Gastroenterology
+random_forest_roster,branch_department,BR01|DEP01,329,12313.0,2.776,3.6108,7.4173,-2.5654,0.6347,Colombo - General Medicine
+random_forest_roster,branch_department,BR01|DEP02,329,8379.0,2.38,2.9867,9.3448,0.0531,0.5584,Colombo - Cardiology
+random_forest_roster,branch_department,BR01|DEP03,329,7126.0,2.2735,2.8334,10.4965,3.15,0.5107,Colombo - Pediatrics
+random_forest_roster,branch_department,BR01|DEP04,329,6132.0,2.1978,2.7148,11.7919,-2.7322,0.6571,Colombo - Orthopedics
+random_forest_roster,branch_department,BR01|DEP05,329,5110.0,2.129,2.6586,13.7071,-3.8339,0.6347,Colombo - Dermatology
+random_forest_roster,branch_department,BR01|DEP06,329,4151.0,1.8726,2.3911,14.8415,-2.9674,0.541,Colombo - Neurology
+random_forest_roster,branch_department,BR01|DEP07,329,3633.0,2.3988,3.2119,21.7236,-0.5929,0.8491,Colombo - ENT
+random_forest_roster,branch_department,BR01|DEP08,329,3843.0,1.8729,2.4667,16.0337,-2.9412,0.6441,Colombo - Gastroenterology
+random_forest_roster,branch_department,BR02|DEP01,329,5719.0,2.0935,2.6057,12.0434,1.052,0.7273,Kandy - General Medicine
+random_forest_roster,branch_department,BR02|DEP02,329,3976.0,2.2621,2.7946,18.7178,-0.2701,0.7858,Kandy - Cardiology
+random_forest_roster,branch_department,BR02|DEP03,329,3528.0,2.1102,2.7689,19.6785,2.1864,0.7904,Kandy - Pediatrics
+random_forest_roster,branch_department,BR02|DEP04,329,2821.0,1.3519,1.8456,15.7669,-5.0206,0.5814,Kandy - Orthopedics
+random_forest_roster,branch_department,BR02|DEP05,329,2457.0,1.2533,1.5375,16.7825,-2.1281,0.4826,Kandy - Dermatology
+random_forest_roster,branch_department,BR02|DEP06,329,1946.0,1.2126,1.5781,20.5015,-4.388,0.5237,Kandy - Neurology
+random_forest_roster,branch_department,BR02|DEP07,329,1624.0,1.3004,1.6935,26.3449,0.2819,0.6486,Kandy - ENT
+random_forest_roster,branch_department,BR02|DEP08,329,1631.0,1.4664,1.8656,29.58,5.0023,0.7192,Kandy - Gastroenterology
+random_forest_roster,branch_department,BR03|DEP01,329,4704.0,1.9372,2.4856,13.5492,-0.573,0.5851,Galle - General Medicine
+random_forest_roster,branch_department,BR03|DEP02,329,3311.0,1.4568,1.7758,14.476,-0.6118,0.6915,Galle - Cardiology
+random_forest_roster,branch_department,BR03|DEP03,329,2779.0,1.4377,1.7672,17.0201,3.812,0.6777,Galle - Pediatrics
+random_forest_roster,branch_department,BR03|DEP04,329,2303.0,1.7063,2.1019,24.3763,6.7885,0.7511,Galle - Orthopedics
+random_forest_roster,branch_department,BR03|DEP05,329,1904.0,1.5416,1.9229,26.6379,-0.3604,0.73,Galle - Dermatology
+random_forest_roster,branch_department,BR03|DEP06,329,1701.0,1.4392,1.8297,27.8368,-4.2114,0.7231,Galle - Neurology
+random_forest_roster,branch_department,BR03|DEP07,329,1400.0,1.7023,2.1308,40.004,-2.3717,0.8369,Galle - ENT
+random_forest_roster,branch_department,BR03|DEP08,329,1358.0,1.3901,1.7063,33.6786,-0.2112,0.7106,Galle - Gastroenterology
+random_forest_roster,branch_department,BR04|DEP01,329,3353.0,2.8698,3.5225,28.1583,8.5899,0.9237,Negombo - General Medicine
+random_forest_roster,branch_department,BR04|DEP02,329,2604.0,1.6471,2.0073,20.8101,0.6162,0.8745,Negombo - Cardiology
+random_forest_roster,branch_department,BR04|DEP03,329,2492.0,1.707,2.0491,22.5362,-8.7128,0.7938,Negombo - Pediatrics
+random_forest_roster,branch_department,BR04|DEP04,329,1918.0,1.7161,2.0623,29.437,-7.4761,0.8221,Negombo - Orthopedics
+random_forest_roster,branch_department,BR04|DEP05,329,1582.0,1.5327,2.0182,31.8758,-2.711,0.7854,Negombo - Dermatology
+random_forest_roster,branch_department,BR04|DEP06,329,1295.0,1.4101,1.7054,35.8249,-4.6896,0.7317,Negombo - Neurology
+random_forest_roster,branch_department,BR04|DEP07,329,1099.0,1.4293,1.6935,42.7883,2.358,0.7398,Negombo - ENT
+random_forest_roster,branch_department,BR04|DEP08,329,1169.0,1.4727,1.8013,41.448,-6.2488,0.7642,Negombo - Gastroenterology
+gradient_boosting_roster,total,ALL,329,109361.0,10.227,13.2083,3.0767,-0.4776,0.664,"All branches, all departments"
+gradient_boosting_roster,branch,BR01,329,50687.0,6.3593,7.6168,4.1277,-1.2737,0.5696,Colombo
+gradient_boosting_roster,branch,BR02,329,23702.0,4.0748,5.3636,5.6561,-0.018,0.5854,Kandy
+gradient_boosting_roster,branch,BR03,329,19460.0,4.0591,4.8302,6.8625,0.399,0.6194,Galle
+gradient_boosting_roster,branch,BR04,329,15512.0,4.916,6.6739,10.4265,-1.8161,0.8121,Negombo
+gradient_boosting_roster,department,DEP01,329,26089.0,5.2931,6.4062,6.675,-0.4036,0.7099,General Medicine
+gradient_boosting_roster,department,DEP02,329,18270.0,3.5296,4.3644,6.356,0.2543,0.6167,Cardiology
+gradient_boosting_roster,department,DEP03,329,15925.0,3.5309,4.1663,7.2945,1.1629,0.6243,Pediatrics
+gradient_boosting_roster,department,DEP04,329,13174.0,3.7727,4.7569,9.4217,-1.4927,0.7516,Orthopedics
+gradient_boosting_roster,department,DEP05,329,11053.0,3.4961,4.4391,10.4063,-2.7141,0.7557,Dermatology
+gradient_boosting_roster,department,DEP06,329,9093.0,2.8813,3.6941,10.425,-2.8469,0.5746,Neurology
+gradient_boosting_roster,department,DEP07,329,7756.0,4.1853,5.1885,17.7536,0.3799,0.8981,ENT
+gradient_boosting_roster,department,DEP08,329,8001.0,3.1193,3.7441,12.8264,-2.3506,0.6771,Gastroenterology
+gradient_boosting_roster,branch_department,BR01|DEP01,329,12313.0,2.8617,3.6824,7.6464,-2.6561,0.6543,Colombo - General Medicine
+gradient_boosting_roster,branch_department,BR01|DEP02,329,8379.0,2.2904,2.9157,8.9931,0.0055,0.5374,Colombo - Cardiology
+gradient_boosting_roster,branch_department,BR01|DEP03,329,7126.0,2.3535,2.9072,10.8661,3.0393,0.5287,Colombo - Pediatrics
+gradient_boosting_roster,branch_department,BR01|DEP04,329,6132.0,2.2775,2.7868,12.2194,-2.7575,0.6809,Colombo - Orthopedics
+gradient_boosting_roster,branch_department,BR01|DEP05,329,5110.0,2.1581,2.6687,13.8948,-4.5582,0.6434,Colombo - Dermatology
+gradient_boosting_roster,branch_department,BR01|DEP06,329,4151.0,1.9555,2.4613,15.4987,-2.9237,0.565,Colombo - Neurology
+gradient_boosting_roster,branch_department,BR01|DEP07,329,3633.0,2.2979,3.1505,20.8091,-0.9345,0.8133,Colombo - ENT
+gradient_boosting_roster,branch_department,BR01|DEP08,329,3843.0,1.8494,2.4589,15.8331,-3.886,0.636,Colombo - Gastroenterology
+gradient_boosting_roster,branch_department,BR02|DEP01,329,5719.0,2.0083,2.5281,11.5533,0.652,0.6977,Kandy - General Medicine
+gradient_boosting_roster,branch_department,BR02|DEP02,329,3976.0,2.258,2.8485,18.6838,-0.3173,0.7844,Kandy - Cardiology
+gradient_boosting_roster,branch_department,BR02|DEP03,329,3528.0,2.0726,2.7113,19.3281,1.8577,0.7763,Kandy - Pediatrics
+gradient_boosting_roster,branch_department,BR02|DEP04,329,2821.0,1.2844,1.8125,14.9794,-4.4564,0.5524,Kandy - Orthopedics
+gradient_boosting_roster,branch_department,BR02|DEP05,329,2457.0,1.1967,1.4928,16.0237,-1.9918,0.4608,Kandy - Dermatology
+gradient_boosting_roster,branch_department,BR02|DEP06,329,1946.0,1.2154,1.5753,20.5474,-4.4368,0.5249,Kandy - Neurology
+gradient_boosting_roster,branch_department,BR02|DEP07,329,1624.0,1.2756,1.6599,25.8416,-1.4492,0.6362,Kandy - ENT
+gradient_boosting_roster,branch_department,BR02|DEP08,329,1631.0,1.5249,1.9085,30.7589,6.0634,0.7479,Kandy - Gastroenterology
+gradient_boosting_roster,branch_department,BR03|DEP01,329,4704.0,1.8629,2.4089,13.0294,-1.0521,0.5627,Galle - General Medicine
+gradient_boosting_roster,branch_department,BR03|DEP02,329,3311.0,1.4562,1.7878,14.4699,-1.4596,0.6912,Galle - Cardiology
+gradient_boosting_roster,branch_department,BR03|DEP03,329,2779.0,1.4268,1.7497,16.8918,3.9655,0.6726,Galle - Pediatrics
+gradient_boosting_roster,branch_department,BR03|DEP04,329,2303.0,1.7488,2.1242,24.9831,6.557,0.7698,Galle - Orthopedics
+gradient_boosting_roster,branch_department,BR03|DEP05,329,1904.0,1.5305,1.9083,26.4459,-0.8927,0.7248,Galle - Dermatology
+gradient_boosting_roster,branch_department,BR03|DEP06,329,1701.0,1.4148,1.8022,27.3646,-3.757,0.7109,Galle - Neurology
+gradient_boosting_roster,branch_department,BR03|DEP07,329,1400.0,1.7339,2.1876,40.747,-3.024,0.8525,Galle - ENT
+gradient_boosting_roster,branch_department,BR03|DEP08,329,1358.0,1.3855,1.7562,33.5659,-0.2865,0.7082,Galle - Gastroenterology
+gradient_boosting_roster,branch_department,BR04|DEP01,329,3353.0,2.8862,3.5166,28.3201,6.5748,0.929,Negombo - General Medicine
+gradient_boosting_roster,branch_department,BR04|DEP02,329,2604.0,1.6963,2.0678,21.432,1.2332,0.9006,Negombo - Cardiology
+gradient_boosting_roster,branch_department,BR04|DEP03,329,2492.0,1.7355,2.0804,22.9121,-9.7121,0.807,Negombo - Pediatrics
+gradient_boosting_roster,branch_department,BR04|DEP04,329,1918.0,1.7202,2.0565,29.5072,-6.6277,0.8241,Negombo - Orthopedics
+gradient_boosting_roster,branch_department,BR04|DEP05,329,1582.0,1.5487,2.0432,32.2067,-3.9738,0.7936,Negombo - Dermatology
+gradient_boosting_roster,branch_department,BR04|DEP06,329,1295.0,1.3884,1.6846,35.2716,-5.3452,0.7204,Negombo - Neurology
+gradient_boosting_roster,branch_department,BR04|DEP07,329,1099.0,1.5417,1.8427,46.1513,2.83,0.7979,Negombo - ENT
+gradient_boosting_roster,branch_department,BR04|DEP08,329,1169.0,1.5179,1.8653,42.7183,-7.047,0.7876,Negombo - Gastroenterology

@@ -1,0 +1,12 @@
+model,level_balanced_mase,mean_mase_45_series,network_wape_pct,network_bias_pct,network_mae,wape_pct_total,wape_pct_branch,wape_pct_department,wape_pct_branch_department,network_weekly_wape_std,uses_roster
+random_forest_roster,0.6692,0.6715,3.0625,0.211,9.909,3.0625,6.3287,8.7805,17.0872,3.3586,True
+gradient_boosting_roster,0.6734,0.6707,3.1884,0.704,10.3163,3.1884,6.3543,8.5793,17.1013,3.0245,True
+weekday_historical_average,0.6915,0.7103,3.0825,-0.1286,9.9735,3.0825,6.3882,9.2341,18.1932,1.5285,False
+gradient_boosting,0.6968,0.7203,3.0637,0.1151,9.9127,3.0637,6.4976,9.2667,18.4901,1.5443,False
+holt_winters,0.7082,0.7254,3.1612,0.3571,10.2283,3.1612,6.5264,9.5271,18.5282,1.8676,False
+random_forest,0.7123,0.7264,3.2297,0.3743,10.4498,3.2297,6.5489,9.5595,18.5444,5.8092,False
+roster_utilisation_4w,0.7287,0.7343,3.3164,0.5496,10.7305,3.3164,6.9314,9.4565,18.7852,1.6621,True
+seasonal_moving_average_4w,0.7754,0.7911,3.4444,0.7521,11.1444,3.4444,7.239,10.443,20.182,3.846,False
+seasonal_naive,1.0031,0.9996,4.7115,0.6593,15.2444,4.7115,9.0934,13.6126,25.1236,2.8666,False
+moving_average_7d,2.3677,1.3793,21.1956,1.0582,68.5797,21.1956,21.9799,23.4496,29.3573,53.9686,False
+naive_last_value,3.5343,2.0597,30.9812,-7.7708,100.2413,30.9812,33.3615,35.885,43.5381,44.2976,False

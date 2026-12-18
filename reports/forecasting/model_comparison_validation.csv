@@ -1,0 +1,12 @@
+model,level_balanced_mase,mean_mase_45_series,network_wape_pct,network_bias_pct,network_mae,wape_pct_total,wape_pct_branch,wape_pct_department,wape_pct_branch_department,network_weekly_wape_std,uses_roster,family
+gradient_boosting_roster,0.6786,0.6967,3.0767,-0.4776,10.227,3.0767,5.839,8.9675,17.2904,0.7954,True,"Gradient Boosting (HistGB, Poisson loss)"
+roster_utilisation_4w,0.6837,0.7347,2.7968,-0.5723,9.2966,2.7968,5.8172,9.4813,18.4901,0.6712,True,Baseline (roster)
+random_forest_roster,0.6929,0.6995,3.2343,-0.5309,10.751,3.2343,5.982,9.1467,17.2523,0.6946,True,"Random Forest (global, direct multi-horizon)"
+weekday_historical_average,0.7021,0.7301,3.0579,-1.0323,10.1645,3.0579,6.089,9.4823,18.2385,0.5979,False,Baseline
+holt_winters,0.7034,0.7365,3.099,-1.112,10.3013,3.099,5.869,9.6552,18.4832,0.382,False,Exponential smoothing
+gradient_boosting,0.7174,0.7443,3.2231,-1.1088,10.7136,3.2231,6.1478,9.5328,18.6241,0.6577,False,"Gradient Boosting (HistGB, Poisson loss)"
+seasonal_moving_average_4w,0.7353,0.7848,3.0212,-0.9249,10.0426,3.0212,6.2792,10.2893,19.7497,0.7598,False,Baseline
+random_forest,0.7438,0.7522,3.4737,-0.6765,11.5469,3.4737,6.5585,9.6916,18.7224,0.5862,False,"Random Forest (global, direct multi-horizon)"
+seasonal_naive,0.9705,1.0134,4.1157,-0.6081,13.6809,4.1157,8.3275,13.6401,25.3664,0.9462,False,Baseline
+moving_average_7d,2.2128,1.3086,19.2721,-1.8549,64.0613,19.2721,19.7924,20.9808,27.3819,2.5564,False,Baseline
+naive_last_value,3.321,1.9867,27.9213,-10.1672,92.8116,27.9213,30.2878,33.4772,41.5203,2.4657,False,Baseline

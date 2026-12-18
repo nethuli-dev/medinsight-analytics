@@ -1,0 +1,80 @@
+{
+  "data_note": "SYNTHETIC data (Module 1 simulation). Results do not describe a real hospital.",
+  "selection": {
+    "selected_model": "roster_utilisation_4w",
+    "selected_info": {
+      "best_score_model": "gradient_boosting_roster",
+      "best_score": 0.6786159801342896,
+      "tied_within_tolerance": [
+        "gradient_boosting_roster",
+        "roster_utilisation_4w"
+      ],
+      "chosen": "roster_utilisation_4w",
+      "rule": "lowest validation level-balanced MASE; models within 2% are tied and the simplest is chosen"
+    },
+    "fallback_model_without_roster": "weekday_historical_average",
+    "fallback_info": {
+      "best_score_model": "weekday_historical_average",
+      "best_score": 0.7021233078733315,
+      "tied_within_tolerance": [
+        "weekday_historical_average",
+        "holt_winters"
+      ],
+      "chosen": "weekday_historical_average",
+      "rule": "lowest validation level-balanced MASE; models within 2% are tied and the simplest is chosen"
+    },
+    "metric": "validation level-balanced MASE (mean of per-level mean MASE)",
+    "intervals": "empirical validation residual quantiles per series (80% and 95%)"
+  },
+  "selection_frozen_sha256": "e586d790b186664c963dc1e308b19bde848df8d80bcd59ffbcf3bebf3eb0c783",
+  "test_selected": {
+    "model": "roster_utilisation_4w",
+    "level_balanced_mase": 0.7286650482565209,
+    "mean_mase_45_series": 0.7342710730532334,
+    "network_wape_pct": 3.3164267092838506,
+    "network_bias_pct": 0.5495621888741636,
+    "network_mae": 10.730482863816192,
+    "wape_pct_total": 3.3164267092838506,
+    "wape_pct_branch": 6.931434539113971,
+    "wape_pct_department": 9.4565393064277,
+    "wape_pct_branch_department": 18.78519917582418,
+    "network_weekly_wape_std": 1.6621219254159092,
+    "uses_roster": true
+  },
+  "test_fallback": {
+    "model": "weekday_historical_average",
+    "level_balanced_mase": 0.6915019180482982,
+    "mean_mase_45_series": 0.7102873197459807,
+    "network_wape_pct": 3.082475921364346,
+    "network_bias_pct": -0.12862647002098154,
+    "network_mae": 9.973522092236639,
+    "wape_pct_total": 3.082475921364346,
+    "wape_pct_branch": 6.3882206959773855,
+    "wape_pct_department": 9.234149531427512,
+    "wape_pct_branch_department": 18.193160997570114,
+    "network_weekly_wape_std": 1.528498974621582,
+    "uses_roster": false
+  },
+  "test_seasonal_naive": {
+    "model": "seasonal_naive",
+    "level_balanced_mase": 1.0031084186680759,
+    "mean_mase_45_series": 0.9995509039582171,
+    "network_wape_pct": 4.711538461538462,
+    "network_bias_pct": 0.6593406593406593,
+    "network_mae": 15.244444444444444,
+    "wape_pct_total": 4.711538461538462,
+    "wape_pct_branch": 9.093406593406593,
+    "wape_pct_department": 13.612637362637361,
+    "wape_pct_branch_department": 25.123626373626372,
+    "network_weekly_wape_std": 2.8666230588927064,
+    "uses_roster": false
+  },
+  "test_interval_coverage_selected": {
+    "coverage_80_pct": 77.55387931034484,
+    "coverage_95_pct": 89.07567049808428
+  },
+  "model_file_sha256": {
+    "selected_model.joblib": "0d9c378552a3d8fca511b2046c56b375e6d6fc2f8d6217ab7917a61497777edd",
+    "fallback_model.joblib": "1206cda5bf8e3f0d0a5fddd92416c7fb7e5edb8a49ff2f93b7c5908bedcc912e"
+  }
+}
