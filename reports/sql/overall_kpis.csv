@@ -1,0 +1,29 @@
+kpi_id,kpi,value,unit,definition
+K01,Total bookings,100000.00,count,"All appointments booked for 2025, any status"
+K02,Completed bookings,86887.00,count,Bookings with status Completed
+K03,No-shows,7722.00,count,Bookings with status No Show
+K04,Cancellations,5391.00,count,Bookings with status Cancelled
+K05,Completion rate,86.89,%,Completed / all bookings
+K06,No-show rate,7.72,%,No-shows / all bookings (main definition)
+K07,Cancellation rate,5.39,%,Cancellations / all bookings
+K08,No-show rate (attended basis),8.16,%,"Secondary definition: no-shows / (completed + no-shows), excluding cancellations (Module 4 target)"
+K09,Unique patients,22195.00,count,Distinct patients with at least one booking in 2025
+K10,Operating days,308.00,days,Dates with at least one scheduled doctor slot
+K11,Bookings per operating day,324.68,count,All bookings / operating days
+K12,Average booking lead time,12.70,days,"Days from booking to appointment, all bookings"
+K13,Average waiting time,4.29,minutes,Completed bookings only
+K14,Average consultation duration,22.99,minutes,Completed bookings only
+K15,Available doctor slots,218624.00,count,Scheduled bookable slots in doctor_schedules
+K16,Booking utilisation,45.74,%,All booked slots (any status) / available slots
+K17,Attended utilisation,39.74,%,Completed bookings / available slots
+K18,Clinical-time utilisation,30.46,%,Consultation minutes / (available slots x 30 minutes); the 30-minute slot is an assumption from this dataset's schedule grid
+K19,Unused booked slots,13113.00,count,Booked slots not used for a visit: no-shows + cancellations
+K20,Billed amount,406020084.02,LKR,"Sum billed for completed visits, by visit date (no payment dates exist)"
+K21,Collected amount,381391850.91,LKR,Sum collected for completed visits
+K22,Pending billed balance,24628233.11,LKR,Billed but not yet collected (payment status Pending); not an overdue-receivables figure
+K23,Collection rate,93.93,%,Collected / billed
+K24,Average bill per completed visit,4672.97,LKR,Billed / completed visits
+K25,Estimated potential billing from no-shows,36040512.56,LKR,"ESTIMATE, not confirmed lost revenue: each no-show valued at its department's average bill per completed visit; the department rows in estimated_noshow_billing_by_dept are rounded separately and add up to LKR 0.01 less"
+K26,Survey responses,29704.00,count,Satisfaction responses (completed visits only)
+K27,Survey response rate,34.19,%,Responses / completed bookings
+K28,Average satisfaction score,4.38,score 1-5,Respondents only; the response rate (K27) limits how representative it is

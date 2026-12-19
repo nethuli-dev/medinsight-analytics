@@ -1,0 +1,9 @@
+department_id,department_name,bookings,share_of_bookings_pct,operating_days,bookings_per_operating_day,completed,no_shows,cancellations,completion_rate_pct,no_show_rate_pct,cancellation_rate_pct,standard_duration_min,avg_consultation_minutes,consultation_vs_standard_minutes,available_slots,booking_utilisation_pct,billed_lkr,avg_bill_per_completed_visit_lkr,rank_by_bookings
+DEP01,General Medicine,24000,24.00,308,77.92,20858,1883,1259,86.91,7.85,5.25,20,20.04,0.04,44630,53.78,73062838.15,3502.87,1
+DEP02,Cardiology,17000,17.00,308,55.19,14786,1273,941,86.98,7.49,5.54,30,29.98,-0.02,31412,54.12,92341466.27,6245.20,2
+DEP03,Pediatrics,15000,15.00,308,48.70,13085,1122,793,87.23,7.48,5.29,20,20.06,0.06,31352,47.84,49036459.06,3747.53,3
+DEP04,Orthopedics,12000,12.00,307,39.09,10436,933,631,86.97,7.78,5.26,25,25.10,0.10,22280,53.86,57264235.54,5487.18,4
+DEP05,Dermatology,10000,10.00,308,32.47,8701,756,543,87.01,7.56,5.43,15,15.13,0.13,22290,44.86,30363282.97,3489.63,5
+DEP06,Neurology,8000,8.00,308,25.97,6937,618,445,86.71,7.73,5.56,30,30.05,0.05,22190,36.05,45201175.38,6515.95,6
+DEP07,ENT,7000,7.00,308,22.73,6037,581,382,86.24,8.30,5.46,20,20.03,0.03,22290,31.40,24053688.36,3984.38,7
+DEP08,Gastroenterology,7000,7.00,307,22.80,6047,556,397,86.39,7.94,5.67,25,24.95,-0.05,22180,31.56,34696938.29,5737.88,7

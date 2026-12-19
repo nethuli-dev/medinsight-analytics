@@ -1,0 +1,5 @@
+branch_id,branch_name,bookings,share_of_bookings_pct,completed,no_shows,cancellations,completion_rate_pct,no_show_rate_pct,cancellation_rate_pct,no_show_rate_attended_basis_pct,avg_waiting_minutes,avg_consultation_minutes,available_slots,booking_utilisation_pct,attended_utilisation_pct,billed_lkr,collected_lkr,pending_billed_lkr,collection_rate_pct,survey_responses,survey_response_rate_pct,avg_satisfaction_respondents,rank_by_bookings,rank_by_no_show_rate
+BR01,Colombo,46000,46.00,39931,3554,2515,86.81,7.73,5.47,8.17,4.67,22.97,89140,51.60,44.80,186361764.07,175091389.53,11270374.54,93.95,13668,34.23,4.37,1,2
+BR02,Kandy,22000,22.00,19128,1681,1191,86.95,7.64,5.41,8.08,3.77,22.99,49176,44.74,38.90,89503393.09,84024476.49,5478916.60,93.88,6538,34.18,4.39,2,4
+BR03,Galle,18000,18.00,15672,1385,943,87.07,7.69,5.24,8.12,4.77,23.04,40154,44.83,39.03,73359302.54,69044454.35,4314848.19,94.12,5317,33.93,4.36,3,3
+BR04,Negombo,14000,14.00,12156,1102,742,86.83,7.87,5.30,8.31,3.27,23.01,40154,34.87,30.27,56795624.32,53231530.54,3564093.78,93.72,4181,34.39,4.40,4,1

@@ -1,0 +1,9 @@
+department_id,department_name,bookings,avg_lead_days,median_lead_days,p90_lead_days,same_day_share_pct,lead_31_90_days_share_pct
+DEP01,General Medicine,24000,12.84,7.00,36.00,12.75,11.07
+DEP02,Cardiology,17000,12.67,7.00,37.00,12.96,11.15
+DEP03,Pediatrics,15000,12.74,7.00,37.00,13.25,10.99
+DEP04,Orthopedics,12000,12.69,7.00,35.00,12.73,10.78
+DEP05,Dermatology,10000,12.69,7.00,35.00,12.91,10.74
+DEP06,Neurology,8000,12.47,7.00,33.00,12.75,10.63
+DEP07,ENT,7000,12.78,7.00,36.00,12.93,10.97
+DEP08,Gastroenterology,7000,12.39,7.00,33.00,13.39,10.39

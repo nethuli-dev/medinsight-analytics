@@ -1,0 +1,9 @@
+department_id,department_name,doctors_with_slots,available_slots,booked,completed,booking_utilisation_pct,attended_utilisation_pct,clinical_time_utilisation_pct
+DEP01,General Medicine,10,44630,24000,20858,53.78,46.74,31.22
+DEP02,Cardiology,7,31412,17000,14786,54.12,47.07,47.03
+DEP03,Pediatrics,7,31352,15000,13085,47.84,41.74,27.90
+DEP04,Orthopedics,5,22280,12000,10436,53.86,46.84,39.18
+DEP05,Dermatology,5,22290,10000,8701,44.86,39.04,19.69
+DEP06,Neurology,5,22190,8000,6937,36.05,31.26,31.31
+DEP07,ENT,5,22290,7000,6037,31.40,27.08,18.08
+DEP08,Gastroenterology,5,22180,7000,6047,31.56,27.26,22.68

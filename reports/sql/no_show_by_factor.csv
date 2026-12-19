@@ -1,0 +1,47 @@
+factor,category,bookings,completed,no_shows,cancellations,no_show_rate_pct,cancellation_rate_pct,no_show_rate_attended_basis_pct,no_show_rate_vs_overall_pp,note
+Branch,Colombo,46000,39931,3554,2515,7.73,5.47,8.17,0.00,Descriptive association in synthetic data; not causal
+Branch,Kandy,22000,19128,1681,1191,7.64,5.41,8.08,-0.08,Descriptive association in synthetic data; not causal
+Branch,Galle,18000,15672,1385,943,7.69,5.24,8.12,-0.03,Descriptive association in synthetic data; not causal
+Branch,Negombo,14000,12156,1102,742,7.87,5.30,8.31,0.15,Descriptive association in synthetic data; not causal
+Department,General Medicine,24000,20858,1883,1259,7.85,5.25,8.28,0.12,Descriptive association in synthetic data; not causal
+Department,Cardiology,17000,14786,1273,941,7.49,5.54,7.93,-0.23,Descriptive association in synthetic data; not causal
+Department,Pediatrics,15000,13085,1122,793,7.48,5.29,7.90,-0.24,Descriptive association in synthetic data; not causal
+Department,Orthopedics,12000,10436,933,631,7.78,5.26,8.21,0.05,Descriptive association in synthetic data; not causal
+Department,Dermatology,10000,8701,756,543,7.56,5.43,7.99,-0.16,Descriptive association in synthetic data; not causal
+Department,Neurology,8000,6937,618,445,7.73,5.56,8.18,0.00,Descriptive association in synthetic data; not causal
+Department,ENT,7000,6037,581,382,8.30,5.46,8.78,0.58,Descriptive association in synthetic data; not causal
+Department,Gastroenterology,7000,6047,556,397,7.94,5.67,8.42,0.22,Descriptive association in synthetic data; not causal
+Weekday,Monday,19367,16653,1671,1043,8.63,5.39,9.12,0.91,Descriptive association in synthetic data; not causal
+Weekday,Tuesday,18465,16017,1445,1003,7.83,5.43,8.28,0.10,Descriptive association in synthetic data; not causal
+Weekday,Wednesday,18979,16525,1431,1023,7.54,5.39,7.97,-0.18,Descriptive association in synthetic data; not causal
+Weekday,Thursday,17367,15090,1327,950,7.64,5.47,8.08,-0.08,Descriptive association in synthetic data; not causal
+Weekday,Friday,19355,16933,1397,1025,7.22,5.30,7.62,-0.50,Descriptive association in synthetic data; not causal
+Weekday,Saturday,6467,5669,451,347,6.97,5.37,7.37,-0.75,Descriptive association in synthetic data; not causal
+Appointment hour,08:00,15949,13829,1230,890,7.71,5.58,8.17,-0.01,Descriptive association in synthetic data; not causal
+Appointment hour,09:00,15928,13871,1196,861,7.51,5.41,7.94,-0.21,Descriptive association in synthetic data; not causal
+Appointment hour,10:00,13145,11387,1029,729,7.83,5.55,8.29,0.11,Descriptive association in synthetic data; not causal
+Appointment hour,11:00,13260,11619,985,656,7.43,4.95,7.81,-0.29,Descriptive association in synthetic data; not causal
+Appointment hour,12:00,13279,11480,1048,751,7.89,5.66,8.37,0.17,Descriptive association in synthetic data; not causal
+Appointment hour,13:00,9514,8236,772,506,8.11,5.32,8.57,0.39,Descriptive association in synthetic data; not causal
+Appointment hour,14:00,9428,8225,713,490,7.56,5.20,7.98,-0.16,Descriptive association in synthetic data; not causal
+Appointment hour,15:00,9497,8240,749,508,7.89,5.35,8.33,0.16,Descriptive association in synthetic data; not causal
+Patient age band,0-17,18050,15683,1396,971,7.73,5.38,8.17,0.01,Descriptive association in synthetic data; not causal
+Patient age band,18-34,22192,19293,1725,1174,7.77,5.29,8.21,0.05,Descriptive association in synthetic data; not causal
+Patient age band,35-49,28193,24494,2109,1590,7.48,5.64,7.93,-0.24,Descriptive association in synthetic data; not causal
+Patient age band,50-64,11750,10241,879,630,7.48,5.36,7.90,-0.24,Descriptive association in synthetic data; not causal
+Patient age band,65+,19815,17176,1613,1026,8.14,5.18,8.58,0.42,Descriptive association in synthetic data; not causal
+Gender,Female,50367,43740,3916,2711,7.77,5.38,8.22,0.05,Descriptive association in synthetic data; not causal
+Gender,Male,47683,41439,3659,2585,7.67,5.42,8.11,-0.05,Descriptive association in synthetic data; not causal
+Gender,Other / Prefer not to say,1950,1708,147,95,7.54,4.87,7.92,-0.18,Descriptive association in synthetic data; not causal
+Insurance type,Insured,37693,32739,2877,2077,7.63,5.51,8.08,-0.09,Descriptive association in synthetic data; not causal
+Insurance type,Self-pay,62307,54148,4845,3314,7.78,5.32,8.21,0.05,Descriptive association in synthetic data; not causal
+SMS reminder sent (descriptive),Yes,67553,58856,4962,3735,7.35,5.53,7.78,-0.38,Descriptive association in synthetic data; not causal
+SMS reminder sent (descriptive),No,32447,28031,2760,1656,8.51,5.10,8.96,0.78,Descriptive association in synthetic data; not causal
+Booked at home branch,Yes,31165,27104,2390,1671,7.67,5.36,8.10,-0.05,Descriptive association in synthetic data; not causal
+Booked at home branch,No,68835,59783,5332,3720,7.75,5.40,8.19,0.02,Descriptive association in synthetic data; not causal
+Appointment sequence in 2025,First appointment in 2025 (by appointment date),22195,19250,1713,1232,7.72,5.55,8.17,0.00,Descriptive association in synthetic data; not causal
+Appointment sequence in 2025,Repeat appointment in 2025 (by appointment date),77805,67637,6009,4159,7.72,5.35,8.16,0.00,Descriptive association in synthetic data; not causal
+Doctor experience band,0-4 years,13598,11825,1047,726,7.70,5.34,8.13,-0.02,Descriptive association in synthetic data; not causal
+Doctor experience band,5-9 years,29195,25439,2180,1576,7.47,5.40,7.89,-0.25,Descriptive association in synthetic data; not causal
+Doctor experience band,10-14 years,38119,33106,2962,2051,7.77,5.38,8.21,0.05,Descriptive association in synthetic data; not causal
+Doctor experience band,15+ years,19088,16517,1533,1038,8.03,5.44,8.49,0.31,Descriptive association in synthetic data; not causal

@@ -1,0 +1,56 @@
+{
+  "module": "Module 7 - SQL Business Analytics",
+  "data_note": "SYNTHETIC data (Module 1 simulation). Results do not describe a real hospital.",
+  "duckdb_version": "1.5.6",
+  "source_file_sha256": {
+    "appointments.csv": "fd7c753df3af9f6b03eabdf5c76c11cd42ae8e126b87a82fdd998b1aad4d7641",
+    "branches.csv": "2e08a8d7c9a1bca215f891df37323500f09bb8624cb6e946db353c1b723a26cb",
+    "capacity_audit.csv": "a19d92ab235e4312d804f99626e6fb75b04d021cbc9236105809a0668de3f7d1",
+    "dataset_metadata.json": "240927d14bf42cac0e81824de6d035ca6afaababe2eaac1389cbacc4b1c320c3",
+    "departments.csv": "181b3e11b7aee06193bc7092cfc3470cba60626cd47356207e9a204a2ef530e3",
+    "doctor_schedules.csv": "549aef760a0bd6ca8d5247f5a001513227053f0f37f353502190331eef630190",
+    "doctors.csv": "52a61bd0f10beb56ad24eadbdceb28a2c06ed3c51f975e66fb0841bc7aaf7179",
+    "patients.csv": "87da01c0f19f3fdf855fcb6d056313c78a4a4ad791e0bc86a4049180aa45a351",
+    "payments.csv": "40bca3bb8ac62f7d5b99ebcfbbebde65e3719620dd5334374ad15d3baceccb25",
+    "satisfaction.csv": "2ff14e4d1fc3758fcd755f80c1ffe3cb52628f2b8394645388502591f2c7a8af"
+  },
+  "row_counts": {
+    "stg_branches": 4,
+    "stg_departments": 8,
+    "stg_patients": 25000,
+    "stg_doctors": 49,
+    "stg_doctor_schedules": 218624,
+    "stg_appointments": 100000,
+    "stg_payments": 86887,
+    "stg_satisfaction": 29704,
+    "stg_capacity_audit": 32,
+    "dim_date": 365,
+    "dim_branch": 4,
+    "dim_department": 8,
+    "dim_doctor": 49,
+    "dim_patient": 25000,
+    "fact_appointment": 100000,
+    "fact_payment": 86887,
+    "fact_satisfaction": 29704,
+    "fact_schedule_slot": 218624
+  },
+  "quality_checks": {
+    "total": 67,
+    "passed": 67,
+    "failed": 0
+  },
+  "analysis_outputs": {
+    "overall_kpis.csv": 28,
+    "branch_performance.csv": 4,
+    "branch_department_matrix.csv": 32,
+    "department_performance.csv": 8,
+    "department_utilisation.csv": 8,
+    "doctor_utilisation.csv": 49,
+    "no_show_by_factor.csv": 46,
+    "lead_time_bands.csv": 4,
+    "lead_time_by_department.csv": 8,
+    "estimated_noshow_billing_by_dept.csv": 8,
+    "revenue_breakdown.csv": 20,
+    "monthly_trends.csv": 12
+  }
+}

@@ -1,0 +1,9 @@
+department_id,department_name,no_shows,completed_visits,avg_bill_per_completed_visit_lkr,estimated_potential_billing_lkr,share_of_estimate_pct,note
+DEP01,General Medicine,1883,20858,3502.87,6595902.02,18.30,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP02,Cardiology,1273,14786,6245.20,7950134.35,22.06,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP03,Pediatrics,1122,13085,3747.53,4204731.15,11.67,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP04,Orthopedics,933,10436,5487.18,5119541.18,14.20,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP05,Dermatology,756,8701,3489.63,2638161.35,7.32,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP06,Neurology,618,6937,6515.95,4026859.79,11.17,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP07,ENT,581,6037,3984.38,2314923.46,6.42,"ESTIMATE: potential billing, not confirmed lost revenue"
+DEP08,Gastroenterology,556,6047,5737.88,3190259.25,8.85,"ESTIMATE: potential billing, not confirmed lost revenue"

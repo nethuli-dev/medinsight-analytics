@@ -13,6 +13,9 @@ joblib==1.6.0
 matplotlib==3.11.2
 seaborn==0.13.2
 
+# SQL analytics (Module 7)
+duckdb==1.5.6
+
 # Notebooks (notebook 01 generates the synthetic data)
 jupyter==1.1.1
 ipykernel==7.4.0

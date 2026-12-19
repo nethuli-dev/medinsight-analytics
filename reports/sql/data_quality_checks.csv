@@ -1,0 +1,68 @@
+check_id,layer,check_name,violations,passed
+S01,source,appointments.appointment_id is unique and not null,0,True
+S02,source,patients.patient_id is unique and not null,0,True
+S03,source,doctors.doctor_id is unique and not null,0,True
+S04,source,branches.branch_id is unique and not null,0,True
+S05,source,departments.department_id is unique and not null,0,True
+S06,source,payments.payment_id is unique and not null,0,True
+S07,source,satisfaction.satisfaction_id is unique and not null,0,True
+S08,source,"doctor_schedules (doctor_id, appointment_date, scheduled_minute) is unique",0,True
+S09,source,"capacity_audit (branch_id, department_id) is unique",0,True
+S10,source,at most one payment per appointment,0,True
+S11,source,at most one survey response per appointment,0,True
+S12,source,appointments.patient_id exists in patients,0,True
+S13,source,appointments.doctor_id exists in doctors,0,True
+S14,source,appointments.branch_id exists in branches,0,True
+S15,source,appointments.department_id exists in departments,0,True
+S16,source,patients.home_branch_id exists in branches,0,True
+S17,source,doctors.branch_id and doctors.department_id exist,0,True
+S18,source,doctor_schedules.doctor_id exists in doctors,0,True
+S19,source,payments.appointment_id exists in appointments,0,True
+S20,source,satisfaction.appointment_id exists in appointments,0,True
+S21,source,capacity_audit branch and department exist,0,True
+S22,source,appointment branch and department equal the doctor's,0,True
+S23,source,schedule branch and department equal the doctor's,0,True
+S24,source,"payment patient, branch and department equal the appointment's",0,True
+S25,source,"survey patient, branch and department equal the appointment's",0,True
+S26,source,"status is Completed, No Show or Cancelled",0,True
+S27,source,visit timings present for every completed booking and for no other,0,True
+S28,source,payments exist only for completed bookings,0,True
+S29,source,every completed booking has a payment,0,True
+S30,source,survey responses exist only for completed bookings,0,True
+S31,source,booked_date is not after appointment_date,0,True
+S32,source,lead_time_days equals the days from booking to appointment,0,True
+S33,source,lead_time_days is between 0 and 90 (the range of the lead-time bands),0,True
+S34,source,"month, weekday_name and day_type agree with appointment_date",0,True
+S35,source,appointment and schedule dates fall in 2025,0,True
+S36,source,no appointment before the patient's registration date,0,True
+S37,source,consultation_duration_minutes equals end time minus start time,0,True
+S38,source,arrival_deviation_minutes equals arrival time minus scheduled time,0,True
+S39,source,schedule scheduled_time equals scheduled_minute,0,True
+S40,source,payment_status is Paid or Pending,0,True
+S41,source,amounts are not negative and collected does not exceed billed,0,True
+S42,source,Paid is collected in full; Pending has nothing collected,0,True
+S43,source,billed amount is within the department tariff range,0,True
+S44,source,satisfaction_score is between 1 and 5,0,True
+S45,source,every appointment matches a scheduled slot of its doctor,0,True
+S46,source,no slot is booked more than once,0,True
+S47,source,capacity_audit equals the schedule slots and bookings per branch and department,0,True
+S48,source,every record table is labelled SYNTHETIC_SIMULATION,0,True
+S49,source,slots start on the 30-minute grid from 08:00; last start 15:30 (Saturday 12:30),0,True
+S50,source,"age is between 0 and 110 and matches age_band (0-17, 18-34, 35-49, 50-64, 65+)",0,True
+S51,source,"gender, insurance_type, payment_method and feedback_channel use the documented values",0,True
+S52,source,waiting and consultation minutes are not negative (NULL allowed for non-completed bookings),0,True
+M01,model,dim_date has one row per day of 2025 (365),0,True
+M02,model,operating days are exactly the dates with scheduled slots,0,True
+M03,model,every booking falls on an operating day,0,True
+M04,model,"dimension rows equal source rows (branch, department, doctor, patient)",0,True
+M05,model,fact_appointment has one row per source appointment,0,True
+M06,model,fact_payment has one row per source payment,0,True
+M07,model,fact_satisfaction has one row per source response,0,True
+M08,model,fact_schedule_slot has one row per source slot,0,True
+M09,model,every booking occupies exactly one slot,0,True
+M10,model,"status flags: exactly one per booking, matching status",0,True
+M11,model,every booking has a lead-time band,0,True
+M12,model,"payment totals in fact_payment equal the source (billed, collected)",0,True
+M13,model,pending equals billed minus collected,0,True
+M14,model,payment and survey dimension keys equal their booking's,0,True
+M15,model,slot booking status equals the booked appointment's status,0,True

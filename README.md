@@ -6,7 +6,7 @@
 
 MedInsight Analytics is a healthcare data analytics and business intelligence project. It explores hospital appointment patterns, patient no-shows, waiting times, doctor utilisation, departmental demand and operational performance.
 
-The project uses Python to turn appointment data into insights and recommendations that can support better hospital management decisions. SQL analysis and a Power BI dashboard are the next planned stages.
+The project uses Python and SQL to turn appointment data into insights and recommendations that can support better hospital management decisions. A Power BI dashboard is the next planned stage.
 
 > **Data notice:** the main dataset is **synthetic**. It simulates a hospital network and is not real patient or hospital data. All results describe the simulation, not a real hospital.
 
@@ -64,7 +64,7 @@ Real and synthetic data are kept in separate folders and are never combined.
 | pandas and NumPy | Data manipulation and calculations |
 | Matplotlib and Seaborn | Charts and visualisations |
 | Jupyter Notebook | Step-by-step analysis notebooks |
-| SQL | *Planned:* business analytics queries |
+| SQL (DuckDB) | Business analytics queries: star schema, data-quality checks, KPIs, CTEs and window functions |
 | Power BI | *Planned:* interactive dashboard |
 
 **Advanced analytical techniques**
@@ -83,9 +83,10 @@ Real and synthetic data are kept in separate folders and are never combined.
 | 3. Data cleaning & feature engineering | Checks data quality, handles missing values, creates analytical features and prepares model-ready datasets, with documented decisions | `03_data_cleaning_feature_engineering.ipynb` | Complete |
 | 4. No-show prediction | Additional analysis: estimates how likely a booking is to be missed | `04_noshow_prediction.ipynb` | Complete |
 | 5. Appointment demand forecasting | Uses past booking patterns to estimate daily demand 1–7 days ahead, for capacity and staff planning | `05_demand_forecasting.ipynb` | Complete |
-| 6. SQL business analytics | KPI queries using joins, aggregations, CTEs and window functions | – | Planned |
-| 7. Power BI dashboard | Interactive dashboard of hospital KPIs, trends and findings | – | Planned |
-| 8. Business insights & recommendations | Turns findings into management recommendations | `02_data_cleaning.ipynb` (section 18) | Started: initial recommendations from the EDA; a consolidated report is planned |
+| 6. Operations optimisation (experimental) | Explores staff rostering, workload balancing and what-if scenarios with mathematical optimisation; an extension outside the main analytics workflow (see [Future Development](#future-development--advanced-operations-optimization)) | `06_operations_optimization.ipynb` | Experimental |
+| 7. SQL business analytics | Builds a DuckDB star schema from the synthetic data, runs 67 data-quality checks and answers KPI questions with joins, aggregations, CTEs and window functions | – (SQL files in `sql/`, run by `src/sql_analytics.py`) | Complete |
+| 8. Power BI dashboard | Interactive dashboard of hospital KPIs, trends and findings | – | Planned |
+| 9. Business insights & recommendations | Turns findings into management recommendations | `02_data_cleaning.ipynb` (section 18) | Started: initial recommendations from the EDA; a consolidated report is planned |
 
 ## Key Analytical Results
 
@@ -97,7 +98,15 @@ All figures come from the **synthetic** dataset. They show what the analysis can
 - The no-show rate rises from 6.3% for same-day bookings to 17.0% for bookings made 31–90 days ahead.
 - Across the network, 45.7% of available doctor slots were booked; individual doctors ranged from 22% to 69%.
 - Average satisfaction falls from 4.44/5 for patients who did not wait to 3.79/5 for waits over 30 minutes.
-- No-shows represent an estimated LKR 36.0M of unrealised billing.
+- No-shows are associated with an estimated LKR 36.0M of potential billing. This is an estimate, not confirmed lost revenue.
+
+**SQL business analytics:** all 67 data-quality checks pass, and the KPIs are defined in SQL with explicit denominators.
+
+- The no-show rate is 7.72% of all bookings (8.16% if cancellations are excluded).
+- Booking utilisation is 45.74% and attended utilisation 39.74%. Clinical-time utilisation is 30.46%, which assumes each slot lasts 30 minutes. That slot length is an assumption based on this dataset's 30-minute scheduling grid, not a universal standard.
+- LKR 406.02M was billed and 93.93% collected. The LKR 24.63M still uncollected is a pending billed balance, not overdue receivables: the data has no payment dates.
+- Satisfaction averages 4.38/5, but only 34.19% of completed visits answered the survey.
+- Group comparisons (for example, SMS reminders) are descriptive associations, not causes.
 
 **No-show prediction:** the selected logistic regression model performs only modestly (ROC-AUC 0.594). A simple model that uses only booking lead time performs about as well (ROC-AUC 0.597), so lead time is the main warning sign in this data.
 
@@ -116,6 +125,7 @@ Detailed methods and limitations:
 - Data cleaning & feature engineering: [feature documentation](docs/MODULE3_FEATURE_DOCUMENTATION.md), [data dictionary](docs/MODULE3_DATA_DICTIONARY.md), [validation report](docs/MODULE3_VALIDATION_REPORT.md)
 - No-show prediction: [docs/MODULE4_NOSHOW_PREDICTION.md](docs/MODULE4_NOSHOW_PREDICTION.md)
 - Demand forecasting: [docs/MODULE5_DEMAND_FORECASTING.md](docs/MODULE5_DEMAND_FORECASTING.md)
+- SQL business analytics: [docs/MODULE7_SQL_ANALYTICS.md](docs/MODULE7_SQL_ANALYTICS.md)
 
 ## Planned Power BI Dashboard
 
@@ -148,7 +158,7 @@ An experimental extension explores how appointment operations could be optimised
 - What-if operational simulations
 - Mathematical optimisation using mixed-integer linear programming (MILP)
 
-An experimental implementation already exists in the repository: `src/operations_optimization.py`, `notebooks/06_operations_optimization.ipynb`, its tests, reports in `reports/optimization/` and documentation in `docs/MODULE6_OPERATIONS_OPTIMIZATION.md`. It sits outside the main data analytics workflow and is kept as an advanced extension for further exploration. It runs on the synthetic data only and has not been validated in a real hospital.
+An experimental implementation already exists in the repository: `src/operations_optimization.py`, `notebooks/06_operations_optimization.ipynb`, its tests, reports in `reports/optimization/` and documentation in `docs/MODULE6_OPERATIONS_OPTIMIZATION.md`. It appears as stage 6 in the [Analytical Workflow](#analytical-workflow) but sits outside the main data analytics workflow and is kept as an advanced extension for further exploration. It runs on the synthetic data only and has not been validated in a real hospital.
 
 Possible future engineering extensions (planned, not started): a PostgreSQL database, an API and a web front end.
 
@@ -160,11 +170,12 @@ data/
   raw/real/           Public Kaggle dataset, unchanged
   processed/          Cleaned and analysis-ready data (generated locally, not stored in the repository)
 notebooks/            Analysis notebooks, run in numbered order
-src/                  Reusable Python code for cleaning, modelling, forecasting and data validation
+sql/                  SQL schema, data-quality checks and analysis queries (Module 7, DuckDB)
+src/                  Reusable Python code for cleaning, modelling, forecasting, SQL analytics and data validation
 models/               Saved no-show and forecasting models; optimisation settings
 reports/              Charts and result tables for each stage
 docs/                 Detailed documentation for each module
-tests/                Automated tests for Modules 1–6 (see Testing below)
+tests/                Automated tests for Modules 1–7 (see Testing below)
 ```
 
 The notebooks `03_eda.ipynb`, `04_machine_learning.ipynb` and `05_forecasting.ipynb` are empty placeholders and are not used.
@@ -204,6 +215,9 @@ python src/demand_forecasting.py
 # Optional: experimental operations optimisation (needs step 5 outputs)
 python src/operations_optimization.py
 
+# 7. SQL business analytics (needs only the raw synthetic files; writes reports/sql/)
+python src/sql_analytics.py
+
 # Optional: automated tests (the earlier steps are not needed; see Testing below)
 python -m unittest discover -s tests -v
 ```
@@ -215,10 +229,10 @@ Steps 3–5 can also be run through their notebooks (`03_…`, `04_…`, `05_…
 The tests use Python's built-in `unittest` (no extra packages). Run them from the project root:
 
 ```bash
-# Fast tests: about 1 minute
+# Fast tests: about 2 minutes
 python -m unittest discover -s tests -v
 
-# Fast tests plus the opt-in slow tests: about 7 minutes
+# Fast tests plus the opt-in slow tests: about 8 minutes
 MEDINSIGHT_SLOW_TESTS=1 python -m unittest discover -s tests -v
 ```
 
@@ -233,6 +247,7 @@ Use the `discover -s tests` form shown above. The test files share a helper modu
 | `test_noshow_model.py` | Module 4: metrics and thresholds against hand-calculated values, leakage and chronology guards, the model-selection rule, saving and loading, and that the committed model reproduces its reported test results |
 | `test_demand_forecasting.py` | Module 5: input validation, features, chronological splits, forecasting models, metrics and prediction intervals |
 | `test_operations_optimization.py` | Module 6 (experimental): staff rostering, demand balancing between clinics, assignment, scenario simulation and saved outputs |
+| `test_sql_analytics.py` | Module 7: source checksums and DuckDB file-access restriction, star schema, the 67 quality checks, 1,765 exported values against an independent Python recalculation, double counting, all-or-nothing publishing, and unchanged source data |
 
 **Slow tests (opt-in):**
 
@@ -255,4 +270,5 @@ Use the `discover -s tests` form shown above. The test files share a helper modu
 - **No-show model:** predictive performance is modest and close to a simple lead-time-only model.
 - **Demand forecasts:** accuracy was measured on synthetic data; the selected model did not beat the simpler backup on test, and its uncertainty ranges are too narrow.
 - **Operations optimisation:** an experimental extension that has not been validated in a real hospital.
+- **SQL analytics:** clinical-time utilisation assumes 30-minute slots. The no-show figure is an estimate of potential billing, not confirmed lost revenue, and the pending balance is not overdue receivables.
 - This is an educational portfolio project, not a production system.
