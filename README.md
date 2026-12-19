@@ -164,7 +164,7 @@ src/                  Reusable Python code for cleaning, modelling, forecasting 
 models/               Saved no-show and forecasting models; optimisation settings
 reports/              Charts and result tables for each stage
 docs/                 Detailed documentation for each module
-tests/                Automated tests (forecasting and optimisation code)
+tests/                Automated tests for Modules 1–6 (see Testing below)
 ```
 
 The notebooks `03_eda.ipynb`, `04_machine_learning.ipynb` and `05_forecasting.ipynb` are empty placeholders and are not used.
@@ -204,11 +204,49 @@ python src/demand_forecasting.py
 # Optional: experimental operations optimisation (needs step 5 outputs)
 python src/operations_optimization.py
 
-# Optional: automated tests (run after the steps above)
+# Optional: automated tests (the earlier steps are not needed; see Testing below)
 python -m unittest discover -s tests -v
 ```
 
 Steps 3–5 can also be run through their notebooks (`03_…`, `04_…`, `05_…`) with the same `jupyter nbconvert` command. `--inplace` overwrites each notebook's saved outputs with the new run.
+
+## Testing
+
+The tests use Python's built-in `unittest` (no extra packages). Run them from the project root:
+
+```bash
+# Fast tests: about 1 minute
+python -m unittest discover -s tests -v
+
+# Fast tests plus the opt-in slow tests: about 7 minutes
+MEDINSIGHT_SLOW_TESTS=1 python -m unittest discover -s tests -v
+```
+
+Use the `discover -s tests` form shown above. The test files share a helper module, `tests/helpers.py`, so running a single file as `python -m unittest tests.test_noshow_model` is not supported; run one file with `python -m unittest discover -s tests -p test_noshow_model.py -v` instead. Slow tests run only when `MEDINSIGHT_SLOW_TESTS` is exactly `1`.
+
+**Fast tests (run every time):**
+
+| File | Covers |
+|---|---|
+| `test_synthetic_data.py` | Module 1 data: the 72 validator checks on the committed files, SHA-256 checksums, metadata and provenance labels, and that the validator catches deliberately broken data |
+| `test_module3_pipeline.py` | Module 3: cleaning, data-quality checks, feature engineering, patient history that uses only earlier appointments, leakage prevention, chronological splits, preprocessing, and a full pipeline run |
+| `test_noshow_model.py` | Module 4: metrics and thresholds against hand-calculated values, leakage and chronology guards, the model-selection rule, saving and loading, and that the committed model reproduces its reported test results |
+| `test_demand_forecasting.py` | Module 5: input validation, features, chronological splits, forecasting models, metrics and prediction intervals |
+| `test_operations_optimization.py` | Module 6 (experimental): staff rostering, demand balancing between clinics, assignment, scenario simulation and saved outputs |
+
+**Slow tests (opt-in):**
+
+| File | Covers |
+|---|---|
+| `test_synthetic_data.py` | Notebook 01 regenerates the 10 synthetic files byte-identical to `SHA256SUMS` |
+| `test_noshow_model.py` | The full Module 4 training run (18 models) reproduces the committed results and reports |
+| `test_notebooks.py` | Notebooks 02, 03 and 04 run end to end; their outputs match the committed docs and reports, and the expected figures are created |
+
+**What the tests change:** nothing in the project. Tests that generate data, models or reports write only to temporary folders, which are deleted afterwards, and several tests check that the committed files are unchanged.
+
+**Fresh clone:** the tests do not need `data/processed/`. Tests that need Module 3 outputs regenerate them in a temporary folder from the committed raw data. The only exception is two Module 5 tests (`TestRealDataset`), which are skipped until step 3 of How to Run has created `data/processed/module3/`.
+
+**Reproducibility:** many tests compare results exactly: file hashes, byte-identical reports and documents, model metrics to many decimal places, and loading the saved model. These exact results are expected in the locked environment: Python 3.14 with `requirements-lock.txt` (verified on macOS with Python 3.14.3). On another platform, or with different library versions (for example after installing `requirements.txt` instead of the lock file), some exact comparisons may fail even though the code is correct. Re-running `python src/noshow_model.py` also rewrites one text field in `models/noshow/model_metadata.json` (`xgboost_note`), which records why XGBoost was unavailable on that machine.
 
 ## Data Disclaimer and Limitations
 
