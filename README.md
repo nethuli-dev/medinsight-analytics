@@ -6,7 +6,7 @@
 
 MedInsight Analytics is a healthcare data analytics and business intelligence project. It explores hospital appointment patterns, patient no-shows, waiting times, doctor utilisation, departmental demand and operational performance.
 
-The project uses Python and SQL to turn appointment data into insights and recommendations that can support better hospital management decisions. A Power BI dashboard is the next planned stage.
+The project uses Python, SQL and Power BI to turn appointment data into insights and recommendations that can support better hospital management decisions.
 
 > **Data notice:** the main dataset is **synthetic**. It simulates a hospital network and is not real patient or hospital data. All results describe the simulation, not a real hospital.
 
@@ -65,7 +65,7 @@ Real and synthetic data are kept in separate folders and are never combined.
 | Matplotlib and Seaborn | Charts and visualisations |
 | Jupyter Notebook | Step-by-step analysis notebooks |
 | SQL (DuckDB) | Business analytics queries: star schema, data-quality checks, KPIs, CTEs and window functions |
-| Power BI | *Planned:* interactive dashboard |
+| Power BI | Seven-page dashboard built in Power BI Service from a prepared Excel source workbook |
 
 **Advanced analytical techniques**
 
@@ -85,7 +85,7 @@ Real and synthetic data are kept in separate folders and are never combined.
 | 5. Appointment demand forecasting | Uses past booking patterns to estimate daily demand 1–7 days ahead, for capacity and staff planning | `05_demand_forecasting.ipynb` | Complete |
 | 6. Operations optimisation (experimental) | Explores staff rostering, workload balancing and what-if scenarios with mathematical optimisation; an extension outside the main analytics workflow (see [Future Development](#future-development--advanced-operations-optimization)) | `06_operations_optimization.ipynb` | Experimental |
 | 7. SQL business analytics | Builds a DuckDB star schema from the synthetic data, runs 67 data-quality checks and answers KPI questions with joins, aggregations, CTEs and window functions | – (SQL files in `sql/`, run by `src/sql_analytics.py`) | Complete |
-| 8. Power BI dashboard | Interactive dashboard of hospital KPIs, trends and findings | – | Planned |
+| 8. Power BI dashboard | Seven-page interactive report of hospital KPIs, trends and forecast backtest accuracy, built in Power BI Service from an Excel workbook of the validated SQL and forecasting outputs | – (workbook built and validated by `src/powerbi/`) | Complete |
 | 9. Business insights & recommendations | Turns findings into management recommendations | `02_data_cleaning.ipynb` (section 18) | Started: initial recommendations from the EDA; a consolidated report is planned |
 
 ## Key Analytical Results
@@ -126,16 +126,25 @@ Detailed methods and limitations:
 - No-show prediction: [docs/MODULE4_NOSHOW_PREDICTION.md](docs/MODULE4_NOSHOW_PREDICTION.md)
 - Demand forecasting: [docs/MODULE5_DEMAND_FORECASTING.md](docs/MODULE5_DEMAND_FORECASTING.md)
 - SQL business analytics: [docs/MODULE7_SQL_ANALYTICS.md](docs/MODULE7_SQL_ANALYTICS.md)
+- Power BI dashboard: [docs/MODULE8_POWER_BI.md](docs/MODULE8_POWER_BI.md)
 
-## Planned Power BI Dashboard
+## Power BI Dashboard
 
-The dashboard is planned and not yet built. It is intended to show:
+The dashboard is complete: a seven-page report authored in Power BI Service. Its data source is `powerbi/medinsight_powerbi_source.xlsx`, an Excel workbook that `src/powerbi/build_workbook.py` prepares from the Module 7 SQL outputs and the Module 5 forecast backtest results. `src/powerbi/validate_workbook.py` checks it cell by cell against those files. The dashboard displays the tested SQL values rather than recalculating them.
 
-- **Executive overview:** appointments, completion, no-show and cancellation rates, revenue and collection rate.
-- **Appointments and no-shows:** trends by month, weekday, lead time, branch and department.
-- **Patient experience:** waiting times and satisfaction.
-- **Doctor and department performance:** utilisation and workload.
-- **Demand outlook:** forecast appointment demand.
+| Page | What it shows |
+|---|---|
+| Executive Overview | Headline KPIs (appointments, unique patients, completion and no-show rates, billed and collected amounts, collection rate, average satisfaction), monthly bookings and cancellations, and bookings by branch |
+| Branch Performance | Bookings, completion rate, no-show rate and booking slot utilisation by branch; branch × department matrices of no-show rate and completed appointments |
+| Department & Doctor Performance | Department performance and utilisation charts, and doctor performance charts filtered by branch and department slicers |
+| Appointments & No-Shows | No-show rates on two labelled bases (7.72% of all bookings, 8.16% if cancellations are excluded), by a selected factor and by booking lead time; lead time by department |
+| Revenue & Payments | Billed, collected and pending amounts and collection rate by branch, department, payment method, insurance type or payment status; estimated potential billing from no-shows |
+| Monthly Trends | January–December 2025 trends in bookings, cancellations, no-shows, revenue, completion and no-show rates, satisfaction and survey response rate |
+| Forecast Accuracy – Backtesting | How accurate the 1–7-day demand forecasts were on the held-out 2025 test period: model comparison, error by branch and department, a 7-day example and interval coverage |
+
+- **Synthetic data:** every page carries a synthetic-data disclaimer. The figures describe the simulated hospital network, not real hospital performance.
+- **Historical backtesting, not a forecast:** the forecasting page compares past forecasts with actual 2025 bookings. It does not provide live forecasts or predictions for 2026.
+- Factor comparisons are descriptive, not causal; the no-show billing figure is an estimate of potential billing, not confirmed lost revenue; satisfaction covers survey respondents only.
 
 ## Expected Business Value
 
