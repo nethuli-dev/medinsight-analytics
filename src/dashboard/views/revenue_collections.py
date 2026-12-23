@@ -227,7 +227,7 @@ def monthly_amounts_figure(monthly: pd.DataFrame) -> go.Figure:
                                      "<extra></extra>")
     charts.style_figure(figure, title="Billed per month, split into collected and pending (LKR)", height=360)
     figure.update_layout(barmode="stack", legend=dict(traceorder="normal"))
-    figure.update_xaxes(type="category", tickangle=0, title_text=None)
+    figure.update_xaxes(type="category", title_text=None)   # Plotly tilts the months only when they would collide
     _amount_axis(figure, "y")
     return figure
 
@@ -255,7 +255,7 @@ def monthly_rate_figure(monthly: pd.DataFrame, k: dict[str, dict]) -> go.Figure:
         hovertemplate="%{customdata[0]}<br>Collection rate: %{customdata[1]}<br>Collected %{customdata[2]} of "
                       "%{customdata[3]}<extra></extra>"))
     charts.style_figure(figure, title="Collection rate by month", height=320)
-    figure.update_xaxes(type="category", tickangle=0, title_text=None)
+    figure.update_xaxes(type="category", title_text=None)   # Plotly tilts the months only when they would collide
     figure.update_yaxes(title_text="Collected ÷ billed", ticksuffix="%", range=[0, 100])
     _reference(figure, k["K23"]["value"], f"Year {show(k['K23'])} (K23)", vertical=False)
     return figure
@@ -350,22 +350,26 @@ def estimate_table(estimate: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
+# Collected and pending cards carry the colours of their chart segments, so the split reads the same everywhere.
+HERO_STYLE = {"K20": ("money", ""), "K21": ("check", COLLECTED), "K22": ("pending", PENDING), "K23": ("target", ""),
+              "K24": ("scale", "")}
 
 
 def _card(k: dict[str, dict], kpi_id: str) -> str:
     kpi = k[kpi_id]
+    icon_name, accent = HERO_STYLE.get(kpi_id, ("", ""))
     if kpi["unit"] == "LKR" and abs(kpi["value"]) >= 1e6:
         return ui.kpi_card(kpi["name"], lkr_short(kpi["value"]), sub=f"{lkr(kpi['value'])}. {kpi['definition']}",
-                           tooltip=f"{kpi_id}: {kpi['definition']}")
-    return ui.kpi_card(kpi["name"], show(kpi), sub=kpi["definition"], tooltip=f"{kpi_id}: {kpi['definition']}")
+                           tooltip=f"{kpi_id}: {kpi['definition']}", accent=accent, icon_name=icon_name)
+    return ui.kpi_card(kpi["name"], show(kpi), sub=kpi["definition"], tooltip=f"{kpi_id}: {kpi['definition']}",
+                       accent=accent, icon_name=icon_name)
 
 
 def render() -> None:
     ui.page_header("Section 4 · Revenue & Collections", "Billing, collections and pending balances",
                    "What the simulated network billed for completed visits in 2025, how much was collected and what "
-                   "was still pending, by month and by group, with a separate estimate linked to no-shows.")
+                   "was still pending, by month and by group, with a separate estimate linked to no-shows.",
+                   meta="January–December 2025 · amounts in LKR")
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -377,47 +381,63 @@ def render() -> None:
     breakdown, estimate, monthly = (frames["revenue_breakdown"], frames["estimated_noshow_billing_by_dept"],
                                     frames["monthly_trends"])
 
-    ui.kpi_cards([_card(k, i) for i in HERO_KPIS], stretch=True)
+    ui.kpi_cards([_card(k, i) for i in HERO_KPIS], hero=True)
     ui.heading("Billed, collected and pending")
-    _chart(composition_figure(k), "rev_composition")
-    ui.caption(f"Collected ({lkr(k['K21']['value'])}) plus pending ({lkr(k['K22']['value'])}) equals billed "
-               f"({lkr(k['K20']['value'])}). Network level, all of 2025. Amounts are billed for completed visits only.")
-
-    ui.heading("Key takeaways")
-    ui.takeaways("What the 2025 revenue figures show", takeaway_points(k, frames))
-    ui.takeaways("How to read these figures", READING_NOTES)
+    ui.chart_panel(composition_figure(k), "rev_composition",
+                   note=f"Collected ({lkr(k['K21']['value'])}) plus pending ({lkr(k['K22']['value'])}) equals billed "
+                        f"({lkr(k['K20']['value'])}). Network level, all of 2025. Amounts are billed for completed "
+                        "visits only.")
+    ui.spacer()
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.takeaways("What the 2025 revenue figures show", takeaway_points(k, frames), icon_name="spark")
+    with right:
+        ui.takeaways("How to read these figures", READING_NOTES)
 
     ui.heading("By month")
-    _chart(monthly_amounts_figure(monthly), "rev_monthly")
-    ui.caption(monthly_caption(monthly))
-    _chart(monthly_rate_figure(monthly, k), "rev_monthly_rate")
-    ui.caption("The axis starts at 0%, so small monthly differences look as small as they are. The dashed line is "
-               "the stored rate for the year.")
+    amounts, rate = monthly_amounts_figure(monthly), monthly_rate_figure(monthly, k)
+    charts.match_heights(amounts, rate)
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.chart_panel(amounts, "rev_monthly", note=monthly_caption(monthly))
+    with right:
+        ui.chart_panel(rate, "rev_monthly_rate",
+                       note="The axis starts at 0%, so small monthly differences look as small as they are. The "
+                            "dashed line is the stored rate for the year.")
     with st.expander("Monthly amounts (table view)"):
         st.dataframe(monthly_table(monthly), hide_index=True, width="stretch")
 
     ui.heading("By group, one breakdown at a time")
-    dimension = st.selectbox("Breakdown", dimension_names(breakdown), key="rev_dimension")
-    _chart(breakdown_figure(breakdown, dimension), "rev_breakdown")
-    ui.caption(dimension_caption(breakdown[breakdown["dimension"] == dimension], dimension, k))
-    _chart(breakdown_rate_figure(breakdown, dimension, k), "rev_breakdown_rate")
+    with ui.panel("rev_dimension_panel"):
+        dimension = st.selectbox("Breakdown", dimension_names(breakdown), key="rev_dimension")
+    ui.spacer(0.75)
+    amounts_by_group, rate_by_group = breakdown_figure(breakdown, dimension), breakdown_rate_figure(breakdown, dimension, k)
+    charts.match_heights(amounts_by_group, rate_by_group)
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.chart_panel(amounts_by_group, "rev_breakdown",
+                       note=dimension_caption(breakdown[breakdown["dimension"] == dimension], dimension, k))
+    with right:
+        ui.chart_panel(rate_by_group, "rev_breakdown_rate")
     with st.expander(f"{dimension} (table view)"):
         st.dataframe(breakdown_table(breakdown, dimension), hide_index=True, width="stretch")
 
     ui.heading("Estimated potential billing linked to no-shows")
-    ui.kpi_cards([ui.kpi_card(k["K25"]["name"], lkr_short(k["K25"]["value"]),
-                              sub=f"{lkr(k['K25']['value'])}. {k['K25']['definition']}",
-                              tooltip=f"K25: {k['K25']['definition']}", accent=ESTIMATE_COLOUR)], stretch=True)
-    ui.caption(ESTIMATE_EXPLANATION)
-    _chart(estimate_figure(estimate), "rev_estimate")
-    ui.caption(estimate_caption(k, estimate))
+    left, right = st.columns([2, 3], gap="medium")
+    with left:
+        ui.kpi_cards([ui.kpi_card(k["K25"]["name"], lkr_short(k["K25"]["value"]),
+                                  sub=f"{lkr(k['K25']['value'])}. {k['K25']['definition']}",
+                                  tooltip=f"K25: {k['K25']['definition']}", accent=ESTIMATE_COLOUR,
+                                  icon_name="scale")], stretch=True)
+        ui.caption(ESTIMATE_EXPLANATION)
+    with right:
+        ui.chart_panel(estimate_figure(estimate), "rev_estimate", note=estimate_caption(k, estimate))
     with st.expander("Estimate by department (table view)"):
         st.dataframe(estimate_table(estimate), hide_index=True, width="stretch")
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 7 SQL outputs). Amounts are in Sri "
               "Lankan rupees (LKR) and billed by visit date. The pending balance is not overdue receivables; the "
               "no-show figure is an estimate, not confirmed lost revenue.")
-
 
 if __name__ == "__main__":
     render()

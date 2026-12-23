@@ -16,13 +16,13 @@ showErrorDetails = true
 [theme]
 base = "dark"
 primaryColor = "#5AA2FF"            # electric blue
-backgroundColor = "#0B1426"         # dark navy
-secondaryBackgroundColor = "#111C33"
+backgroundColor = "#0A0F1C"         # near-black navy (charts.PAGE_BG)
+secondaryBackgroundColor = "#10172A"
 textColor = "#E6EBF5"
 linkColor = "#B9A6FF"               # soft purple
-borderColor = "#24324F"
-dataframeBorderColor = "#24324F"
-dataframeHeaderBackgroundColor = "#16233F"
+borderColor = "#222C45"
+dataframeBorderColor = "#222C45"
+dataframeHeaderBackgroundColor = "#162038"
 font = "sans-serif"
 baseFontSize = 16
 baseRadius = "0.6rem"
@@ -31,5 +31,5 @@ showWidgetBorder = true
 chartCategoricalColors = ["#338CED", "#E76624", "#00A888", "#D28E05", "#E24D8B", "#0AAC23", "#9887EF", "#EB6263"]
 
 [theme.sidebar]
-backgroundColor = "#0E1830"
-secondaryBackgroundColor = "#16233F"
+backgroundColor = "#0C1222"
+secondaryBackgroundColor = "#162038"

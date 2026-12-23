@@ -515,7 +515,8 @@ class NoShowsSourceTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(ns.SOURCE_KEYS))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(ns.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
         self.assertTrue(all(data.SOURCES[key].path.startswith("sql/") for key in loaded))
         self.assertNotIn("noshow", " ".join(data.SOURCES[key].path for key in loaded))
 

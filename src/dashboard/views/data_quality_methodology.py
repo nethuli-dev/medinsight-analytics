@@ -24,7 +24,7 @@ import re
 import pandas as pd
 import streamlit as st
 
-from dashboard import data, formatting as fmt, ui
+from dashboard import charts, data, formatting as fmt, ui
 
 SOURCE_KEYS = ("data_quality_checks", "sql_run_summary", "overall_kpis", "ns_final_test_metrics",
                "fc_final_test_metrics")
@@ -55,6 +55,9 @@ GROUPS = (
                                                   "booking; payment totals; pending = billed − collected"),
 )
 LAYERS = {"S": "source", "M": "model"}
+LAYER_NAMES = {"S": "Source files", "M": "Built tables"}
+# Source-file and built-table checks keep one colour each across the cards and the legend above the group table.
+LAYER_COLOURS = {"source": charts.CATEGORICAL[0], "model": charts.CATEGORICAL[2]}
 SOURCE_FILES = 10
 
 # Model checks that vouch for row counts in the run summary: check id -> (built table, source table) pairs.
@@ -252,7 +255,8 @@ def group_rows(checks: pd.DataFrame) -> pd.DataFrame:
         part = by_id.loc[[f"{prefix}{n:02d}" for n in numbers]]
         # Name, result and description first, so a phone screen shows them without scrolling sideways.
         rows.append({"Group": name, "Passed": f"{int(part['passed'].sum())} of {len(part)}", "What is checked": what,
-                     "Violations": int(part["violations"].sum()), "Checks": ids_label})
+                     "Violations": int(part["violations"].sum()), "Checks": ids_label,
+                     "Layer": LAYER_NAMES[prefix]})
     return pd.DataFrame(rows)
 
 
@@ -260,6 +264,18 @@ def check_table(checks: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"Check": checks["check_id"], "Result": ["Passed" if p else "Failed" for p in checks["passed"]],
                          "What is checked": checks["check_name"], "Violations": checks["violations"],
                          "Layer": checks["layer"].str.capitalize()})
+
+
+def layer_legend(checks: pd.DataFrame) -> str:
+    """One chip per layer: its colour, name, check-id range and pass count, all from the loaded checks."""
+    chips = []
+    for prefix, layer in LAYERS.items():
+        part = checks[checks["layer"] == layer]
+        ids = sorted(part["check_id"])
+        chips.append(f'<span class="mi-chip"><span class="mi-dot" style="background:{LAYER_COLOURS[layer]}"></span>'
+                     f'{LAYER_NAMES[prefix]} · {ids[0]}–{ids[-1]} · {int(part["passed"].sum())} of {len(part)} passed'
+                     "</span>")
+    return f'<div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0 0 0.75rem">{"".join(chips)}</div>'
 
 
 def checksum_lines(hashes: dict) -> str:
@@ -315,7 +331,8 @@ def limitation_points(limits: dict) -> list[str]:
 def render() -> None:
     ui.page_header("Section 8 · Data Quality & Methodology", "Where the data comes from and how it was checked",
                    "The provenance of the synthetic dataset, the SQL data-quality checks and source checksums, "
-                   "the analytical workflow and the project's documented limitations.")
+                   "the analytical workflow and the project's documented limitations.",
+                   meta="Committed Module 7 SQL run", balance=True)
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -329,42 +346,29 @@ def render() -> None:
 
     ui.kpi_cards([
         ui.kpi_card("SQL checks passed", f"{totals['passed']} of {totals['total']}",
-                    sub=f"{totals['failed']} failed · committed Module 7 run"),
+                    sub=f"{totals['failed']} failed · committed Module 7 run", icon_name="shield"),
         ui.kpi_card("Source-file checks", f"{int(source['passed'].sum())} of {len(source)}",
-                    sub="Run on the raw files before any table is built"),
+                    sub="Run on the raw files before any table is built", accent=LAYER_COLOURS["source"],
+                    icon_name="file"),
         ui.kpi_card("Built-table checks", f"{int(model['passed'].sum())} of {len(model)}",
-                    sub="Run on the star schema"),
+                    sub="Run on the star schema", accent=LAYER_COLOURS["model"], icon_name="database"),
         ui.kpi_card("Source files hash-checked", fmt.format_number(len(summary["hashes"])),
-                    sub="SHA-256 compared with SHA256SUMS by the runner"),
-        ui.kpi_card("Appointments", fmt.format_number(rows["stg_appointments"]), sub="One simulated year (2025)"),
-    ], stretch=True)
+                    sub="SHA-256 compared with SHA256SUMS by the runner", icon_name="check"),
+        ui.kpi_card("Appointments", fmt.format_number(rows["stg_appointments"]), sub="One simulated year (2025)",
+                    icon_name="calendar"),
+    ], hero=True)
     if totals["failed"]:
         st.error(f"{totals['failed']} of {totals['total']} data-quality checks failed in the committed run. "
                  "See the failed checks below.")
-    ui.takeaways("Data-quality status", status_points(frames))
-
-    ui.heading("Data provenance")
-    ui.kpi_cards([
-        ui.kpi_list_card("Synthetic hospital dataset (used for every section)", list(SYNTHETIC_FACTS)),
-        ui.kpi_list_card("Brazil 2016 Kaggle dataset (separate; not analysed)", list(BRAZIL_FACTS)),
-    ], stretch=True)
-    ui.caption("Quoted from data/raw/synthetic/dataset_metadata.json, README.md and data/raw/real/SOURCE.md. "
-               "The table below gives the row counts the SQL run loaded. Patient records include every registered "
-               f"patient; K09 on the Executive Summary counts the {fmt.format_number(frames['patients_booked'])} "
-               "who had at least one booking in 2025.")
-    st.dataframe(pd.DataFrame({"Table": [name for name, _ in TABLES],
-                               "Rows": [fmt.format_number(rows[table]) for _, table in TABLES]}),
-                 hide_index=True, width="stretch")
-
-    ui.heading("Raw-data checksums")
-    ui.caption(CHECKSUM_RULE)
-    st.code(checksum_lines(summary["hashes"]), language=None, wrap_lines=True)
+    ui.takeaways("Data-quality status", status_points(frames), icon_name="shield")
 
     ui.heading("Data-quality checks")
-    ui.caption("Each check counts the records that break one rule; a check passes only with 0 violations. Groups are "
-               "quoted from docs/MODULE7_SQL_ANALYTICS.md.")
-    # Static tables wrap long descriptions on narrow screens, where a scrolling grid would cut them off.
-    st.table(group_rows(checks), hide_index=True, border="horizontal")
+    with ui.panel("dq_groups_panel"):
+        ui.html(layer_legend(checks))
+        ui.caption("Each check counts the records that break one rule; a check passes only with 0 violations. Groups "
+                   "are quoted from docs/MODULE7_SQL_ANALYTICS.md.")
+        # Static tables wrap long descriptions on narrow screens, where a scrolling grid would cut them off.
+        st.table(group_rows(checks), hide_index=True, border="horizontal")
     with st.expander(f"Every check, one per row ({totals['total']})", expanded=bool(totals["failed"])):
         view = st.radio("Show", ("All checks", "Failed checks only"), horizontal=True, key="dq_view")
         shown = checks if view == "All checks" else checks[~checks["passed"]]
@@ -372,14 +376,37 @@ def render() -> None:
             ui.caption("No check failed in the committed run.")
         else:
             st.table(check_table(shown), hide_index=True, border="horizontal")
-    ui.kpi_cards([ui.kpi_list_card("Other documented checks (not re-checked here)", list(OTHER_CHECKS))],
-                 stretch=True)
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        with ui.panel("dq_checksum_panel"):
+            ui.html('<div class="mi-kpi-label" style="margin-bottom:0.4rem">Raw-data checksums</div>')
+            ui.caption(CHECKSUM_RULE)
+            st.code(checksum_lines(summary["hashes"]), language=None, wrap_lines=True)
+    with right:
+        ui.kpi_cards([ui.kpi_list_card("Other documented checks (not re-checked here)", list(OTHER_CHECKS))],
+                     stretch=True)
+
+    ui.heading("Data provenance")
+    ui.kpi_cards([
+        ui.kpi_list_card("Synthetic hospital dataset (used for every section)", list(SYNTHETIC_FACTS)),
+        ui.kpi_list_card("Brazil 2016 Kaggle dataset (separate; not analysed)", list(BRAZIL_FACTS)),
+    ], stretch=True)
+    ui.spacer()
+    with ui.panel("dq_rows_panel"):
+        ui.caption("Quoted from data/raw/synthetic/dataset_metadata.json, README.md and data/raw/real/SOURCE.md. "
+                   "The table below gives the row counts the SQL run loaded. Patient records include every registered "
+                   f"patient; K09 on the Executive Summary counts the {fmt.format_number(frames['patients_booked'])} "
+                   "who had at least one booking in 2025.")
+        st.dataframe(pd.DataFrame({"Table": [name for name, _ in TABLES],
+                                   "Rows": [fmt.format_number(rows[table]) for _, table in TABLES]}),
+                     hide_index=True, width="stretch")
 
     ui.heading("Analytical methodology")
     ui.kpi_cards([
         ui.kpi_list_card("Project workflow (README.md)", [(stage, "", text) for stage, text in WORKFLOW]),
         ui.kpi_list_card("Tools used (requirements.txt)", [(tool, "", use) for tool, use in TOOLS]),
     ], stretch=True)
+    ui.spacer()
     ui.takeaways("Four kinds of evidence, not to be confused", RESULT_TYPES)
 
     ui.heading("Limitations")
@@ -387,7 +414,6 @@ def render() -> None:
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)}. Provenance quoted from "
               f"{', '.join(PROVENANCE_DOCS)}.")
-
 
 if __name__ == "__main__":
     render()

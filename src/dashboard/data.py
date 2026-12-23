@@ -311,3 +311,32 @@ def get_kpi(overall_kpis: pd.DataFrame, kpi_id: str) -> dict:
     row = rows.iloc[0]
     return {"kpi_id": kpi_id, "name": row["kpi"], "value": float(row["value"]), "unit": row["unit"],
             "definition": row["definition"]}
+
+
+# Sources the app shell reads on every page, as SOURCES keys: the sidebar's data-status card (app.data_status).
+SHELL_SOURCE_KEYS = ("data_quality_checks",)
+
+
+def quality_status(checks: pd.DataFrame) -> dict:
+    """Summarise the Module 7 data-quality checks exactly as recorded: total, passed, failed, violations.
+
+    Every pass flag must be True or False and agree with its violation count (a check passes only with 0
+    violations); otherwise SchemaError is raised, so a status is never shown for results that contradict
+    themselves.
+    """
+    for column in ("check_id", "passed", "violations"):
+        if column not in checks.columns:
+            raise SchemaError(f"data_quality_checks is missing expected column {column!r}")
+    if checks.empty:
+        raise SchemaError("data_quality_checks holds no checks")
+    flags = {True: True, False: False, "True": True, "False": False}
+    if any(not isinstance(v, (bool, str)) or v not in flags for v in checks["passed"]):
+        raise SchemaError("data_quality_checks has a pass flag that is not True or False")
+    passed = [flags[v] for v in checks["passed"]]
+    violations = pd.to_numeric(checks["violations"], errors="coerce")
+    if violations.isna().any() or (violations < 0).any() or (violations % 1 != 0).any():
+        raise SchemaError("data_quality_checks has a violation count that is not a whole number of at least 0")
+    if any(flag != (count == 0) for flag, count in zip(passed, violations)):
+        raise SchemaError("data_quality_checks has a pass flag that disagrees with its violation count")
+    return {"total": len(passed), "passed": sum(passed), "failed": len(passed) - sum(passed),
+            "violations": int(violations.sum())}

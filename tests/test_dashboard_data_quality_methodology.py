@@ -332,7 +332,8 @@ class DataQualityPageTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(dq.SOURCE_KEYS))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(dq.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
         self.assertFalse(any(data.SOURCES[k].path.startswith("optimization/") for k in loaded))
 
 
@@ -492,7 +493,8 @@ class LandingPageTests(unittest.TestCase):
                 finally:
                     data.load = original
                 self.assertEqual([e.message for e in app.exception], [])
-                self.assertEqual(sorted({data.SOURCES[k].path for k in loaded}), sorted(listed))
+                shell = {data.SOURCES[k].path for k in data.SHELL_SOURCE_KEYS}
+                self.assertEqual(sorted({data.SOURCES[k].path for k in loaded}), sorted(set(listed) | shell))
 
     def test_section_eight_card_lists_the_page_sources(self):
         for path in dq.SOURCES:

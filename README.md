@@ -6,7 +6,7 @@ MedInsight Analytics is an end-to-end data analyst and business intelligence por
 
 > **Data notice:** the hospital dataset is **synthetic**. It was generated for this project and does not describe a real hospital, real patients or real staff. Every figure below describes the simulation, not real hospital outcomes.
 
-![Executive Summary page of the Streamlit dashboard: synthetic-data notice, headline KPI cards and key takeaways](assets/dashboard/01-executive-summary.png)
+![Executive Summary page of the Streamlit dashboard: page header, synthetic-data notice, six headline KPI cards and the start of the outcome and monthly bookings charts](assets/dashboard/01-executive-summary.png)
 
 *Executive Summary page of the Streamlit dashboard, which runs locally (see [Run it locally](#run-it-locally)).*
 
@@ -20,7 +20,7 @@ MedInsight Analytics is an end-to-end data analyst and business intelligence por
 | **Patient experience** | Average satisfaction 4.38 / 5, from the 34.19% of completed visits that answered the survey |
 | **No-show prediction** | ROC-AUC 0.594: **not better** than a simple rule based only on booking lead time (0.597) |
 | **Demand forecasting** | 3.32% error (WAPE) for daily network bookings, but 18.79% for individual clinics, in a 2025 backtest |
-| **Data quality** | All 67 SQL data-quality checks pass; 610 automated tests |
+| **Data quality** | All 67 SQL data-quality checks pass; 618 automated tests |
 
 ## Contents
 
@@ -51,11 +51,11 @@ The Streamlit dashboard (`src/dashboard/`) presents the project's validated resu
 | 7 | **Forecast Accuracy** | A 2025 backtest of 1–7-day demand forecasts: accuracy by level, actual against forecast, and all 11 models compared |
 | 8 | **Data Quality & Methodology** | Data provenance, the 67 SQL checks, recorded file checksums, the workflow, and the project's documented limitations |
 
-The screenshots below are unedited captures of the running dashboard at a 1280 × 900 desktop window size. Each one shows part of a page; the sidebar note "All data is synthetic" appears on every page.
+The screenshots below are unedited captures of the running dashboard, in its dark executive theme, at a 1280 × 900 desktop window size. Each one shows part of a page; the sidebar note "All data is synthetic" appears on every page.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/dashboard/01-executive-summary-trends.png" alt="Executive Summary: monthly bookings with a 3-month moving average, and monthly no-show and cancellation rates"><br><sub><b>1 · Executive Summary:</b> monthly bookings and no-show and cancellation rates</sub></td>
+    <td width="50%"><img src="assets/dashboard/01-executive-summary-trends.png" alt="Executive Summary: monthly no-show and cancellation rates, and monthly billed and collected amounts"><br><sub><b>1 · Executive Summary:</b> monthly no-show and cancellation rates, and billed and collected amounts</sub></td>
     <td width="50%"><img src="assets/dashboard/02-operations-capacity.png" alt="Operations and Capacity: heatmap of booking utilisation for 32 clinics, departments by branch"><br><sub><b>2 · Operations & Capacity:</b> booking utilisation for the 32 clinics (department × branch)</sub></td>
   </tr>
   <tr>
@@ -64,11 +64,11 @@ The screenshots below are unedited captures of the running dashboard at a 1280 �
   </tr>
   <tr>
     <td width="50%"><img src="assets/dashboard/05-patient-experience.png" alt="Patient Experience: average satisfaction by branch with response counts, and survey response rate by branch"><br><sub><b>5 · Patient Experience:</b> satisfaction by branch, with the number of responses behind each average</sub></td>
-    <td width="50%"><img src="assets/dashboard/06-noshow-prediction.png" alt="No-Show Prediction: ROC-AUC and PR-AUC of the selected model, the lead-time-only baseline and chance"><br><sub><b>6 · No-Show Prediction:</b> the model against its lead-time-only baseline and chance</sub></td>
+    <td width="50%"><img src="assets/dashboard/06-noshow-prediction.png" alt="No-Show Prediction: ROC-AUC and PR-AUC of the selected model with its 95% bootstrap interval, the lead-time-only baseline and chance, on a full 0 to 1 axis"><br><sub><b>6 · No-Show Prediction:</b> the model against its lead-time-only baseline and chance, with the model's 95% bootstrap interval</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/dashboard/07-forecast-accuracy.png" alt="Forecast Accuracy: WAPE by level from network to clinic, and WAPE against series size"><br><sub><b>7 · Forecast Accuracy:</b> forecast error grows from network level to individual clinics</sub></td>
-    <td width="50%"><img src="assets/dashboard/08-data-quality-methodology.png" alt="Data Quality and Methodology: synthetic-data notice, data-quality check cards and status"><br><sub><b>8 · Data Quality & Methodology:</b> 67 of 67 SQL checks passed, and what the checks can and cannot confirm</sub></td>
+    <td width="50%"><img src="assets/dashboard/07-forecast-accuracy.png" alt="Forecast Accuracy: WAPE by level from network to clinic, with the clinic level highlighted, and WAPE against series size"><br><sub><b>7 · Forecast Accuracy:</b> forecast error grows from network level (3.32%) to individual clinics (18.79%)</sub></td>
+    <td width="50%"><img src="assets/dashboard/08-data-quality-methodology.png" alt="Data Quality and Methodology: page header, synthetic-data notice, data-quality check cards and the data-quality status panel"><br><sub><b>8 · Data Quality & Methodology:</b> 67 of 67 SQL checks passed, and what the checks can and cannot confirm</sub></td>
   </tr>
 </table>
 
@@ -255,7 +255,7 @@ python src/powerbi/validate_workbook.py
 The tests use Python's built-in `unittest`. Run them from the project root:
 
 ```bash
-# All fast tests (610 tests, about 6 minutes on the verified setup)
+# All fast tests (618 tests, about 8 minutes on the verified setup)
 python -m unittest discover -s tests -v
 
 # Dashboard tests only (about 1 minute)
@@ -265,7 +265,7 @@ python -m unittest discover -s tests -p "test_dashboard*.py" -v
 MEDINSIGHT_SLOW_TESTS=1 python -m unittest discover -s tests -v
 ```
 
-On the verified setup (Python 3.14.3, macOS, `requirements-lock.txt`), all 610 fast tests pass. 15 are skipped by design: the opt-in slow tests, and tests that need locally generated outputs. Use the `discover -s tests` form, because the test files share a helper module; to run one file, use `python -m unittest discover -s tests -p test_noshow_model.py -v`.
+On the verified setup (Python 3.14.3, macOS, `requirements-lock.txt`), all 618 fast tests pass. 15 are skipped by design: the opt-in slow tests, and tests that need locally generated outputs. Use the `discover -s tests` form, because the test files share a helper module; to run one file, use `python -m unittest discover -s tests -p test_noshow_model.py -v`.
 
 | Area | What the tests check |
 |---|---|

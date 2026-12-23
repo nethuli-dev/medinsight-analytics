@@ -494,7 +494,8 @@ class RevenueSourceTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(rc.SOURCE_KEYS))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(rc.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
         self.assertTrue(all(data.SOURCES[key].path.startswith("sql/") for key in loaded))
 
     def test_sources_listed_on_the_page_match_the_registry(self):

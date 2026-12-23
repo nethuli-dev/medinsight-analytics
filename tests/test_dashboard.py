@@ -23,7 +23,7 @@ from pathlib import Path
 
 from helpers import PROJECT_ROOT, sha256_file
 
-from dashboard import charts, data, formatting as fmt  # noqa: E402  (helpers puts src/ on the path)
+from dashboard import charts, data, formatting as fmt, ui  # noqa: E402  (helpers puts src/ on the path)
 
 REPORTS = PROJECT_ROOT / "reports"
 
@@ -365,6 +365,73 @@ class LandingPageTests(unittest.TestCase):
         self.assertEqual(len(self.app.success), 1)
         self.assertIn(f"All {len(data.SOURCES)} report files", self.app.success[0].value)
 
+
+
+class DataStatusTests(unittest.TestCase):
+    """The sidebar's data-status card: counts come from data_quality_checks.csv, never from fixed text."""
+
+    def test_summary_matches_the_csv_read_independently(self):
+        import csv
+        with (PROJECT_ROOT / "reports" / "sql" / "data_quality_checks.csv").open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        status = data.quality_status(data.load("data_quality_checks", use_cache=False))
+        self.assertEqual(status, {"total": len(rows), "passed": sum(r["passed"] == "True" for r in rows),
+                                  "failed": sum(r["passed"] == "False" for r in rows),
+                                  "violations": sum(int(r["violations"]) for r in rows)})
+
+    def test_a_failed_check_is_reported_as_failed(self):
+        checks = data.load("data_quality_checks", use_cache=False).copy()
+        checks.loc[0, ["passed", "violations"]] = [False, 12]
+        status = data.quality_status(checks)
+        self.assertEqual((status["failed"], status["violations"]), (1, 12))
+        card = ui.status_card(status)
+        self.assertIn(f"1 of {len(checks)} SQL checks failed", card)
+        self.assertIn("12 violations recorded", card)
+        self.assertNotIn("passed", card)
+
+    def test_contradictory_or_incomplete_results_are_refused(self):
+        good = data.load("data_quality_checks", use_cache=False)
+        broken = {"flag disagrees": good.assign(violations=[3] + list(good["violations"][1:])),
+                  "flag not boolean": good.assign(passed=["yes"] + list(good["passed"][1:])),
+                  "negative count": good.assign(violations=[-1] + list(good["violations"][1:])),
+                  "column missing": good.drop(columns="violations"), "no rows": good.iloc[0:0]}
+        for label, frame in broken.items():
+            with self.subTest(label), self.assertRaises(data.SchemaError):
+                data.quality_status(frame)
+        self.assertIn("could not be read", ui.status_card(None))
+
+    def test_sidebar_shows_the_recorded_counts(self):
+        from streamlit.testing.v1 import AppTest
+        app = AppTest.from_file(str(PROJECT_ROOT / "src" / "dashboard" / "app.py"), default_timeout=60).run()
+        status = data.quality_status(data.load("data_quality_checks", use_cache=False))
+        sidebar = " ".join(h.proto.body for h in app.sidebar.get("html"))
+        self.assertIn(f"{status['passed']} of {status['total']} SQL checks passed", sidebar)
+        self.assertIn(f"{status['violations']:,} violations recorded", sidebar)
+        self.assertIn("not live", sidebar)
+        self.assertNotRegex(sidebar, r"(?i)updated|20\d\d-\d\d")   # no invented last-updated date
+
+
+
+class CardOptionTests(unittest.TestCase):
+    """The opt-in card options used for emphasis and layout."""
+
+    def test_highlight_needs_an_accent_and_keeps_label_before_value(self):
+        card = ui.kpi_card("Clinic WAPE", "18.79%", accent="#D28E05", icon_name="layers", highlight=True)
+        self.assertIn('style="border-top-color: #D28E05; --mi-accent: #D28E05"', card)
+        self.assertIn('class="mi-kpi mi-has-icon mi-highlight"', card)
+        self.assertIn('Clinic WAPE</div><div class="mi-kpi-value">18.79%</div>', card)
+        with self.assertRaises(ValueError):
+            ui.kpi_card("a", "1", highlight=True)
+        self.assertNotIn("mi-highlight", ui.kpi_card("a", "1", accent="#D28E05"))
+
+    def test_hero_layouts_are_validated(self):
+        from unittest import mock
+        with mock.patch.object(ui, "html") as render:
+            ui.kpi_cards(["x", "y"], hero=True, layout="two", fill=True)
+        self.assertIn('class="mi-kpis mi-hero mi-n2 mi-two mi-fill"', render.call_args.args[0])
+        for kwargs in ({"hero": True, "layout": "grid"}, {"layout": "two"}):
+            with self.subTest(**kwargs), self.assertRaises(ValueError):
+                ui.kpi_cards(["x"], **kwargs)
 
 if __name__ == "__main__":
     unittest.main()

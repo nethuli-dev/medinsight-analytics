@@ -319,6 +319,9 @@ def subgroup_caption(rows: pd.DataFrame, test: dict) -> str:
 
 
 # ------------------------------------------------------------------------------------ figures
+AXIS_TICKS = (0, 0.2, 0.4, 0.6, 0.8, 1.0)   # the model-comparison charts' full 0-1 axis
+
+
 def comparison_figure(m: dict, metric: str) -> go.Figure:
     """Model, lead-time baseline and chance on one 0-1 axis, in one colour for both rankers."""
     test, lead, prior = m["test"], m["lead"], m["prior"]
@@ -346,7 +349,11 @@ def comparison_figure(m: dict, metric: str) -> go.Figure:
     figure.update_layout(showlegend=False)        # no legend, so style_figure keeps no room for one
     charts.style_figure(figure, title=title, height=240 + charts.TITLE_LINE_PX)    # both titles wrap to two lines
     # Ticks every 0.2 stay horizontal on a phone screen; every 0.1 turned vertical and ran into the next chart.
-    figure.update_xaxes(range=[0, 1], dtick=0.2, title_text=None)
+    # The 1.0 label sits on the plot's right edge: with no right margin Plotly hid it, so the axis looked as if
+    # it stopped at 0.8. Listed ticks and a right margin keep the whole 0-1 scale labelled.
+    figure.update_xaxes(range=[0, 1], tickvals=AXIS_TICKS, ticktext=[f"{t:.1f}" if t else "0" for t in AXIS_TICKS],
+                        title_text=None)
+    figure.update_layout(margin_r=28)
     figure.update_yaxes(autorange="reversed", title_text=None, showgrid=False)
     return figure
 
@@ -374,7 +381,7 @@ def tradeoff_figure(thresholds: pd.DataFrame, test: dict) -> go.Figure:
                        line=dict(color=REFERENCE, width=2, dash="dash"))
     charts.style_figure(figure, title="Precision and recall by share of test bookings flagged",
                         height=380)
-    figure.update_xaxes(title_text="Share of test bookings flagged as highest risk", ticksuffix="%", range=[0, 45])
+    figure.update_xaxes(title_text="Share of test bookings flagged<br>as highest risk", ticksuffix="%", range=[0, 45])
     figure.update_yaxes(title_text="Percent", ticksuffix="%", range=[0, 100])
     return figure
 
@@ -438,6 +445,23 @@ def importance_table(importance: pd.DataFrame) -> pd.DataFrame:
         "pr_auc_drop_mean": "PR-AUC drop when shuffled"})
 
 
+def importance_figure(importance: pd.DataFrame) -> go.Figure:
+    """Every input's stored mean ROC-AUC drop when shuffled, largest first, with its stored standard deviation."""
+    rows = importance.sort_values("roc_auc_drop_mean", ascending=False, kind="stable")
+    figure = go.Figure(go.Bar(
+        x=rows["roc_auc_drop_mean"], y=rows["feature"], orientation="h", marker_color=charts.CATEGORICAL[0],
+        error_x=dict(type="data", array=rows["roc_auc_drop_std"], color=charts.TEXT_MUTED, thickness=1.2, width=3),
+        customdata=[[f"{m:.5f}", f"{sd:.5f}"] for m, sd in zip(rows["roc_auc_drop_mean"], rows["roc_auc_drop_std"])],
+        hovertemplate="%{y}<br>ROC-AUC drop: %{customdata[0]} (sd %{customdata[1]})<extra></extra>"))
+    charts.style_figure(figure, title="Drop in validation ROC-AUC when each input is shuffled",
+                        height=140 + 20 * len(rows))
+    figure.update_yaxes(autorange="reversed", title_text=None, showgrid=False, tickfont=dict(size=11))
+    figure.update_xaxes(title_text="Mean ROC-AUC drop<br>(higher = relied on more)", zeroline=True,
+                        zerolinecolor=charts.TEXT_MUTED)
+    figure.update_layout(bargap=0.35)
+    return figure
+
+
 def importance_sentence(importance: pd.DataFrame) -> str:
     rows = importance.sort_values("roc_auc_drop_mean", ascending=False, kind="stable")
     top, second = rows.iloc[0], rows.iloc[1]
@@ -450,14 +474,11 @@ def importance_sentence(importance: pd.DataFrame) -> str:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
-
-
 def render() -> None:
     ui.page_header("Section 6 · No-Show Prediction", "How well a booking-time model ranks no-shows",
                    "An evaluation of the Module 4 model on held-out test bookings, compared with a rule that uses "
-                   "booking lead time alone. Evaluation results only: no patient-level risk scores.")
+                   "booking lead time alone. Evaluation results only: no patient-level risk scores.",
+                   meta="Held-out test bookings · evaluation only")
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -467,67 +488,96 @@ def render() -> None:
     m, thresholds, subgroups = frames["metrics"], frames["thresholds"], frames["subgroups"]
     test, lead, selection = m["test"], m["lead"], m["selection"]
 
+    # Each model card sits beside its baseline card (ROC-AUC pair, then PR-AUC pair), never apart.
     ui.kpi_cards([
         ui.kpi_card("Model ROC-AUC (test)", auc(test["roc_auc"]), sub=f"95% interval {interval(test['roc_ci'])}. "
-                    "Ranking quality; 0.5 = chance, 1.0 = perfect"),
-        ui.kpi_card("Lead-time-only baseline ROC-AUC", auc(lead["roc_auc"]), sub="Same test bookings; no interval stored"),
+                    "Ranking quality; 0.5 = chance, 1.0 = perfect", icon_name="trend"),
+        ui.kpi_card("Lead-time-only baseline ROC-AUC", auc(lead["roc_auc"]), sub="Same test bookings; no interval stored",
+                    icon_name="clock"),
         ui.kpi_card("Model PR-AUC (test)", auc(test["pr_auc"]), sub=f"95% interval {interval(test['pr_ci'])}. "
-                    f"Chance level {auc(test['prevalence_pct'] / 100)}"),
-        ui.kpi_card("Lead-time-only baseline PR-AUC", auc(lead["pr_auc"]), sub="Same test bookings; no interval stored"),
-        ui.kpi_card("Test no-shows", fmt.format_pct(test["prevalence_pct"], 2),
-                    sub=f"{count(test['positives'])} of {count(test['n'])} test bookings (cancellations excluded)"),
-    ], stretch=True)
-
-    ui.heading("Key takeaways")
-    ui.takeaways("What the evaluation shows", takeaway_points(m))
-
-    ui.heading("What was evaluated")
-    ui.kpi_cards([
-        ui.kpi_list_card(f"Design (quoted from {DESIGN_DOC})", [(name, "", text) for name, text in DESIGN]),
-        ui.kpi_list_card("Selected model (final_test_metrics.json)", [
-            ("Model", "", f"{selection['family']} ({selection['model']}); class re-balancing: {selection['imbalance']}"),
-            ("Chosen by", "", f"On validation data: {selection['selection_metric']}"),
-            ("Threshold", f"{float(selection['threshold']):.3f}", f"Rule: {selection['threshold_rule']}"),
-            ("Test sample", count(test["n"]), f"{count(test['positives'])} no-shows; scored once, after freezing"),
-        ]),
-    ], stretch=True)
+                    f"Chance level {auc(test['prevalence_pct'] / 100)}", icon_name="trend"),
+        ui.kpi_card("Lead-time-only baseline PR-AUC", auc(lead["pr_auc"]), sub="Same test bookings; no interval stored",
+                    icon_name="clock"),
+    ], hero=True)
+    ui.spacer(0.25)
+    card, points = st.columns([1, 3], gap="medium")
+    with card:
+        ui.kpi_cards([ui.kpi_card("Test no-shows", fmt.format_pct(test["prevalence_pct"], 2),
+                                  sub=f"{count(test['positives'])} of {count(test['n'])} test bookings (cancellations "
+                                      "excluded)", icon_name="missed")], stretch=True, fill=True)
+    with points:
+        ui.takeaways("What the evaluation shows", takeaway_points(m), icon_name="spark")
 
     ui.heading("Model versus baseline")
-    _chart(comparison_figure(m, "roc_auc"), "nsp_roc")
-    _chart(comparison_figure(m, "pr_auc"), "nsp_pr")
+    roc, pr = comparison_figure(m, "roc_auc"), comparison_figure(m, "pr_auc")
+    left, right = st.columns(2, gap="medium")
+    with left:
+        ui.chart_panel(roc, "nsp_roc")
+    with right:
+        ui.chart_panel(pr, "nsp_pr")
     ui.caption("Both rankers are drawn in the same colour on a full 0–1 axis. The light line on the model's bar is its "
                "95% bootstrap interval (1,000 resamples); the baselines have no stored interval. Chance is a rule "
                "that gives every booking the same risk.")
     with st.expander("Comparison (table view)"):
         st.dataframe(comparison_table(m), hide_index=True, width="stretch")
-    ui.takeaways("How to read these figures", READING_NOTES)
+    left, right = st.columns(2, gap="medium")
+    with left:
+        ui.takeaways("How to read these figures", READING_NOTES)
+    with right:
+        ui.kpi_cards([
+            ui.kpi_list_card("Selected model (final_test_metrics.json)", [
+                ("Model", "", f"{selection['family']} ({selection['model']}); class re-balancing: "
+                              f"{selection['imbalance']}"),
+                ("Chosen by", "", f"On validation data: {selection['selection_metric']}"),
+                ("Threshold", f"{float(selection['threshold']):.3f}", f"Rule: {selection['threshold_rule']}"),
+                ("Test sample", count(test["n"]), f"{count(test['positives'])} no-shows; scored once, after freezing"),
+            ])], stretch=True)
+
+    ui.heading("What was evaluated")
+    ui.kpi_cards([ui.kpi_list_card(f"Design (quoted from {DESIGN_DOC})", [(name, "", text) for name, text in DESIGN])],
+                 stretch=True)
 
     ui.heading("The selected threshold and the trade-off")
-    ui.kpi_cards([
-        ui.kpi_card("Bookings flagged", fmt.format_pct(test["flagged_pct"], 2),
-                    sub=f"{count(test['tp'] + test['fp'])} of {count(test['n'])}, at probability ≥ {test['threshold']:.3f}"),
-        ui.kpi_card("Precision", share(test["precision"]), sub=f"{count(test['tp'])} of the flagged bookings were no-shows"),
-        ui.kpi_card("Recall", share(test["recall"]), sub=f"{count(test['tp'])} of {count(test['positives'])} no-shows were flagged"),
-        ui.kpi_card("Accuracy", share(test["accuracy"]),
-                    sub=f"Lower than the {fmt.format_pct(accuracy_trap(test), 2)} from predicting that everyone "
-                        "attends, which finds no no-shows"),
-    ], stretch=True)
-    st.dataframe(confusion_table(test), hide_index=True)
-    ui.caption("Counts of test bookings at the selected threshold. The threshold maximised F1 on validation data; it is "
-               "not an operational optimum, because no costs of missed or wrongly flagged no-shows were analysed.")
-    _chart(tradeoff_figure(thresholds, test), "nsp_tradeoff")
-    ui.caption(tradeoff_caption(thresholds))
+    # The figures at the selected threshold (cards two by two, beside the counts they come from), then the
+    # trade-off across thresholds at full width: neighbours of similar height, so no panel is left half empty.
+    cards, table = st.columns([3, 2], gap="medium")
+    with cards:
+        ui.kpi_cards([
+            ui.kpi_card("Bookings flagged", fmt.format_pct(test["flagged_pct"], 2),
+                        sub=f"{count(test['tp'] + test['fp'])} of {count(test['n'])}, at probability ≥ "
+                            f"{test['threshold']:.3f}", icon_name="target"),
+            ui.kpi_card("Precision", share(test["precision"]),
+                        sub=f"{count(test['tp'])} of the flagged bookings were no-shows", icon_name="check"),
+            ui.kpi_card("Recall", share(test["recall"]),
+                        sub=f"{count(test['tp'])} of {count(test['positives'])} no-shows were flagged",
+                        icon_name="missed"),
+            ui.kpi_card("Accuracy", share(test["accuracy"]),
+                        sub=f"Lower than the {fmt.format_pct(accuracy_trap(test), 2)} from predicting that everyone "
+                            "attends, which finds no no-shows", icon_name="gauge"),
+        ], hero=True, layout="two", fill=True)
+    with table:
+        with ui.panel("nsp_confusion_panel"):
+            ui.html('<div class="mi-kpi-label" style="margin-bottom:0.5rem">Test bookings at the selected threshold</div>')
+            st.dataframe(confusion_table(test), hide_index=True, width="stretch")
+            ui.caption("Counts of test bookings at the selected threshold. The threshold maximised F1 on validation "
+                       "data; it is not an operational optimum, because no costs of missed or wrongly flagged "
+                       "no-shows were analysed.")
+    ui.chart_panel(tradeoff_figure(thresholds, test), "nsp_tradeoff", note=tradeoff_caption(thresholds))
     with st.expander("All threshold rules on the test bookings (table view)"):
         st.dataframe(threshold_table(thresholds), hide_index=True, width="stretch")
 
     ui.heading("Performance by group")
-    choice = st.radio("Group by", list(SUBGROUP_VIEWS), horizontal=True, key="nsp_group")
-    rows = subgroup_rows(subgroups, SUBGROUP_VIEWS[choice])
-    _chart(subgroup_figure(rows, test, choice), "nsp_subgroup")
-    ui.caption(subgroup_caption(rows, test))
+    with ui.panel("nsp_group_panel"):
+        choice = st.radio("Group by", list(SUBGROUP_VIEWS), horizontal=True, key="nsp_group")
+        rows = subgroup_rows(subgroups, SUBGROUP_VIEWS[choice])
+        ui.chart_panel(subgroup_figure(rows, test, choice), "nsp_subgroup", in_panel=False,
+                       note=subgroup_caption(rows, test))
 
     ui.heading("What the model relies on")
-    ui.caption(importance_sentence(frames["importance"]))
+    ui.chart_panel(importance_figure(frames["importance"]), "nsp_importance",
+                   note=importance_sentence(frames["importance"]) + " Error bars show the stored standard deviation "
+                        "across repeated shuffles; values near zero, or below it, mean shuffling that input made no "
+                        "reliable difference.")
     with st.expander("Permutation importance on validation bookings (table view)"):
         st.dataframe(importance_table(frames["importance"]), hide_index=True, width="stretch")
 
@@ -536,7 +586,6 @@ def render() -> None:
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 4 outputs) and {DESIGN_DOC} for the "
               "design. The model is evaluated, not deployed; no patient-level risk scores are shown.")
-
 
 if __name__ == "__main__":
     render()

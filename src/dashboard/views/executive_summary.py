@@ -19,6 +19,7 @@ from dashboard import charts, data, formatting as fmt, ui
 SOURCES = ("reports/sql/overall_kpis.csv", "reports/sql/monthly_trends.csv")
 
 HERO_KPIS = ("K01", "K05", "K06", "K16", "K20", "K28")
+HERO_ICONS = {"K01": "calendar", "K05": "check", "K06": "missed", "K16": "gauge", "K20": "money", "K28": "smile"}
 KPI_GROUPS = (
     ("Appointment outcomes", ("K02", "K03", "K04", "K07", "K08", "K19")),
     ("Capacity & access", ("K15", "K17", "K18", "K10", "K11", "K12")),
@@ -92,7 +93,7 @@ def _month_labels(monthly: pd.DataFrame) -> list[str]:
 
 
 def _month_axis(figure: go.Figure) -> None:
-    figure.update_xaxes(type="category", tickangle=0, title_text=None)
+    figure.update_xaxes(type="category", title_text=None)  # Plotly tilts the months only when they would collide
 
 
 def outcome_figure(k: dict[str, dict]) -> go.Figure:
@@ -103,11 +104,11 @@ def outcome_figure(k: dict[str, dict]) -> go.Figure:
         x=counts, y=labels, orientation="h", marker_color=charts.CATEGORICAL[0], text=text,
         textposition="outside", cliponaxis=False, textfont=dict(color=charts.TEXT, size=13),
         customdata=text, hovertemplate="%{y}: %{customdata}<extra></extra>"))
-    charts.style_figure(figure, title="Where the bookings went", height=250)
+    charts.style_figure(figure, title="Where the bookings went", height=340)
     figure.update_yaxes(autorange="reversed", title_text=None, showgrid=False)
     # Room for the longest outside label ("86,887 (86.89%)") beside the bar on a 375 px phone screen.
     figure.update_xaxes(title_text="Bookings", range=[0, max(counts) * 1.65], tickformat=",")
-    figure.update_layout(margin=dict(r=24))
+    figure.update_layout(margin=dict(r=24), bargap=0.45)
     return figure
 
 
@@ -183,7 +184,8 @@ def kpi_table(kpis: pd.DataFrame) -> pd.DataFrame:
 def render() -> None:
     ui.page_header("Section 1 · Executive Summary", "Network performance at a glance",
                    "Headline results for the simulated four-branch hospital network across 2025: bookings, "
-                   "outcomes, capacity, revenue and patient experience, with monthly trends.")
+                   "outcomes, capacity, revenue and patient experience, with monthly trends.",
+                   meta="January–December 2025 · network level")
     ui.synthetic_notice()
     try:
         kpis = data.load("overall_kpis")
@@ -196,29 +198,35 @@ def render() -> None:
     ui.kpi_cards([
         ui.kpi_card(k[i]["name"], show(k[i], compact=(k[i]["unit"] == "LKR")),
                     sub=(f"{show(k[i])}. {k[i]['definition']}" if k[i]["unit"] == "LKR" else k[i]["definition"]),
-                    tooltip=f"{i}: {k[i]['definition']}")
-        for i in HERO_KPIS])
+                    tooltip=f"{i}: {k[i]['definition']}", icon_name=HERO_ICONS[i])
+        for i in HERO_KPIS], hero=True)
 
-    ui.heading("Key takeaways")
-    ui.takeaways("What the 2025 figures show", takeaway_points(k, monthly))
+    # First chart row: where the bookings went, beside the monthly volume.
+    outcomes, volume = st.columns([5, 7], gap="medium")
+    with outcomes:
+        ui.chart_panel(outcome_figure(k), "exec_outcomes",
+                       note=f"Labels show the count and its share of all {show(k['K01'])} bookings. The "
+                            f"attended-basis no-show rate (K08, excluding cancellations) is {show(k['K08'])}; it "
+                            "is the Module 4 target.")
+    with volume:
+        ui.chart_panel(bookings_figure(monthly), "exec_bookings",
+                       note="The dashed line is the stored 3-month moving average; it starts in March.")
 
-    ui.heading("Appointment outcomes")
-    st.plotly_chart(outcome_figure(k), config=charts.PLOTLY_CONFIG, key="exec_outcomes")
-    ui.caption(f"Labels show the count and its share of all {show(k['K01'])} bookings. The attended-basis "
-               f"no-show rate (K08, excluding cancellations) is {show(k['K08'])}; it is the Module 4 target.")
+    ui.html('<div style="height:1rem"></div>')
+    ui.takeaways("Key takeaways from the 2025 figures", takeaway_points(k, monthly), icon_name="spark")
+    ui.html('<div style="height:1rem"></div>')
 
-    ui.heading("Monthly trends")
-    st.plotly_chart(bookings_figure(monthly), config=charts.PLOTLY_CONFIG, key="exec_bookings")
-    ui.caption("The dashed line is the stored 3-month moving average; it starts in March.")
-    st.plotly_chart(rates_figure(monthly), config=charts.PLOTLY_CONFIG, key="exec_rates")
-    ui.caption(rate_caption(k, monthly))
-    st.plotly_chart(billing_figure(monthly), config=charts.PLOTLY_CONFIG, key="exec_billing")
-    ui.caption(billing_caption(monthly))
+    # Second chart row: monthly rates beside monthly billing.
+    rates, money = st.columns(2, gap="medium")
+    with rates:
+        ui.chart_panel(rates_figure(monthly), "exec_rates", note=rate_caption(k, monthly))
+    with money:
+        ui.chart_panel(billing_figure(monthly), "exec_billing", note=billing_caption(monthly))
     with st.expander("Monthly figures (table view)"):
         st.dataframe(monthly_table(monthly), hide_index=True, width="stretch")
 
     ui.heading("All headline KPIs")
-    ui.html('<div class="mi-grid">' + "".join(
+    ui.html('<div class="mi-grid mi-grid-2">' + "".join(
         ui.kpi_list_card(title, [(k[i]["name"], show(k[i]), k[i]["definition"]) for i in ids])
         for title, ids in KPI_GROUPS) + "</div>")
     with st.expander("All 28 KPIs with stored values (table view)"):
@@ -226,7 +234,6 @@ def render() -> None:
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 7 SQL outputs). "
               "Monthly figures are network-level; branch-by-month figures do not exist in the outputs.")
-
 
 if __name__ == "__main__":
     render()

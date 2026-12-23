@@ -25,8 +25,8 @@ The app runs locally. It has not been deployed anywhere.
 
 | File | Role |
 |---|---|
-| `src/dashboard/app.py` | Streamlit entry point: page configuration, navigation, landing page and synthetic-data notice |
-| `src/dashboard/ui.py` | Shared page parts: stylesheet, synthetic-data notice, headings, KPI cards, takeaway box, footer. All text is HTML-escaped |
+| `src/dashboard/app.py` | Streamlit entry point: page configuration, logo, navigation, landing page, synthetic-data notice and the sidebar's data-status card (shown on every page; see section 4, rule 11) |
+| `src/dashboard/ui.py` | Shared page parts: stylesheet, page header, synthetic-data notice, headings, KPI cards, takeaway box, footer, and the shared layouts: bordered panels (`panel`), chart panels with a title and note (`chart_panel`), the sidebar status card (`status_card`), highlighted KPI cards (`kpi_card(..., highlight=True)`, which requires an accent colour) and hero card rows (`kpi_cards(..., hero=True)`, with the optional `lead4` and `two` layouts). All text is HTML-escaped |
 | `src/dashboard/views/executive_summary.py` | Section 1: Executive Summary |
 | `src/dashboard/views/operations_capacity.py` | Section 2: Operations & Capacity |
 | `src/dashboard/views/no_shows_booking.py` | Section 3: No-Shows & Booking Behaviour |
@@ -35,21 +35,21 @@ The app runs locally. It has not been deployed anywhere.
 | `src/dashboard/views/noshow_prediction.py` | Section 6: No-Show Prediction |
 | `src/dashboard/views/forecast_accuracy.py` | Section 7: Forecast Accuracy |
 | `src/dashboard/views/data_quality_methodology.py` | Section 8: Data Quality & Methodology |
-| `src/dashboard/data.py` | The only place report files are read: a registry of permitted sources, path resolution, column and key checks, a check that figure columns are complete and numeric (`require_numeric`), caching |
+| `src/dashboard/data.py` | The only place report files are read: a registry of permitted sources, path resolution, column and key checks, a check that figure columns are complete and numeric (`require_numeric`), caching, and the sidebar's data-status summary (`SHELL_SOURCE_KEYS`, `quality_status`) |
 | `src/dashboard/formatting.py` | Display formatting: counts, 0–100 percentages, percentage points, LKR, KPI units; correct pooling of rates |
 | `src/dashboard/charts.py` | Shared Plotly template, colours and chart configuration. `style_figure` wraps chart titles longer than 40 characters onto further lines, gives each extra line room at the top, keeps legend room only when a legend is shown, and places the hover toolbar vertically so it does not cover the title |
 | `.streamlit/config.toml` | Dark navy theme with electric-blue and soft-purple accents; usage statistics off |
-| `tests/test_dashboard.py` | 47 unittest tests for the foundation |
+| `tests/test_dashboard.py` | 53 unittest tests for the foundation, the sidebar data-status card and the shared card options |
 | `tests/test_dashboard_executive_summary.py` | 15 unittest tests that check every number on the Executive Summary page against the source CSVs |
 | `tests/test_dashboard_operations_capacity.py` | 47 unittest tests for the Operations & Capacity page: figures, charts, failure handling and the source boundary |
 | `tests/test_dashboard_no_shows_booking.py` | 42 unittest tests for the No-Shows & Booking Behaviour page: figures, denominators, both rate bases, every factor, wording, failure handling and the source boundary |
 | `tests/test_dashboard_revenue_collections.py` | 38 unittest tests for the Revenue & Collections page: amounts, LKR formatting, every breakdown, the estimate, financial caveats, totals that do not add up and the source boundary |
 | `tests/test_dashboard_patient_experience.py` | 40 unittest tests for the Patient Experience page: the overall survey figures, sample sizes, both views, missing values, unsupported breakdowns, wording, failure handling and the source boundary |
-| `tests/test_dashboard_noshow_prediction.py` | 45 unittest tests for the No-Show Prediction page: the model-versus-baseline comparison, metrics recalculated from the confusion matrix, charts, subgroups, wording, failure handling and the source boundary |
-| `tests/test_dashboard_forecast_accuracy.py` | 40 unittest tests for the Forecast Accuracy page: the headline figures, WAPE and bias recalculated from every stored forecast, charts for every level, wording, failure handling and the source boundary |
+| `tests/test_dashboard_noshow_prediction.py` | 46 unittest tests for the No-Show Prediction page: the model-versus-baseline comparison, metrics recalculated from the confusion matrix, charts, subgroups, wording, failure handling and the source boundary |
+| `tests/test_dashboard_forecast_accuracy.py` | 41 unittest tests for the Forecast Accuracy page: the headline figures, WAPE and bias recalculated from every stored forecast, charts for every level, wording, failure handling and the source boundary |
 | `tests/test_dashboard_data_quality_methodology.py` | 35 unittest tests for the Data Quality & Methodology page: check counts and statuses, row counts, recorded and on-disk checksums, every quoted provenance fact, wording, failure handling, the source boundary and the landing page's eight sections |
 
-Each section is a page file in `src/dashboard/views/`, registered with `st.navigation` in `app.py`. A page loads its data through `data.load(...)`, styles its figures with `charts.style_figure(...)` and builds its layout from `ui`. Its data-preparation and figure functions can be imported by tests without running the page.
+Each section is a page file in `src/dashboard/views/`, registered with `st.navigation` in `app.py`. A page loads its data through `data.load(...)`, styles its figures with `charts.style_figure(...)` and builds its layout from `ui`. Its data-preparation and figure functions can be imported by tests without running the page. The sources listed for each section below are the ones its page loads; in addition, the app shell reads `sql/data_quality_checks.csv` on every page for the sidebar's data-status card (section 4, rule 11).
 
 ### Section 1: Executive Summary
 
@@ -156,7 +156,7 @@ Sources (Module 5 outputs under `reports/forecasting/`): `final_test_metrics.jso
 - **Takeaways:** network WAPE with the average miss (10.7 bookings a day) and bias; errors growing with detail, with the best and worst clinic (9.15% Colombo – General Medicine to 46.42% Negombo – Neurology); all 45 series with MASE below 1; and the selected roster rule doing worse on test than its fallback (`weekday_historical_average`, MASE 0.692), ranked 7th of 11 models, so the result is not evidence that the roster improves forecasts.
 - **Metric explanations:** WAPE = Σ|forecast − actual| ÷ Σ actual, lower is better; MASE against the same-weekday-last-week benchmark on each series' training period, below 1 is better; level-balanced MASE; bias = Σ(forecast − actual) ÷ Σ actual, + means too high (sign confirmed from the stored forecasts).
 - **What was tested:** the design quoted from the Module 5 document; the selected and fallback models; the selection metric; 45 scored test days.
-- **Why accuracy differs by level:** WAPE per level (one neutral colour), with bias, mean MASE and series size in the hover; a log-scale scatter of every series' WAPE against its average daily bookings; a table view.
+- **Why accuracy differs by level:** WAPE per level, with the network, branch and department bars in one neutral colour and the clinic bar highlighted in the clinic colour used for clinics in the scatter, with bias, mean MASE and series size in the hover; a log-scale scatter of every series' WAPE against its average daily bookings; a table view.
 - **Forecast versus actual:** a level selector (network, branch, department, clinic) and a series selector; actual (solid) and next-day forecast (dashed, diamond markers) per test day; forecast-minus-actual bars; the series' whole-test WAPE, bias and MASE; a day-by-day table; for branch, department and clinic, the WAPE of every series at that level with a table. Next-day forecasts stand for all horizons because this model's forecast for a date is identical at horizons 1–7 (stored horizon metrics differ by 0.00 points).
 - **Models:** all 11 models' test level-balanced MASE, with the MASE = 1 benchmark line and the selected and fallback models labelled, plus a table. The caption explains that the selection was frozen on validation and not changed after the test.
 - **Limits:** backtest only; one simulated year; low network error does not mean every clinic is accurate; eight-week windows; levels forecast separately; stored 80% and 95% intervals are not drawn because they covered only 77.55% and 89.08% on test.
@@ -189,6 +189,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 8. **Module 6 is excluded.** The experimental operations-optimisation outputs (`reports/optimization/`) are refused by design. The check is made on the resolved path, so a path such as `sql/../optimization/...` is refused too.
 9. **Caching.** Loads are cached with `st.cache_data`. The file's modification time is part of the cache key, so an updated report is read again.
 10. **Read-only.** Nothing in the dashboard writes to disk.
+11. **One shell source on every page.** The sidebar's data-status card reads `sql/data_quality_checks.csv` on every page, including the landing page (`data.SHELL_SOURCE_KEYS`). `data.quality_status` summarises it exactly as recorded (checks, passed, failed, violations) and refuses results that contradict themselves: a missing column, no rows, a pass flag that is not True or False or that disagrees with its violation count, or a violation count that is not a whole number of at least 0. The card then shows the passed or failed counts and the violations, with the note that the data is synthetic and not live. If the file cannot be read or is refused, the card says the validation results could not be read; the sidebar never stops a page. This file is one of the 28 registered sources and is also read by Sections 5 and 8.
 
 ## 5. Presentation rules
 
@@ -196,7 +197,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 - **Rates are never added or averaged across rows.** A combined rate is recalculated from its counts with `formatting.pooled_rate_pct`. For example, pooling the branch no-show counts reproduces K06 (7.72%).
 - **Breakdowns overlap.** `no_show_by_factor` and `revenue_breakdown` describe the same bookings several ways, so they are shown one factor or one dimension at a time and never totalled across them.
 - **A missing value is shown as `—`**, never as zero.
-- **Colours.** The eight categorical colours are used in a fixed order. The order was checked with a colour-vision validator on both navy surfaces: adjacent pairs pass protan, deutan and tritan simulation, and every colour has at least 3:1 contrast. Blue and purple are kept apart in the chart palette because they look alike to protan readers, so the purple accent is mainly used in the interface. Status colours are reserved for good, warning, serious and critical, and are always shown with a text label.
+- **Colours.** The eight categorical colours are used in a fixed order. The order was checked with a colour-vision validator against both current chart surfaces, the chart-panel background `#10172A` (`charts.CARD_BG`) and the page background `#0A0F1C` (`charts.PAGE_BG`): adjacent pairs pass protan, deutan and tritan simulation (smallest adjacent difference ΔE 10.1), and every colour has at least 3:1 contrast against both surfaces. Blue and purple are kept apart in the chart palette because they look alike to protan readers, so the purple accent is mainly used in the interface. Status colours are reserved for good, warning, serious and critical, and are always shown with a text label.
 
 ## 6. Analytical safeguards
 
@@ -219,6 +220,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 | 6 | No-Show Prediction (built) | `noshow/final_test_metrics.json`, `noshow/threshold_comparison_test.csv`, `noshow/subgroup_evaluation.csv`, `noshow/feature_importance_permutation.csv` |
 | 7 | Forecast Accuracy (2025 backtest, built) | `forecasting/final_test_metrics.json`, `forecasting/model_comparison_test.csv`, `forecasting/metrics_by_series_test.csv`, `forecasting/metrics_by_horizon_test.csv`, `forecasting/forecasts_selected_test.csv` |
 | 8 | Data Quality & Methodology (built) | `sql/data_quality_checks.csv`, `sql/sql_run_summary.json`, `sql/overall_kpis.csv`, `noshow/final_test_metrics.json`, `forecasting/final_test_metrics.json` |
+| All | Sidebar data-status card (app shell, every page) | `sql/data_quality_checks.csv` |
 
 ## 8. Testing
 
@@ -234,6 +236,9 @@ The tests cover:
 - formatting edge cases
 - the chart theme, including title wrapping, the room kept above wrapped titles and legends, and the vertical toolbar
 - a headless run of the landing page with Streamlit's `AppTest`
+- the sidebar data-status card: its counts equal the check file read independently, a failed check is shown as failed, contradictory or incomplete results are refused, and the headless app run shows the recorded counts with no invented update date
+- the shared card options: a highlighted card needs an accent colour, and only the documented hero layouts are accepted
+- source boundaries (Sections 2–8): each page's source-boundary test allows exactly the page's own sources plus the sidebar's shell source (`data.SHELL_SOURCE_KEYS`); for Sections 5 and 8 that file is already one of the page's own sources
 - for the Executive Summary:
   - every KPI is shown once, at its stored precision and with its definition
   - every number in the page text traces back to a source value
@@ -247,7 +252,7 @@ The tests cover:
   - each of the seven charts, including after the measure and department controls change, equals the CSV columns
   - every heatmap label meets 4.5:1 contrast against its cell colour, recomputed independently of the page code
   - a missing file, a blank or non-numeric value, a missing column, a duplicated clinic or a missing KPI stops the page with one error and no charts
-  - the page reads exactly its seven Module 7 sources, and planted files in `reports/optimization/` never reach it
+  - the page reads exactly its seven Module 7 sources plus the sidebar's shell source, and planted files in `reports/optimization/` never reach it
 - for No-Shows & Booking Behaviour:
   - KPI values and definitions, and both no-show rates recalculated from their denominators
   - the takeaways quote the true extremes, and every number in the page text traces back to a source value
@@ -255,14 +260,14 @@ The tests cover:
   - the overall reference line is the stored rate, not an average of group rates
   - no causal wording unless negated, no SMS-effect claim, no patient-level scores
   - a missing file, blank or non-numeric value, missing column, counts that do not add up, an inconsistent K08 or a missing KPI stops the page
-  - the page reads exactly its four Module 7 sources
+  - the page reads exactly its four Module 7 sources plus the sidebar's shell source
 - for Revenue & Collections:
   - KPI values and definitions, with every LKR amount in one of two formats (full to the cent, or millions to one decimal)
   - the takeaways and captions quote the true extremes, and every number in the page text traces back to a source value
   - every chart and hover label, for each of the five breakdowns; the reference lines are the stored K23
   - pending is never called overdue or certain to be collected, the estimate is never called lost revenue, and no recommendations appear
   - a missing file, blank or non-numeric value, missing column, a breakdown or the months not adding up, pending not equal to billed minus collected, an estimate not matching K25, visits not matching K02 or a missing KPI stops the page
-  - the page reads exactly its four Module 7 sources
+  - the page reads exactly its four Module 7 sources plus the sidebar's shell source
 - for Patient Experience:
   - the known overall figures (4.38 / 5, 29,704 responses, 34.19%) match the source and K27 is recalculated from K26 and K02
   - the score is always shown with its response count and rate; every axis label carries its n
@@ -280,7 +285,7 @@ The tests cover:
   - no "outperforms", deployment, patient-level, prevention, revenue, optimal-threshold or causal claims unless negated; ROC-AUC explained as ranking and PR-AUC against the no-show share
   - the design statements appear in the Module 4 document
   - a missing file, missing baseline or field, non-numeric or NaN metric, metric outside 0–1, estimate outside its interval, inconsistent confusion matrix or precision, baseline on another sample, changed threshold, threshold or subgroup rows that do not add up, or a missing importance column stops the page
-  - the page reads exactly its four registered Module 4 outputs, which hold no patient-level rows, and validation rows are never shown as test results
+  - the page reads exactly its four registered Module 4 outputs plus the sidebar's shell source; the Module 4 outputs hold no patient-level rows, and validation rows are never shown as test results
 - for Forecast Accuracy:
   - the reference figures (3.32 / 6.93 / 9.46 / 18.79% WAPE, level-balanced MASE 0.729, network bias +0.55%) match the source and the cards
   - WAPE at every level, the network bias and MAE recalculated from all 14,175 stored forecasts; forecasts identical at every horizon
@@ -288,14 +293,14 @@ The tests cover:
   - every chart's data and hover labels, for the network and a chosen branch, department and clinic; all 32 clinics selectable
   - no live-service or 2026 claims, no roster-improvement claim, the clinic weakness stated, no interval bands drawn
   - a missing file or field, a non-numeric, negative or out-of-range metric, a mismatched model, a headline or comparison that disagrees, a missing level or horizon, a blank or negative forecast, forecasts that do not reproduce the stored WAPE, actual totals that do not match, or rows from another model stops the page
-  - the page reads exactly its five registered Module 5 outputs
+  - the page reads exactly its five registered Module 5 outputs plus the sidebar's shell source
 - for Data Quality & Methodology:
   - the check counts (67, 52 source, 15 model, 0 failed), every check row and the group totals match the check file and the run summary
   - the row counts match the run summary, and the patient-record count is labelled apart from K09; the recorded SHA-256 values equal `SHA256SUMS` and the hashes of the files on disk
   - every provenance, workflow, tool and limitation fact appears in the file it is quoted from; every number in the page text traces back to a source
   - no realism, representativeness, "every issue" or real-hospital claims unless negated; tests, checks, model evaluation and backtesting distinguished; Module 6 only described as experimental and not shown
   - a missing source, column or field, an invalid or disagreeing pass flag, totals that do not match, a missing or mislabelled check, row counts that contradict a passed check, a bad hash record or a missing limitation figure stops the page with no success message; a consistent failed check is shown as failed
-  - the page reads exactly its five registered sources; the landing page lists eight built sections with no Planned badge, and each section's listed sources equal the files its page loads
+  - the page reads exactly its five registered sources; the landing page lists eight built sections with no Planned badge, and each section's listed sources, together with the sidebar's shell source, equal the files its page loads
 
 ## 9. Current limitations
 

@@ -30,6 +30,7 @@ SOURCES = ("reports/sql/overall_kpis.csv", "reports/sql/lead_time_bands.csv",
 SOURCE_KEYS = ("overall_kpis", "lead_time_bands", "no_show_by_factor", "lead_time_by_department")
 
 HERO_KPIS = ("K03", "K06", "K08", "K04", "K07", "K12")
+HERO_ICONS = {"K03": "missed", "K06": "target", "K08": "check", "K04": "calendar", "K07": "trend", "K12": "clock"}
 KPI_IDS = ("K01", "K02", "K03", "K04", "K05", "K06", "K07", "K08", "K12")
 
 # (label, stored column, overall KPI). The attended basis excludes cancellations from the denominator.
@@ -379,14 +380,11 @@ def department_table(departments: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
-
-
 def render() -> None:
     ui.page_header("Section 3 · No-Shows & Booking Behaviour", "Missed and cancelled appointments",
                    "How often booked appointments in the simulated network were missed or cancelled in 2025, and "
-                   "how no-show rates varied with booking lead time and other recorded factors, one factor at a time.")
+                   "how no-show rates varied with booking lead time and other recorded factors, one factor at a time.",
+                   meta="January–December 2025 · network level")
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -397,35 +395,51 @@ def render() -> None:
         return
     bands, factors, departments = frames["lead_time_bands"], frames["no_show_by_factor"], frames["lead_time_by_department"]
 
-    ui.kpi_cards([ui.kpi_card(k[i]["name"], show(k[i]), sub=k[i]["definition"], tooltip=f"{i}: {k[i]['definition']}")
-                  for i in HERO_KPIS])
+    ui.kpi_cards([ui.kpi_card(k[i]["name"], show(k[i]), sub=k[i]["definition"], tooltip=f"{i}: {k[i]['definition']}",
+                              icon_name=HERO_ICONS[i])
+                  for i in HERO_KPIS], hero=True)
 
     ui.heading("Two no-show rates")
-    ui.kpi_cards([
-        ui.kpi_card("Main rate: share of all bookings", show(k["K06"]),
-                    sub=f"{show(k['K03'])} no-shows ÷ {show(k['K01'])} bookings. Used throughout the dashboard."),
-        ui.kpi_card("Attended basis: cancellations left out", show(k["K08"]),
-                    sub=f"{show(k['K03'])} no-shows ÷ {count(attended_denominator(k))} completed or missed bookings "
-                        f"({show(k['K02'])} + {show(k['K03'])}). The Module 4 prediction target."),
-    ], stretch=True)
-    ui.caption(f"Both rates count the same {show(k['K03'])} no-shows; only the denominator differs, so the "
-               "attended-basis rate is never lower than the main rate. Compare a group's rate with the overall rate "
-               "on the same basis.")
-    _chart(denominator_figure(k), "ns_denominators")
-
-    ui.heading("Key takeaways")
-    ui.takeaways("What the 2025 booking figures show", takeaway_points(k, frames))
-    ui.takeaways("How to read these figures", READING_NOTES)
+    cards, chart = st.columns([2, 3], gap="medium")
+    with cards:
+        ui.kpi_cards([
+            ui.kpi_card("Main rate: share of all bookings", show(k["K06"]),
+                        sub=f"{show(k['K03'])} no-shows ÷ {show(k['K01'])} bookings. Used throughout the dashboard.",
+                        accent=charts.CATEGORICAL[0]),
+            ui.kpi_card("Attended basis: cancellations left out", show(k["K08"]),
+                        sub=f"{show(k['K03'])} no-shows ÷ {count(attended_denominator(k))} completed or missed "
+                            f"bookings ({show(k['K02'])} + {show(k['K03'])}). The Module 4 prediction target.",
+                        accent=charts.CATEGORICAL[1]),
+        ], stretch=True)
+    with chart:
+        ui.chart_panel(denominator_figure(k), "ns_denominators",
+                       note=f"Both rates count the same {show(k['K03'])} no-shows; only the denominator differs, so "
+                            "the attended-basis rate is never lower than the main rate. Compare a group's rate with "
+                            "the overall rate on the same basis.")
+    ui.spacer()
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.takeaways("What the 2025 booking figures show", takeaway_points(k, frames), icon_name="spark")
+    with right:
+        ui.takeaways("How to read these figures", READING_NOTES)
 
     ui.heading("Booking lead time")
-    basis = st.radio("No-show rate basis", list(BASES), horizontal=True, key="ns_basis")
-    _chart(lead_time_figure(bands, k, basis), "ns_lead_time")
-    ui.caption("Lead time is the number of days from booking to appointment. The dashed line is the stored "
-               "overall rate on the same basis. Cancellation rates are shown on the all-bookings basis only, "
-               "because the attended basis leaves cancellations out.")
-    _chart(share_figure(bands, k), "ns_lead_share")
-    ui.caption(f"Share of no-shows is derived from stored counts: a band's no-shows ÷ all {show(k['K03'])} "
-               "no-shows. The bands' no-shows add up to that total.")
+    with ui.panel("ns_basis_panel"):
+        basis = st.radio("No-show rate basis (applies to every chart on this page that shows a no-show rate)",
+                         list(BASES), horizontal=True, key="ns_basis")
+    ui.spacer(0.75)
+    lead, share = lead_time_figure(bands, k, basis), share_figure(bands, k)
+    charts.match_heights(lead, share)
+    left, right = st.columns(2, gap="medium")
+    with left:
+        ui.chart_panel(lead, "ns_lead_time",
+                       note="Lead time is the number of days from booking to appointment. The dashed line is the "
+                            "stored overall rate on the same basis. Cancellation rates are shown on the all-bookings "
+                            "basis only, because the attended basis leaves cancellations out.")
+    with right:
+        ui.chart_panel(share, "ns_lead_share",
+                       note=f"Share of no-shows is derived from stored counts: a band's no-shows ÷ all "
+                            f"{show(k['K03'])} no-shows. The bands' no-shows add up to that total.")
     with st.expander("Lead-time bands (table view)"):
         st.dataframe(band_table(bands, k), hide_index=True, width="stretch")
 
@@ -434,23 +448,23 @@ def render() -> None:
                "never added together. The top row repeats the lead-time bands for comparison. The chart uses the "
                "basis chosen above; dots that overlap have nearly equal rates, and the factor chart below shows "
                "each category.")
-    _chart(overview_figure(frames, k, basis), "ns_overview")
+    ui.chart_panel(overview_figure(frames, k, basis), "ns_overview")
+    ui.spacer()
     names = factor_names(factors)
-    factor = st.selectbox("Factor", names, key="ns_factor")
-    _chart(factor_figure(factors, factor, k, basis), "ns_factor_chart")
-    ui.caption(size_caption(factors[factors["factor"] == factor], factor))
+    with ui.panel("ns_factor_panel"):
+        factor = st.selectbox("Factor", names, key="ns_factor")
+        ui.chart_panel(factor_figure(factors, factor, k, basis), "ns_factor_chart", in_panel=False,
+                       note=size_caption(factors[factors["factor"] == factor], factor))
     with st.expander(f"{factor} (table view)"):
         st.dataframe(factor_table(factors, factor), hide_index=True, width="stretch")
 
     ui.heading("Lead time by department")
-    _chart(department_figure(departments), "ns_departments")
-    ui.caption(department_caption(departments))
+    ui.chart_panel(department_figure(departments), "ns_departments", note=department_caption(departments))
     with st.expander("Lead time by department (table view)"):
         st.dataframe(department_table(departments), hide_index=True, width="stretch")
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 7 SQL outputs). Descriptive "
               "associations only; no patient-level risk scores are produced or shown.")
-
 
 if __name__ == "__main__":
     render()

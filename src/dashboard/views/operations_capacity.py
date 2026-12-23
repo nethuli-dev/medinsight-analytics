@@ -39,6 +39,7 @@ SOURCE_KEYS = ("overall_kpis", "branch_performance", "department_utilisation", "
                "branch_department_matrix", "doctor_utilisation", "monthly_trends")
 
 CONTEXT_KPIS = ("K15", "K10", "K11", "K19")
+CONTEXT_ICONS = {"K15": "grid", "K10": "calendar", "K11": "trend", "K19": "missed"}
 # (label, KPI id, column name used in the branch, department and doctor outputs). Colours follow this order.
 MEASURES = (
     ("Booking utilisation", "K16", "booking_utilisation_pct"),
@@ -288,8 +289,11 @@ def clinic_figure(clinics: pd.DataFrame) -> go.Figure:
     figure = go.Figure(go.Heatmap(
         z=z, x=branches, y=departments, zmin=0, zmax=top, colorscale=SEQUENTIAL_SCALE, xgap=2, ygap=2,
         customdata=hover,
+        # Ticks every 10 points up to the top of the scale, so its end (70%) is labelled, not just 60%: the bar
+        # stops short of the chart edge, where Plotly would otherwise hide that last label.
         colorbar=dict(title=dict(text="Booking utilisation", side="top"), ticksuffix="%", thickness=12,
-                      orientation="h", x=0, xanchor="left", y=-0.08, yanchor="top", len=1),
+                      tickvals=list(range(0, int(top) + 1, 10)), ticklabeloverflow="allow",
+                      orientation="h", x=0, xanchor="left", y=-0.08, yanchor="top", len=0.97),
         hovertemplate="%{customdata[0]} %{customdata[1]}<br>Booking utilisation: %{customdata[2]}"
                       "<br>Booked %{customdata[3]} of %{customdata[4]} slots<extra></extra>"))
     for row, department in enumerate(departments):
@@ -388,14 +392,11 @@ def doctor_table(doctors: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
-
-
 def render() -> None:
     ui.page_header("Section 2 · Operations & Capacity", "How scheduled doctor capacity was used",
                    "Booked, attended and clinical-time use of the simulated network's doctor slots in 2025, "
-                   "compared across branches, departments, clinics and doctors.")
+                   "compared across branches, departments, clinics and doctors.",
+                   meta="January–December 2025 · network level")
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -407,7 +408,8 @@ def render() -> None:
     branches, departments = frames["branch_performance"], frames["department_utilisation"]
     doctors, monthly = frames["doctor_utilisation"], frames["monthly_trends"]
 
-    ui.kpi_cards([ui.kpi_card(k[i]["name"], show(k[i]), sub=k[i]["definition"], tooltip=f"{i}: {k[i]['definition']}")
+    ui.kpi_cards([ui.kpi_card(k[i]["name"], show(k[i]), sub=k[i]["definition"], tooltip=f"{i}: {k[i]['definition']}",
+                              icon_name=CONTEXT_ICONS[i])
                   for i in CONTEXT_KPIS], stretch=True)
 
     ui.heading("Three utilisation measures")
@@ -419,54 +421,61 @@ def render() -> None:
     ui.caption("All three share the same denominator, the available scheduled slots. Booking and attended "
                "utilisation do not depend on the 30-minute slot assumption; clinical-time utilisation does.")
 
-    ui.heading("Key takeaways")
-    ui.takeaways("What the 2025 capacity figures show", takeaway_points(k, frames))
-    ui.takeaways("How to read these figures", READING_NOTES)
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.takeaways("What the 2025 capacity figures show", takeaway_points(k, frames), icon_name="spark")
+    with right:
+        ui.takeaways("How to read these figures", READING_NOTES)
 
     ui.heading("Branches")
-    _chart(capacity_figure(branches), "ops_capacity")
-    ui.caption("The grey bar is each branch's available slots; the blue bar inside it is the slots that were "
-               "booked, with any status.")
-    _chart(branch_figure(branches), "ops_branch")
-    ui.caption("The branch output holds booking and attended utilisation only, so clinical-time utilisation "
-               "is shown for departments and doctors.")
+    capacity, branch = capacity_figure(branches), branch_figure(branches)
+    charts.match_heights(capacity, branch)
+    left, right = st.columns(2, gap="medium")
+    with left:
+        ui.chart_panel(capacity, "ops_capacity",
+                       note="The grey bar is each branch's available slots; the blue bar inside it is the slots that "
+                            "were booked, with any status.")
+    with right:
+        ui.chart_panel(branch, "ops_branch",
+                       note="The branch output holds booking and attended utilisation only, so clinical-time "
+                            "utilisation is shown for departments and doctors.")
     with st.expander("Branch figures (table view)"):
         st.dataframe(branch_table(branches), hide_index=True, width="stretch")
 
     ui.heading("Departments")
-    _chart(department_figure(departments), "ops_department")
-    ui.caption(clinical_time_caption(frames))
+    ui.chart_panel(department_figure(departments), "ops_department", note=clinical_time_caption(frames))
     with st.expander("Department figures (table view)"):
         st.dataframe(department_table(frames), hide_index=True, width="stretch")
 
     ui.heading("Clinics")
-    _chart(clinic_chart, "ops_clinics")
-    ui.caption(f"A clinic is one department at one branch. Colour runs from 0% to "
-               f"{heatmap_top(frames['branch_department_matrix']['booking_utilisation_pct'])}% of available slots "
-               "booked; the clinic output holds booking utilisation only.")
+    ui.chart_panel(clinic_chart, "ops_clinics",
+                   note=f"A clinic is one department at one branch. Colour runs from 0% to "
+                        f"{heatmap_top(frames['branch_department_matrix']['booking_utilisation_pct'])}% of available "
+                        "slots booked; the clinic output holds booking utilisation only.")
     with st.expander("Clinic figures (table view)"):
         st.dataframe(clinic_table(frames["branch_department_matrix"]), hide_index=True, width="stretch")
 
     ui.heading("Doctors")
     labels = [label for label, _, _ in MEASURES]
-    chosen = st.radio("Measure", labels, horizontal=True, key="ops_measure")
-    _chart(doctor_strip_figure(doctors, MEASURES[labels.index(chosen)]), "ops_doctors")
-    ui.caption("Each dot is one doctor; dots that overlap have nearly equal values, and the table view lists "
-               "every doctor. Doctor names are synthetic labels, not real people, and these "
-               "figures describe how each simulated schedule was used, not how well anyone works.")
+    with ui.panel("ops_doctors_panel"):
+        chosen = st.radio("Utilisation measure", labels, horizontal=True, key="ops_measure")
+        ui.chart_panel(doctor_strip_figure(doctors, MEASURES[labels.index(chosen)]), "ops_doctors", in_panel=False,
+                       note="Each dot is one doctor; dots that overlap have nearly equal values, and the table view "
+                            "lists every doctor. Doctor names are synthetic labels, not real people, and these "
+                            "figures describe how each simulated schedule was used, not how well anyone works.")
+    ui.spacer()
     names = list(dict.fromkeys(doctors.sort_values("department_id", kind="stable")["department_name"]))
-    department = st.selectbox("Department", names, key="ops_department_pick")
-    _chart(doctor_detail_figure(doctors, department), "ops_doctor_detail")
+    with ui.panel("ops_doctor_detail_panel"):
+        department = st.selectbox("Department", names, key="ops_department_pick")
+        ui.chart_panel(doctor_detail_figure(doctors, department), "ops_doctor_detail", in_panel=False)
     with st.expander("Doctor figures (table view)"):
         st.dataframe(doctor_table(doctors), hide_index=True, width="stretch")
 
     ui.heading("Monthly")
-    _chart(monthly_figure(monthly), "ops_monthly")
-    ui.caption(monthly_caption(monthly))
+    ui.chart_panel(monthly_figure(monthly), "ops_monthly", note=monthly_caption(monthly))
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 7 SQL outputs). "
               "Module 6 optimisation outputs are not used.")
-
 
 if __name__ == "__main__":
     render()

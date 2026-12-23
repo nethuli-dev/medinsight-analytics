@@ -20,18 +20,22 @@ from __future__ import annotations
 import plotly.graph_objects as go
 import plotly.io as pio
 
-# Surfaces and text (contrast against PAGE_BG: text 15.4:1, muted text 8.8:1)
-PAGE_BG = "#0B1426"
-CARD_BG = "#111C33"
-RAISED_BG = "#16233F"
-BORDER = "#24324F"
-GRID = "#22304D"
+# Surfaces and text: a near-black navy canvas with slightly lighter bordered panels. The categorical palette
+# below passes the colour-vision validator on both PAGE_BG and CARD_BG (all slots at least 3:1).
+PAGE_BG = "#0A0F1C"
+SIDEBAR_BG = "#0C1222"
+CARD_BG = "#10172A"
+RAISED_BG = "#162038"
+BORDER = "#222C45"
+GRID = "#1C2540"
 TEXT = "#E6EBF5"
 TEXT_MUTED = "#A9B4CC"
+TEXT_SUBTLE = "#8792AD"  # small print only; at least 4.5:1 on CARD_BG
 
 # UI accents
 ELECTRIC_BLUE = "#5AA2FF"
 SOFT_PURPLE = "#B9A6FF"
+ACCENT_VIOLET = "#6F5CF2"  # interface highlight (active navigation, icon tiles); never a data colour
 NOTICE_AMBER = "#F2C46D"  # synthetic-data notice
 
 CATEGORICAL = ("#338CED", "#E76624", "#00A888", "#D28E05", "#E24D8B", "#0AAC23", "#9887EF", "#EB6263")
@@ -69,7 +73,7 @@ def build_template() -> go.layout.Template:
         colorway=list(CATEGORICAL),
         colorscale=dict(sequential=[[i / (len(SEQUENTIAL_BLUE) - 1), c] for i, c in enumerate(SEQUENTIAL_BLUE)],
                         diverging=[[0, DIVERGING[0]], [0.5, DIVERGING[1]], [1, DIVERGING[2]]]),
-        title=dict(font=dict(size=16, color=TEXT), x=0, xanchor="left", y=0.98, yanchor="top"),
+        title=dict(font=dict(size=15, color=TEXT, weight=600), x=0, xanchor="left", y=0.98, yanchor="top"),
         xaxis=_axis(),
         yaxis=_axis(),
         legend=dict(orientation="h", yanchor="bottom", y=1.03, xanchor="left", x=0,
@@ -143,3 +147,36 @@ def colour_map(categories) -> dict:
         raise ValueError(f"{len(categories)} categories exceed the {len(CATEGORICAL)} validated colours; "
                          "group the smallest into 'Other' or split the chart")
     return dict(zip(categories, CATEGORICAL))
+
+
+PANEL_LEGEND_ROOM = 56   # top margin above the plot when a legend is drawn there (room for two legend rows)
+PANEL_PLAIN_TOP = 14
+
+
+def _has_legend(figure: go.Figure) -> bool:
+    return figure.layout.showlegend is not False and \
+        sum(1 for trace in figure.data if trace.showlegend is not False) >= 2
+
+
+def panel_title(figure: go.Figure) -> str:
+    """For a chart in a panel: return its title as plain text for an HTML heading, which wraps to any width.
+
+    The title stays in the figure (tests and the table views refer to it) but is drawn transparent, and the
+    top margin keeps only the room a legend needs. Layout only; no data is touched."""
+    text = (figure.layout.title.text or "").replace("<br>", " ")
+    shared = (figure.layout.meta or {}).get("mi_top") if isinstance(figure.layout.meta, dict) else None
+    top = shared if shared is not None else (PANEL_LEGEND_ROOM if _has_legend(figure) else PANEL_PLAIN_TOP)
+    if figure.layout.xaxis.side == "top":   # axis labels drawn above the plot need their own room
+        top += 26
+    figure.update_layout(margin_t=top, title_font_color="rgba(0,0,0,0)", title_pad_t=0)
+    return text
+
+
+def match_heights(*figures: go.Figure, share_top: bool = True) -> None:
+    """Give charts shown side by side the same height and the same room above the plot, so their panels,
+    legends and plot areas line up. ``share_top=False`` matches the heights only: a chart without a legend
+    then keeps no empty legend room (it stays empty on a phone, where the charts stack). Layout only."""
+    tallest = max(f.layout.height or 0 for f in figures)
+    top = PANEL_LEGEND_ROOM if any(_has_legend(f) for f in figures) else PANEL_PLAIN_TOP
+    for figure in figures:
+        figure.update_layout(height=tallest, meta=dict(mi_top=top) if share_top else None)

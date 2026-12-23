@@ -475,7 +475,8 @@ class OperationsCapacitySourceTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(oc.SOURCE_KEYS))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(oc.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
         for key in loaded:
             self.assertTrue(data.SOURCES[key].path.startswith("sql/"), key)
 

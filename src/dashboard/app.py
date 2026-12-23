@@ -152,10 +152,33 @@ def overview() -> None:
     ui.footer(data.SYNTHETIC_NOTE + (" Sections marked Planned are not yet built." if unbuilt else ""))
 
 
+# Brand mark: a pulse line on a violet tile, with the product name. Plain SVG, so no image file or font download.
+_MARK = (f'<rect width="36" height="36" rx="9" fill="{charts.ACCENT_VIOLET}"/>'
+         '<path d="M7 19h5l3-7 5 13 3-6h6" fill="none" stroke="#FFFFFF" stroke-width="2.4" '
+         'stroke-linecap="round" stroke-linejoin="round"/>')
+LOGO_SVG = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 36">' + _MARK
+            + f'<text x="46" y="24.5" fill="{charts.TEXT}" font-family="Helvetica, Arial, sans-serif" '
+            'font-size="19" font-weight="700">MedInsight</text></svg>')
+ICON_SVG = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">{_MARK}</svg>'
+
+
+def data_status() -> dict | None:
+    """The recorded data-quality results for the sidebar, or None if they cannot be read or contradict
+    themselves. Section 8 reports the details and any error; the sidebar never raises."""
+    try:
+        return data.quality_status(data.load(data.SHELL_SOURCE_KEYS[0]))
+    except (data.DataSourceError, ValueError, TypeError, KeyError):
+        return None
+
+
 def sidebar() -> None:
     with st.sidebar:
-        html(f'<div class="mi-eyebrow">{APP_TITLE}</div>'
-             f'<p style="color:{charts.TEXT_MUTED};font-size:0.9rem;line-height:1.5;margin:0 0 1rem">'
+        # Rendered with st.html, outside the page's own markdown: these figures come from data_quality_checks.csv
+        # through data.quality_status and are tested in tests/test_dashboard.py.
+        st.html(ui.status_card(data_status()))
+        st.page_link(BUILT_PAGES["Data Quality & Methodology"], label="View data quality checks",
+                     icon=":material/fact_check:")
+        html(f'<p style="color:{charts.TEXT_SUBTLE};font-size:0.8rem;line-height:1.5;margin:0.75rem 0 0">'
              "Executive dashboard. All data is synthetic.</p>")
         planned = [(number, title) for number, (title, _, _) in enumerate(PLANNED_SECTIONS, start=1)
                    if title not in BUILT_PAGES]
@@ -169,7 +192,7 @@ def main() -> None:
     st.set_page_config(page_title=f"{APP_TITLE} · Executive Dashboard", page_icon=":material/monitor_heart:",
                        layout="wide", initial_sidebar_state="auto")
     ui.apply_style()
-    sidebar()
+    st.logo(LOGO_SVG, size="large", icon_image=ICON_SVG)
     page = st.navigation({
         "Home": [st.Page(overview, title="Overview", icon=":material/dashboard:", default=True)],
         "Analysis": [st.Page(BUILT_PAGES["Executive Summary"], title="1 · Executive Summary",
@@ -189,6 +212,7 @@ def main() -> None:
                      st.Page(BUILT_PAGES["Data Quality & Methodology"], title="8 · Data Quality & Methodology",
                              icon=":material/fact_check:", url_path="data-quality-methodology")],
     })
+    sidebar()
     page.run()
 
 

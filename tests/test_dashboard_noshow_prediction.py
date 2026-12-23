@@ -178,7 +178,7 @@ class PredictionPageTests(unittest.TestCase, Sources):
     def test_renders_without_errors(self):
         self.assertEqual([e.message for e in self.app.exception], [])
         self.assertEqual([e.value for e in self.app.error], [])
-        self.assertEqual(len(self.figs), 4)
+        self.assertEqual(len(self.figs), 5)   # 4 evaluation charts + the permutation-importance chart (redesign)
 
     def test_synthetic_notice_sources_and_evaluation_only(self):
         self.assertIn("Synthetic data.", self.text)
@@ -327,6 +327,9 @@ class PredictionPageTests(unittest.TestCase, Sources):
         self.assertEqual(colours[0], colours[1])                         # model and baseline look the same
         self.assertNotEqual(colours[0], colours[2])
         self.assertEqual(fig["layout"]["xaxis"]["range"], [0, 1])
+        # The axis is labelled to its end: 1.0 is a listed tick, so the scale cannot appear to stop at 0.8.
+        self.assertEqual(fig["layout"]["xaxis"]["tickvals"][-1], 1.0)
+        self.assertEqual(fig["layout"]["xaxis"]["ticktext"][-1], "1.0")
         self.assertNotIn("error_x", bar)
         intervals = [t for t in fig["data"] if t.get("name") == "95% interval"]
         self.assertEqual(len(intervals), 1)                               # no invented baseline interval
@@ -344,6 +347,16 @@ class PredictionPageTests(unittest.TestCase, Sources):
         self.assert_comparison("PR-AUC on the test bookings (chance = share of no-shows)", "pr_auc",
                                "Chance (share of no-shows)")
         self.assertAlmostEqual(self.prior["pr_auc"], self.test["positives"] / self.test["n"])
+
+    def test_importance_chart_holds_every_stored_input(self):
+        """Added in the redesign: every input's stored mean and standard deviation, largest drop first."""
+        fig = self.figs["Drop in validation ROC-AUC when each input is shuffled"]
+        rows = sorted(self.importance, key=lambda r: -float(r["roc_auc_drop_mean"]))
+        bar = fig["data"][0]
+        self.assertEqual(decode(bar["y"]), [r["feature"] for r in rows])
+        self.assertEqual(decode(bar["x"]), [float(r["roc_auc_drop_mean"]) for r in rows])
+        self.assertEqual(decode(bar["error_x"]["array"]), [float(r["roc_auc_drop_std"]) for r in rows])
+        self.assertEqual(len(rows), len(self.importance))          # no input dropped, negatives included
 
     def test_tradeoff_chart(self):
         fig = self.figs["Precision and recall by share of test bookings flagged"]
@@ -522,8 +535,10 @@ class PredictionSourceTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(nsp.SOURCE_KEYS))
-        self.assertTrue(all(data.SOURCES[key].path.startswith("noshow/") for key in loaded))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(nsp.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
+        self.assertTrue(all(data.SOURCES[key].path.startswith("noshow/")
+                            for key in set(loaded) - set(data.SHELL_SOURCE_KEYS)))
 
     def test_sources_listed_on_the_page_match_the_registry(self):
         self.assertEqual(nsp.SOURCES, tuple(f"reports/{data.SOURCES[k].path}" for k in nsp.SOURCE_KEYS))

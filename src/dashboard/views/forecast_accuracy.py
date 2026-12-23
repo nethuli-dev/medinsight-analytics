@@ -39,6 +39,8 @@ LEVELS = {"total": "Network", "branch": "Branch", "department": "Department",
 LEVEL_COLOURS = dict(zip(LEVELS, charts.CATEGORICAL[:4]))
 ACTUAL_COLOUR, FORECAST_COLOUR = charts.CATEGORICAL[0], charts.CATEGORICAL[1]
 NEUTRAL = charts.CATEGORICAL[0]
+# The clinic level keeps its scatter-chart colour wherever it is singled out (WAPE bar and headline card).
+CLINIC_ACCENT = LEVEL_COLOURS["branch_department"]
 OVER, UNDER = charts.DIVERGING[2], charts.DIVERGING[0]      # forecast above / below actual
 REFERENCE = charts.TEXT_MUTED
 SHOWN_HORIZON = 1
@@ -322,7 +324,8 @@ def short_name(name: str) -> str:
 
 def level_figure(levels: pd.DataFrame) -> go.Figure:
     figure = go.Figure(go.Bar(
-        x=[CHART_LEVELS[level] for level in levels["level"]], y=levels["wape"], marker_color=NEUTRAL, name="WAPE",
+        x=[CHART_LEVELS[level] for level in levels["level"]], y=levels["wape"], name="WAPE",
+        marker_color=[CLINIC_ACCENT if level == "branch_department" else NEUTRAL for level in levels["level"]],
         text=[pct(v) for v in levels["wape"]], textposition="outside", cliponaxis=False,
         customdata=[[r["name"], pct(r["wape"]), signed_pct(r["bias"]), mase(r["mean_mase"]), count(r["series"]),
                      f"{r['median_daily']:.1f}"] for _, r in levels.iterrows()],
@@ -342,14 +345,18 @@ def size_figure(series: pd.DataFrame) -> go.Figure:
         rows = series[series["series_level"] == level]
         figure.add_scatter(
             x=rows["daily_mean"], y=rows["wape_pct"], mode="markers", name=name,
-            marker=dict(color=LEVEL_COLOURS[level], size=10, line=dict(color=charts.PAGE_BG, width=1)),
+            marker=dict(color=LEVEL_COLOURS[level], size=10, line=dict(color=charts.CARD_BG, width=1.5)),
             customdata=[[r["series_name"], f"{r['daily_mean']:.1f}", pct(r["wape_pct"]), mase(r["mase"])]
                         for _, r in rows.iterrows()],
             hovertemplate="%{customdata[0]}<br>Average %{customdata[1]} bookings/day<br>WAPE %{customdata[2]}"
                           "<br>MASE %{customdata[3]}<extra></extra>")
     charts.style_figure(figure, title="Smaller series, larger % errors (one dot per series)",
                         height=420)
-    figure.update_xaxes(type="log", title_text="Average bookings per day (log scale)")
+    # Label the log axis at 1-2-5 steps only, so no unlabelled minor ticks are mistaken for values.
+    low, high = series["daily_mean"].min(), series["daily_mean"].max()
+    ticks = [v for v in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if low / 2 <= v <= high * 2]
+    figure.update_xaxes(type="log", title_text="Average bookings per day (log scale)", tickvals=ticks,
+                        ticktext=[str(v) for v in ticks], minor=dict(showgrid=False))
     figure.update_yaxes(title_text="WAPE", ticksuffix="%", rangemode="tozero")
     return figure
 
@@ -419,7 +426,12 @@ def model_figure(comparison: pd.DataFrame, m: dict) -> go.Figure:
     charts.style_figure(figure, title=f"All {len(rows)} models on test (lower MASE is better)",
                         height=max(320, 120 + 30 * len(rows)))
     figure.update_yaxes(autorange="reversed", title_text=None, showgrid=False)
-    figure.update_xaxes(title_text="Level-balanced MASE", rangemode="tozero")
+    # The axis title is one line at every width: it ends at the right end of the axis instead of being centred
+    # under it, because on a phone the plot is narrower than the title and a centred title ran off the chart.
+    figure.update_xaxes(title_text=None, rangemode="tozero")
+    figure.add_annotation(text="Level-balanced MASE", xref="x domain", yref="y domain", x=1, y=0, xanchor="right",
+                          yanchor="top", yshift=-36, showarrow=False, font=dict(color=charts.TEXT_MUTED, size=13))
+    figure.update_layout(margin_b=58)
     return figure
 
 
@@ -453,15 +465,11 @@ def model_table(comparison: pd.DataFrame) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
-
-
 def render() -> None:
     ui.page_header("Section 7 · Forecast Accuracy", "How close the demand forecasts came in a 2025 backtest",
                    "Forecasts of daily scheduled bookings, 1–7 days ahead, compared with what actually happened in "
                    "the test period (8 Nov – 31 Dec 2025). A historical backtest, not a live forecast and not a "
-                   "prediction for 2026.")
+                   "prediction for 2026.", meta="Historical backtest · 8 Nov – 31 Dec 2025", balance=True)
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -473,19 +481,27 @@ def render() -> None:
     levels = level_rows(frames)
 
     ui.kpi_cards([
-        ui.kpi_card("Network WAPE", pct(sel["wape_pct_total"]), sub="Total absolute error ÷ total actual bookings"),
-        ui.kpi_card("Branch WAPE", pct(sel["wape_pct_branch"]), sub="All 4 branches pooled"),
-        ui.kpi_card("Department WAPE", pct(sel["wape_pct_department"]), sub="All 8 departments pooled"),
+        ui.kpi_card("Network WAPE", pct(sel["wape_pct_total"]), sub="Total absolute error ÷ total actual bookings",
+                    icon_name="layers"),
+        ui.kpi_card("Branch WAPE", pct(sel["wape_pct_branch"]), sub="All 4 branches pooled", icon_name="layers"),
+        ui.kpi_card("Department WAPE", pct(sel["wape_pct_department"]), sub="All 8 departments pooled",
+                    icon_name="layers"),
+        # The weakest level is highlighted, not hidden: clinic forecasts miss by the largest share. It closes the
+        # first row of WAPE cards, in the clinic colour of the charts below.
         ui.kpi_card("Clinic WAPE", pct(sel["wape_pct_branch_department"]),
-                    sub="All 32 branch–department clinics pooled"),
+                    sub="All 32 branch–department clinics pooled", accent=CLINIC_ACCENT, icon_name="layers",
+                    highlight=True),
         ui.kpi_card("Level-balanced MASE", mase(sel["level_balanced_mase"]),
-                    sub="Below 1 = better than repeating last week's same weekday"),
-        ui.kpi_card("Network bias", signed_pct(sel["network_bias_pct"]), sub="+ = forecasts too high overall"),
-    ], stretch=True)
+                    sub="Below 1 = better than repeating last week's same weekday", icon_name="scale"),
+        ui.kpi_card("Network bias", signed_pct(sel["network_bias_pct"]), sub="+ = forecasts too high overall",
+                    icon_name="target"),
+    ], hero=True, layout="lead4")
 
-    ui.heading("Key takeaways")
-    ui.takeaways("What the backtest shows", takeaway_points(frames))
-    ui.takeaways("What the metrics mean", METRIC_NOTES)
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.takeaways("What the backtest shows", takeaway_points(frames), icon_name="spark")
+    with right:
+        ui.takeaways("What the metrics mean", METRIC_NOTES)
 
     ui.heading("What was tested")
     ui.kpi_cards([
@@ -501,47 +517,57 @@ def render() -> None:
     ], stretch=True)
 
     ui.heading("Why accuracy differs by level")
-    _chart(level_figure(levels), "fc_levels")
-    ui.caption(f"Each level's WAPE pools the absolute errors of all its series. A one-booking miss is a small share "
-               f"of the network's {levels.iloc[0]['median_daily']:.0f} bookings a day but a large share of a typical "
-               f"clinic's {levels.iloc[3]['median_daily']:.1f} (the median clinic), and random day-to-day changes in "
-               "small series partly cancel out in larger totals. Stored metrics are "
-               f"identical at every horizon from 1 to 7 days (largest difference {horizon_spread(frames['horizon']):.2f} "
-               "percentage points).")
-    _chart(size_figure(series), "fc_size")
-    ui.caption("Average bookings per day is the series' actual test total divided by its number of scored forecasts. "
-               "The horizontal axis is logarithmic so the network and the smallest clinics fit on one chart.")
+    by_level, by_size = level_figure(levels), size_figure(series)
+    charts.match_heights(by_level, by_size, share_top=False)
+    left, right = st.columns([2, 3], gap="medium")
+    with left:
+        ui.chart_panel(by_level, "fc_levels",
+                       note=f"Each level's WAPE pools the absolute errors of all its series. A one-booking miss is a "
+                            f"small share of the network's {levels.iloc[0]['median_daily']:.0f} bookings a day but a "
+                            f"large share of a typical clinic's {levels.iloc[3]['median_daily']:.1f} (the median "
+                            "clinic), and random day-to-day changes in small series partly cancel out in larger "
+                            "totals. Stored metrics are identical at every horizon from 1 to 7 days (largest "
+                            f"difference {horizon_spread(frames['horizon']):.2f} percentage points).")
+    with right:
+        ui.chart_panel(by_size, "fc_size",
+                       note="Average bookings per day is the series' actual test total divided by its number of "
+                            "scored forecasts. The horizontal axis is logarithmic so the network and the smallest "
+                            "clinics fit on one chart.")
     with st.expander("Levels (table view)"):
         st.dataframe(level_table(levels), hide_index=True, width="stretch")
 
     ui.heading("Forecast versus actual")
-    level_name = st.radio("Level", list(LEVELS.values()), horizontal=True, key="fc_level")
-    level = next(k for k, v in LEVELS.items() if v == level_name)
-    options = series[series["series_level"] == level].sort_values("actual_total", ascending=False, kind="stable")
-    if level == "total":
-        row = options.iloc[0]
-    else:
-        names = list(options["series_name"])
-        pick = st.selectbox("Series", names, key=f"fc_series_{level}")
-        row = options.iloc[names.index(pick)]
+    with ui.panel("fc_pick_panel"):
+        level_name = st.radio("Level", list(LEVELS.values()), horizontal=True, key="fc_level")
+        level = next(k for k, v in LEVELS.items() if v == level_name)
+        options = series[series["series_level"] == level].sort_values("actual_total", ascending=False, kind="stable")
+        if level == "total":
+            row = options.iloc[0]
+        else:
+            names = list(options["series_name"])
+            pick = st.selectbox("Series", names, key=f"fc_series_{level}")
+            row = options.iloc[names.index(pick)]
+    ui.spacer(0.75)
     rows = forecast_rows(frames["forecasts"], row["series_id"])
-    _chart(actual_forecast_figure(rows, row["series_name"]), "fc_actual")
-    _chart(error_figure(rows, row["series_name"]), "fc_error")
-    ui.caption(series_caption(row, rows))
+    with ui.panel("fc_series_panel"):
+        ui.chart_panel(actual_forecast_figure(rows, row["series_name"]), "fc_actual", in_panel=False)
+        ui.chart_panel(error_figure(rows, row["series_name"]), "fc_error", in_panel=False,
+                       note=series_caption(row, rows))
     with st.expander(f"{row['series_name']} by day (table view)"):
         st.dataframe(forecast_table(rows), hide_index=True, width="stretch")
     if level != "total":
-        _chart(level_series_figure(series, level), "fc_level_series")
+        ui.chart_panel(level_series_figure(series, level), "fc_level_series")
         with st.expander(f"Every {level_name.split(' (')[0].lower()} (table view)"):
             st.dataframe(series_table(series, level), hide_index=True, width="stretch")
 
     ui.heading("The selected model and the alternatives")
-    _chart(model_figure(comparison, m), "fc_models")
-    ui.caption(f"The selected roster rule ({sel['model']}) was chosen on validation data, where it was within 2% of the best "
-               f"score and the simplest of the tied models. On test it ranked {ordinal(ranking(comparison, sel['model']))} of {len(comparison)}, behind its "
-               f"fallback ({fb['model']}, {ordinal(ranking(comparison, fb['model']))}). The best test score is not adopted after the "
-               "fact, because that would turn the test period into a second validation period; with about eight weeks "
-               "of test data, differences of about 2% are not reliable.")
+    ui.chart_panel(model_figure(comparison, m), "fc_models",
+                   note=f"The selected roster rule ({sel['model']}) was chosen on validation data, where it was within "
+                        f"2% of the best score and the simplest of the tied models. On test it ranked "
+                        f"{ordinal(ranking(comparison, sel['model']))} of {len(comparison)}, behind its fallback "
+                        f"({fb['model']}, {ordinal(ranking(comparison, fb['model']))}). The best test score is not "
+                        "adopted after the fact, because that would turn the test period into a second validation "
+                        "period; with about eight weeks of test data, differences of about 2% are not reliable.")
     with st.expander("All models on the test period (table view)"):
         st.dataframe(model_table(comparison), hide_index=True, width="stretch")
 
@@ -554,7 +580,6 @@ def render() -> None:
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 5 outputs) and {DESIGN_DOC} for the "
               "definitions. A historical backtest of one simulated year; not a live forecast.")
-
 
 if __name__ == "__main__":
     render()

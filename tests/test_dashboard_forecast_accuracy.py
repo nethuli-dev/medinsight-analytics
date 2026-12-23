@@ -224,6 +224,17 @@ class ForecastPageTests(unittest.TestCase, Sources):
         self.assertEqual(s2(self.sel["network_bias_pct"]), "+0.55%")
         self.assertIn('Network bias</div><div class="mi-kpi-value">+0.55%</div>', self.cards)
 
+    def test_clinic_wape_card_is_highlighted_in_the_first_row(self):
+        self.assertIn("mi-hero mi-n6 mi-lead4", self.cards)
+        order = [self.cards.index(f"{label}</div>") for label in
+                 ("Network WAPE", "Branch WAPE", "Department WAPE", "Clinic WAPE", "Level-balanced MASE")]
+        self.assertEqual(order, sorted(order))                    # clinic is the fourth card: end of row one
+        clinic = self.cards[self.cards.rindex('<div class="mi-kpi ', 0, self.cards.index("Clinic WAPE</div>")):]
+        clinic = clinic[:clinic.index("Clinic WAPE")]
+        self.assertIn("mi-highlight", clinic)
+        self.assertIn(f"--mi-accent: {fa.LEVEL_COLOURS['branch_department']}", self.cards)
+        self.assertEqual(self.cards.count('mi-highlight" style='), 1)          # one card only (CSS aside)
+
     # ---------------------------------------------------------------- 3 recalculation and definitions
     def test_level_wape_and_bias_recompute_from_every_forecast(self):
         absolute, signed, actual = defaultdict(float), defaultdict(float), defaultdict(float)
@@ -348,6 +359,11 @@ class ForecastPageTests(unittest.TestCase, Sources):
         self.assertEqual(decode(t["x"]), ["Network", "Branch", "Department", "Clinic<br>(branch × dept.)"])
         self.assertEqual([c[0] for c in t["customdata"]], list(fa.LEVELS.values()))
         self.assertEqual(decode(t["y"]), [self.sel[f"wape_pct_{lv}"] for lv in LEVEL_KEYS])
+        # Only the clinic bar is singled out, in the clinic colour of the size chart; the other three match.
+        colours = t["marker"]["color"]
+        self.assertEqual(len(set(colours[:3])), 1)
+        self.assertEqual(colours[3], fa.LEVEL_COLOURS["branch_department"])
+        self.assertNotEqual(colours[3], colours[0])
         h1 = {r["series_level"]: r for r in self.horizon if r["horizon"] == "1"}
         self.assertEqual([c[2:5] for c in t["customdata"]],
                          [[s2(h1[lv]["bias_pct"]), m3(h1[lv]["mean_mase"]), str(len(self.level_series(lv)))]
@@ -542,8 +558,10 @@ class ForecastSourceTests(unittest.TestCase):
         finally:
             data.load = original
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(sorted(set(loaded)), sorted(fa.SOURCE_KEYS))
-        self.assertTrue(all(data.SOURCES[key].path.startswith("forecasting/") for key in loaded))
+        # The app shell's sidebar also reads its own source on every page (data.SHELL_SOURCE_KEYS).
+        self.assertEqual(sorted(set(loaded)), sorted(set(fa.SOURCE_KEYS) | set(data.SHELL_SOURCE_KEYS)))
+        self.assertTrue(all(data.SOURCES[key].path.startswith("forecasting/")
+                            for key in set(loaded) - set(data.SHELL_SOURCE_KEYS)))
 
     def test_sources_listed_on_the_page_match_the_registry(self):
         self.assertEqual(fa.SOURCES, tuple(f"reports/{data.SOURCES[k].path}" for k in fa.SOURCE_KEYS))

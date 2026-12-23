@@ -339,20 +339,20 @@ def check_rows(checks: pd.DataFrame) -> list[tuple[str, str, str]]:
 
 
 # ------------------------------------------------------------------------------------ page
-def _chart(figure: go.Figure, key: str) -> None:
-    st.plotly_chart(figure, config=charts.PLOTLY_CONFIG, key=key)
+CARD_ICONS = {"K28": "smile", "K26": "chat", "K27": "target", "K02": "check", "K13": "clock", "K14": "users"}
 
 
 def _card(k: dict[str, dict], kpi_id: str, sub: str = "") -> str:
     kpi = k[kpi_id]
-    return ui.kpi_card(kpi["name"], show(kpi), sub=sub or kpi["definition"], tooltip=f"{kpi_id}: {kpi['definition']}")
+    return ui.kpi_card(kpi["name"], show(kpi), sub=sub or kpi["definition"], tooltip=f"{kpi_id}: {kpi['definition']}",
+                       icon_name=CARD_ICONS.get(kpi_id, ""))
 
 
 def render() -> None:
     ui.page_header("Section 5 · Patient Experience", "What survey respondents said, and who they are",
                    "The average satisfaction score from the patient survey, always shown with how many completed "
                    "visits responded, by branch and by month, and the waiting and consultation times of completed "
-                   "visits.")
+                   "visits.", meta="Survey respondents within completed visits")
     ui.synthetic_notice()
     try:
         frames = load_all()
@@ -369,47 +369,62 @@ def render() -> None:
         _card(k, "K26"), _card(k, "K27"),
         _card(k, "K02", sub=f"{k['K02']['definition']}. The only visits that could respond; "
                             f"{show(k['K01'])} bookings in total"),
-    ], stretch=True)
+    ], hero=True)
 
     ui.heading("Who the score describes")
-    _chart(coverage_figure(k), "px_coverage")
-    ui.caption(f"Of {show(k['K01'])} bookings, {show(k['K02'])} were completed visits and {show(k['K26'])} of those "
-               f"have a survey response ({show(k['K27'])}). The rest of the completed visits have no response, and "
-               "no-shows and cancellations could not respond. 'No survey response' is derived as completed visits "
-               "minus responses. Non-respondents' views are unknown and are not estimated.")
-    ui.kpi_cards([ui.kpi_list_card("Survey data checks behind these figures (Module 7)", check_rows(
-        frames["data_quality_checks"]))], stretch=True)
-
-    ui.heading("Key takeaways")
-    ui.takeaways("What the survey figures show", takeaway_points(k, frames))
-    ui.takeaways("How to read these figures", READING_NOTES)
+    chart, checks = st.columns([3, 2], gap="medium")
+    with chart:
+        ui.chart_panel(coverage_figure(k), "px_coverage",
+                       note=f"Of {show(k['K01'])} bookings, {show(k['K02'])} were completed visits and "
+                            f"{show(k['K26'])} of those have a survey response ({show(k['K27'])}). The rest of the "
+                            "completed visits have no response, and no-shows and cancellations could not respond. "
+                            "'No survey response' is derived as completed visits minus responses. Non-respondents' "
+                            "views are unknown and are not estimated.")
+    with checks:
+        ui.kpi_cards([ui.kpi_list_card("Survey data checks behind these figures (Module 7)", check_rows(
+            frames["data_quality_checks"]))], stretch=True)
+    ui.spacer()
+    left, right = st.columns([3, 2], gap="medium")
+    with left:
+        ui.takeaways("What the survey figures show", takeaway_points(k, frames), icon_name="spark")
+    with right:
+        ui.takeaways("How to read these figures", READING_NOTES)
 
     ui.heading("Satisfaction and response rate, one view at a time")
-    choice = st.radio("View", list(VIEWS), horizontal=True, key="px_view")
+    with ui.panel("px_view_panel"):
+        choice = st.radio("View", list(VIEWS), horizontal=True, key="px_view")
+    ui.spacer(0.75)
     view = VIEWS[choice]
     rows = groups(frames, view)
-    _chart(satisfaction_figure(rows, view, k), "px_satisfaction")
-    ui.caption(view_caption(rows, view))
-    _chart(response_rate_figure(rows, view, k), "px_response_rate")
-    ui.caption("The response rate is survey responses divided by completed visits in the same group, as stored. "
-               "The network rate (K27) is stored too, not an average of these rates.")
+    satisfaction, response = satisfaction_figure(rows, view, k), response_rate_figure(rows, view, k)
+    charts.match_heights(satisfaction, response)
+    left, right = st.columns(2, gap="medium")
+    with left:
+        ui.chart_panel(satisfaction, "px_satisfaction", note=view_caption(rows, view))
+    with right:
+        ui.chart_panel(response, "px_response_rate",
+                       note="The response rate is survey responses divided by completed visits in the same group, as "
+                            "stored. The network rate (K27) is stored too, not an average of these rates.")
     with st.expander(f"{choice} (table view)"):
         st.dataframe(group_table(rows, view), hide_index=True, width="stretch")
 
     ui.heading("Visit times (completed visits)")
-    ui.kpi_cards([_card(k, "K13"), _card(k, "K14")], stretch=True)
-    ui.caption("Network averages over all completed visits (K13, K14); by branch below.")
-    _chart(visit_times_figure(branches), "px_visit_times")
-    ui.caption("Branch level. Waiting and consultation times are measured for every completed visit, not only "
-               "survey respondents. They are shown for context: this page does not relate them to satisfaction, "
-               "and the outputs contain no analysis that does. Monthly times are not in the outputs.")
+    cards, chart = st.columns([2, 3], gap="medium")
+    with cards:
+        ui.kpi_cards([_card(k, "K13"), _card(k, "K14")], stretch=True)
+        ui.caption("Network averages over all completed visits (K13, K14); the chart gives them by branch.")
+    with chart:
+        ui.chart_panel(visit_times_figure(branches), "px_visit_times",
+                       note="Branch level. Waiting and consultation times are measured for every completed visit, not "
+                            "only survey respondents. They are shown for context: this page does not relate them to "
+                            "satisfaction, and the outputs contain no analysis that does. Monthly times are not in "
+                            "the outputs.")
     with st.expander("Visit times by branch (table view)"):
         st.dataframe(visit_times_table(branches), hide_index=True, width="stretch")
 
     ui.footer(f"{data.SYNTHETIC_NOTE} Sources: {', '.join(SOURCES)} (Module 7 SQL outputs). Satisfaction is the "
               "mean 1-5 score of survey respondents only; it may not represent every patient. No significance "
               "tests were run.")
-
 
 if __name__ == "__main__":
     render()
