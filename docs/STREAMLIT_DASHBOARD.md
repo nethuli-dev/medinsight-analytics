@@ -19,7 +19,7 @@ venv/bin/streamlit run src/dashboard/app.py      # run from the repository root
 
 Streamlit prints a local address, by default `http://localhost:8501`. Launch it **from the repository root**, because Streamlit reads its theme from `.streamlit/config.toml` in the folder it is started from. The report files are found from the code's own location, so data loading works from any folder. Only the theme depends on launching from the root.
 
-The app runs locally. It has not been deployed anywhere.
+The app is hosted on Streamlit Community Cloud (https://medinsight-analytics.streamlit.app/), deployed from `main` with entry point `src/dashboard/app.py`, Python 3.14, and the dependencies in `src/dashboard/requirements.txt`. It also runs locally as above.
 
 ## 3. Architecture
 
@@ -314,4 +314,4 @@ The tests cover:
 - The theme applies only when the app is launched from the repository root.
 - The app has been checked headlessly (Streamlit `AppTest` and an HTTP check of a local server) and in Chrome. In the final review every page was checked in Chrome at the real window width of about 661 px (the window could not be resized), and at 375, 800 and 1440 px by loading the page in a frame of exactly that width inside the same window (1440 px scaled down to fit). The frame checks are layout checks, not a resized browser window or a real phone. In each, a script compared every chart's text with its chart's edges, the toolbar with the title, and the page width with the frame; the alternative views (measures, rate bases, breakdowns, subgroups and forecast levels) were checked at 375 px. On Forecast Accuracy the network actual and forecast lines lie close together on most days, so the forecast-minus-actual bars below them carry the differences. At narrow widths daily date labels rotate, and wide tables scroll sideways inside their own frame. Other browsers and real mobile devices have not been checked. Home was added later and checked in headless Chrome at 1920, 1440, 1280, 800 and 375 px viewport widths (emulated, not a real phone): no sideways scrolling, clipped text or overlaps, images loaded, the four cards four across at 1280 px and wider and one per row at 800 and 375 px (where the photo moves above the text), and each button opening its section when clicked.
 - On the doctor chart, doctors with nearly equal values overlap; the hover and the table view show each one.
-- Deployment has not been decided. The app runs locally only.
+- Deployed on Streamlit Community Cloud. `.streamlit/config.toml` sets `server.headless = true` (without it the server waits for an email prompt and never starts) and `client.showErrorDetails = "type"` (visitors see only the error type; full details go to the app's logs).
