@@ -23,7 +23,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets" / "home"
 EXECUTIVE_SUMMARY = "views/executive_summary.py"
 
 HERO = {"file": "hero-doctor-patient.jpg",
-        "alt": "A doctor in a white coat talking with a smiling patient sitting up in a hospital bed"}
+        "alt": "A smiling doctor in a white coat showing an older patient something on a tablet as they sit side by side"}
 TITLE = ("MedInsight", "Analytics")
 HEADLINE = "A Smarter Perspective on Healthcare."
 DESCRIPTION = ("Explore a comprehensive healthcare analytics platform designed to understand hospital operations, "
@@ -119,8 +119,9 @@ HOME_CSS = f"""
   .st-key-mi-home-hero > div:has(.mi-hero-media) {{ position: absolute; inset: 0 0 0 auto; width: 58%; margin: 0; }}
   .st-key-mi-home-hero > div:not(:has(.mi-hero-media)) {{ position: relative; z-index: 1; max-width: 50%; }}
   .mi-hero-media {{ position: absolute; inset: 0; }}
-  .mi-hero-media img {{ width: 100%; height: 100%; object-fit: cover; object-position: 30% 35%; display: block;
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%); mask-image: linear-gradient(90deg, transparent 0%, #000 42%); }}
+  .mi-hero-media img {{ width: 100%; height: 100%; object-fit: cover; object-position: 0% 30%;   /* keeps the patient, the doctor and the tablet in frame */ display: block;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 15%, #000 34%);
+      mask-image: linear-gradient(90deg, transparent 0%, transparent 15%, #000 34%); }}   /* nothing of the photo under the text column */
   .mi-hero-media::before {{ content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
       background: linear-gradient(0deg, rgba(10, 15, 28, 0.5) 0%, rgba(10, 15, 28, 0) 32%); }}
   .mi-hero-period {{ position: absolute; top: 1rem; right: 1rem; z-index: 2; height: auto !important;
@@ -223,6 +224,7 @@ HOME_CSS = f"""
       .st-key-mi-home-hero > div:not(:has(.mi-hero-media)) {{ max-width: none; }}
       .mi-hero-media img {{ -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 45%);
                             mask-image: linear-gradient(0deg, transparent 0%, #000 45%); }}
+      .mi-hero-period {{ top: auto; right: auto; bottom: 0.75rem; left: 1.25rem; }}   /* clear of the faces, on the faded edge */
       .st-key-mi-home-cta {{ flex-wrap: wrap !important; margin-top: 0.4rem; }}
       .mi-hero-desc {{ font-size: 1rem !important; margin-bottom: 1.2rem !important; }}
       .mi-cta-note {{ border-left: 0; padding-left: 0; max-width: none; }}
