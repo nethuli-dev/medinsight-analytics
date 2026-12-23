@@ -23,3 +23,7 @@ nbconvert==7.17.2
 
 # Power BI source workbook (Module 8)
 openpyxl==3.1.5
+
+# Executive dashboard (Streamlit and Plotly)
+streamlit==1.68.0
+plotly==7.2.0
