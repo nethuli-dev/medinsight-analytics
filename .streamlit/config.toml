@@ -3,7 +3,7 @@
 #   streamlit run src/dashboard/app.py
 
 [server]
-headless = false
+headless = true
 runOnSave = false
 
 [browser]
