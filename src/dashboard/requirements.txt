@@ -1,0 +1,12 @@
+# MedInsight Analytics dashboard: runtime dependencies only (for hosting, e.g. Streamlit Community Cloud).
+# Community Cloud uses a requirements file next to the entry point (src/dashboard/app.py) before the one at the
+# repository root, so a deployed app installs only these, not the full project in ../../requirements.txt.
+#
+# The dashboard imports only streamlit, pandas and plotly (plus the standard library). numpy is not imported
+# directly; it is pinned because pandas uses it and the tests compare figures exactly. Versions match
+# requirements-lock.txt, the verified environment (Python 3.14). Everything else (scikit-learn, DuckDB, Jupyter,
+# matplotlib, openpyxl) belongs to the analysis modules, not the dashboard.
+streamlit==1.68.0
+pandas==3.1.1
+plotly==7.2.0
+numpy==2.5.5

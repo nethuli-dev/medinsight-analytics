@@ -11,7 +11,7 @@ gatherUsageStats = false
 
 [client]
 toolbarMode = "minimal"
-showErrorDetails = true
+showErrorDetails = "type"         # visitors see only the error type; full messages and tracebacks go to the server log
 
 [theme]
 base = "dark"
