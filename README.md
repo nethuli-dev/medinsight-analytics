@@ -2,9 +2,13 @@
 
 **Hospital appointment analytics, from raw data to an executive dashboard.**
 
-MedInsight Analytics is an end-to-end data analyst and business intelligence portfolio project. It looks at a simulated four-branch hospital network's 100,000 appointments in 2025 and asks where capacity goes unused, who misses appointments, how revenue is collected, how patients rate their visits, and how far ahead demand can be forecast. The work runs from data generation and cleaning, through SQL analytics, machine learning and forecasting, to a Power BI report and an eight-section Streamlit executive dashboard.
+MedInsight Analytics is an end-to-end data analyst and business intelligence portfolio project. It looks at a simulated four-branch hospital network's 100,000 appointments in 2025 and asks where capacity goes unused, who misses appointments, how revenue is collected, how patients rate their visits, and how far ahead demand can be forecast. The work runs from data generation and cleaning, through SQL analytics, machine learning and forecasting, to a Power BI report and a Streamlit executive dashboard with a welcome page and eight analytical sections.
 
 > **Data notice:** the hospital dataset is **synthetic**. It was generated for this project and does not describe a real hospital, real patients or real staff. Every figure below describes the simulation, not real hospital outcomes.
+
+![Home page of the Streamlit dashboard: a hero banner with the title MedInsight Analytics, a photo of a doctor talking with a patient in a hospital bed and an Explore the Platform button; four photo cards for Patient Experience, Clinical Operations, Hospital Performance and Data Intelligence; a Get Started banner; and the footer note that this is a synthetic project, not a live hospital information system](assets/dashboard/00-home-page.png)
+
+*Home page of the Streamlit dashboard: the welcome page it opens on, with links into the eight analytical sections. It shows no figures; the results start on the Executive Summary below.*
 
 ![Executive Summary page of the Streamlit dashboard: page header, synthetic-data notice, six headline KPI cards and the start of the outcome and monthly bookings charts](assets/dashboard/01-executive-summary.png)
 
@@ -20,7 +24,7 @@ MedInsight Analytics is an end-to-end data analyst and business intelligence por
 | **Patient experience** | Average satisfaction 4.38 / 5, from the 34.19% of completed visits that answered the survey |
 | **No-show prediction** | ROC-AUC 0.594: **not better** than a simple rule based only on booking lead time (0.597) |
 | **Demand forecasting** | 3.32% error (WAPE) for daily network bookings, but 18.79% for individual clinics, in a 2025 backtest |
-| **Data quality** | All 67 SQL data-quality checks pass; 618 automated tests |
+| **Data quality** | All 67 SQL data-quality checks pass; 633 automated tests |
 
 ## Contents
 
@@ -38,7 +42,9 @@ MedInsight Analytics is an end-to-end data analyst and business intelligence por
 
 ## Executive dashboard
 
-The Streamlit dashboard (`src/dashboard/`) presents the project's validated results in eight sections. It reads only the committed result files in `reports/` and does not recalculate any results, so it shows the same figures as the SQL outputs and the Power BI report. Every page carries the synthetic-data notice. The dashboard runs on your own machine and is not deployed or hosted anywhere.
+The Streamlit dashboard (`src/dashboard/`) presents the project's validated results in eight analytical sections. It reads only the committed result files in `reports/` and does not recalculate any results, so it shows the same figures as the SQL outputs and the Power BI report. Every analytical page carries the synthetic-data notice. The dashboard runs on your own machine and is not deployed or hosted anywhere.
+
+It opens on a **Home** welcome page, listed in the sidebar above the eight sections. Home introduces the platform with photos and short descriptions and links into the sections (its buttons open the Executive Summary); it shows no KPIs, charts or other figures. The sidebar's *About this dashboard* link opens a page that explains where the figures come from, lists the eight sections, sets out how to read the results, and checks that every report file the dashboard reads is present with the expected columns; it is not one of the numbered sections. The Home photos are stored in the repository and used under the Unsplash License; the photographers and sources are listed in [src/dashboard/assets/home/CREDITS.md](src/dashboard/assets/home/CREDITS.md).
 
 | # | Section | What it shows |
 |---|---|---|
@@ -51,7 +57,7 @@ The Streamlit dashboard (`src/dashboard/`) presents the project's validated resu
 | 7 | **Forecast Accuracy** | A 2025 backtest of 1–7-day demand forecasts: accuracy by level, actual against forecast, and all 11 models compared |
 | 8 | **Data Quality & Methodology** | Data provenance, the 67 SQL checks, recorded file checksums, the workflow, and the project's documented limitations |
 
-The screenshots below are unedited captures of the running dashboard, in its dark executive theme, at a 1280 × 900 desktop window size. Each one shows part of a page; the sidebar note "All data is synthetic" appears on every page.
+The screenshots below are unedited captures of the running dashboard, in its dark executive theme, at a 1280 × 900 desktop window size (the Home screenshot above shows that page's full height at the same width). Each one shows part of a page; the sidebar note "All data is synthetic" appears on every page.
 
 <table>
   <tr>
@@ -119,7 +125,7 @@ Questionable records are flagged, not removed.
 | 6. Operations optimisation (experimental) | Explores rostering and what-if scenarios with mathematical optimisation | `06_operations_optimization.ipynb` or `src/operations_optimization.py` | **Not validated** |
 | 7. SQL business analytics | Builds a DuckDB star schema, runs 67 data-quality checks and calculates the KPIs with joins, CTEs and window functions | `sql/`, `src/sql_analytics.py` | Complete |
 | 8. Power BI report | Seven-page report built in Power BI Service from an Excel workbook of the validated SQL and forecasting outputs | `src/powerbi/`, `powerbi/` | Complete |
-| 9. Streamlit executive dashboard | Eight-section local dashboard of the validated results | `src/dashboard/` | Complete |
+| 9. Streamlit executive dashboard | Local dashboard of the validated results: a welcome page and eight analytical sections | `src/dashboard/` | Complete |
 | 10. Business recommendations | Turns findings into management recommendations | `02_data_cleaning.ipynb` (section 18) | Started: initial recommendations from the exploratory analysis; a consolidated report is planned |
 
 Notebooks are in `notebooks/` and Python scripts in `src/`; steps 3–6 can be run either way.
@@ -255,7 +261,7 @@ python src/powerbi/validate_workbook.py
 The tests use Python's built-in `unittest`. Run them from the project root:
 
 ```bash
-# All fast tests (618 tests, about 8 minutes on the verified setup)
+# All fast tests (633 tests, about 6–8 minutes on the verified setup)
 python -m unittest discover -s tests -v
 
 # Dashboard tests only (about 1 minute)
@@ -265,7 +271,7 @@ python -m unittest discover -s tests -p "test_dashboard*.py" -v
 MEDINSIGHT_SLOW_TESTS=1 python -m unittest discover -s tests -v
 ```
 
-On the verified setup (Python 3.14.3, macOS, `requirements-lock.txt`), all 618 fast tests pass. 15 are skipped by design: the opt-in slow tests, and tests that need locally generated outputs. Use the `discover -s tests` form, because the test files share a helper module; to run one file, use `python -m unittest discover -s tests -p test_noshow_model.py -v`.
+On the verified setup (Python 3.14.3, macOS, `requirements-lock.txt`), all 633 fast tests pass. 15 are skipped by design: the opt-in slow tests, and tests that need locally generated outputs. Use the `discover -s tests` form, because the test files share a helper module; to run one file, use `python -m unittest discover -s tests -p test_noshow_model.py -v`.
 
 | Area | What the tests check |
 |---|---|
@@ -276,7 +282,7 @@ On the verified setup (Python 3.14.3, macOS, `requirements-lock.txt`), all 618 f
 | Module 6 (experimental) | Rostering, demand balancing, assignment, scenarios and saved outputs |
 | Module 7 SQL | Source checksums, the star schema, the 67 quality checks, and 1,765 exported values against an independent Python recalculation |
 | Power BI workbook | Every workbook cell against its source file, and a byte-identical rebuild |
-| Streamlit dashboard | Every displayed number traced to its source file, chart data equal to the source columns, honest wording (for example, no causal or "outperforms" claims), and a clear error instead of figures when a source is missing or inconsistent |
+| Streamlit dashboard | Every displayed number traced to its source file, chart data equal to the source columns, honest wording (for example, no causal or "outperforms" claims), and a clear error instead of figures when a source is missing or inconsistent; the Home page's wording, links, local images and credits, and that it shows no figures |
 | Notebooks (slow, opt-in) | Notebook 01 regenerates the synthetic files byte-identical to `SHA256SUMS`; notebooks 02–04 reproduce the committed results and reports |
 
 **Fresh clone:** the tests do not need `data/processed/`. Tests that need Module 3 outputs regenerate them in a temporary folder from the committed raw data. The only exception is two Module 5 tests (`TestRealDataset`), which are skipped until step 3 of [Run it locally](#run-it-locally) has created `data/processed/module3/`.

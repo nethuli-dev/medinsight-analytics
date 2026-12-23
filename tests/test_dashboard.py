@@ -331,10 +331,13 @@ class ChartThemeTests(unittest.TestCase):
 
 
 class LandingPageTests(unittest.TestCase):
+    """The former landing page, now the hidden "About this dashboard" page (Home is the default page)."""
+
     @classmethod
     def setUpClass(cls):
         from streamlit.testing.v1 import AppTest
         cls.app = AppTest.from_file(str(PROJECT_ROOT / "src" / "dashboard" / "app.py"), default_timeout=60).run()
+        cls.app.switch_page("views/about.py").run()
         cls.text = " ".join(m.value for m in cls.app.markdown)
 
     def test_runs_without_errors(self):

@@ -1,6 +1,6 @@
 # Executive Dashboard (Streamlit)
 
-**Status:** Section 1 (Executive Summary, Phase 4B-1), Section 2 (Operations & Capacity, Phase 4B-2), Section 3 (No-Shows & Booking Behaviour, Phase 4B-3), Section 4 (Revenue & Collections, Phase 4B-4), Section 5 (Patient Experience, Phase 4B-5), Section 6 (No-Show Prediction, Phase 4B-6), Section 7 (Forecast Accuracy, Phase 4B-7) and Section 8 (Data Quality & Methodology, Phase 4B-8) are built, on top of the Phase 4A foundation: the landing page, data layer, formatting, chart theme and tests. All eight planned sections now exist.
+**Status:** Section 1 (Executive Summary, Phase 4B-1), Section 2 (Operations & Capacity, Phase 4B-2), Section 3 (No-Shows & Booking Behaviour, Phase 4B-3), Section 4 (Revenue & Collections, Phase 4B-4), Section 5 (Patient Experience, Phase 4B-5), Section 6 (No-Show Prediction, Phase 4B-6), Section 7 (Forecast Accuracy, Phase 4B-7) and Section 8 (Data Quality & Methodology, Phase 4B-8) are built, on top of the Phase 4A foundation: the landing page, data layer, formatting, chart theme and tests. All eight planned sections now exist. The app now opens on a **Home** welcome page (`views/home.py`), and the former landing page is the **About this dashboard** page (`views/about.py`), which is hidden from the navigation and linked from the sidebar.
 
 > **Data notice:** all appointment data is **synthetic**: a Module 1 simulation of a hypothetical hospital network. Every figure in the dashboard describes the simulation, not a real hospital or real patients, and the dashboard does not use live data.
 
@@ -25,8 +25,11 @@ The app runs locally. It has not been deployed anywhere.
 
 | File | Role |
 |---|---|
-| `src/dashboard/app.py` | Streamlit entry point: page configuration, logo, navigation, landing page, synthetic-data notice and the sidebar's data-status card (shown on every page; see section 4, rule 11) |
-| `src/dashboard/ui.py` | Shared page parts: stylesheet, page header, synthetic-data notice, headings, KPI cards, takeaway box, footer, and the shared layouts: bordered panels (`panel`), chart panels with a title and note (`chart_panel`), the sidebar status card (`status_card`), highlighted KPI cards (`kpi_card(..., highlight=True)`, which requires an accent colour) and hero card rows (`kpi_cards(..., hero=True)`, with the optional `lead4` and `two` layouts). All text is HTML-escaped |
+| `src/dashboard/app.py` | Streamlit entry point: page configuration, logo, navigation (Home first and default, then the eight sections; the About page is registered but hidden), the About page's content (`overview`), synthetic-data notice, the sidebar's data-status card (shown on every page; see section 4, rule 11) and the sidebar's About This Project panel with its link to the About page |
+| `src/dashboard/ui.py` | Shared page parts: stylesheet, page header, synthetic-data notice, headings, KPI cards, takeaway box, footer, and the shared layouts: bordered panels (`panel`), chart panels with a title and note (`chart_panel`), the sidebar status card (`status_card`), highlighted KPI cards (`kpi_card(..., highlight=True)`, which requires an accent colour), hero card rows (`kpi_cards(..., hero=True)`, with the optional `lead4` and `two` layouts) and the sidebar's About This Project panel (`about_card`). All text is HTML-escaped |
+| `src/dashboard/views/home.py` | Home: the default welcome page. A hero with a photo, title, headline and an *Explore the Platform* button; four photo cards (Patient Experience, Clinical Operations, Hospital Performance, Data Intelligence), each linking to a section; a *Get Started* banner; and a footer with the synthetic-project disclaimer. Both buttons open the Executive Summary. It shows no KPIs, charts or figures and loads no report files of its own |
+| `src/dashboard/views/about.py` | About this dashboard: runs `app.overview()`, the former landing page. Hidden from the navigation (`/about`), linked from the sidebar |
+| `src/dashboard/assets/home/` | The five Home photos (JPEG, stored locally and embedded in the page, so nothing is fetched from the internet) and `CREDITS.md`, which lists each photo's Unsplash page, photographer and licence (Unsplash License) |
 | `src/dashboard/views/executive_summary.py` | Section 1: Executive Summary |
 | `src/dashboard/views/operations_capacity.py` | Section 2: Operations & Capacity |
 | `src/dashboard/views/no_shows_booking.py` | Section 3: No-Shows & Booking Behaviour |
@@ -39,7 +42,8 @@ The app runs locally. It has not been deployed anywhere.
 | `src/dashboard/formatting.py` | Display formatting: counts, 0–100 percentages, percentage points, LKR, KPI units; correct pooling of rates |
 | `src/dashboard/charts.py` | Shared Plotly template, colours and chart configuration. `style_figure` wraps chart titles longer than 40 characters onto further lines, gives each extra line room at the top, keeps legend room only when a legend is shown, and places the hover toolbar vertically so it does not cover the title |
 | `.streamlit/config.toml` | Dark navy theme with electric-blue and soft-purple accents; usage statistics off |
-| `tests/test_dashboard.py` | 53 unittest tests for the foundation, the sidebar data-status card and the shared card options |
+| `tests/test_dashboard.py` | 53 unittest tests for the foundation, the About page (opened explicitly), the sidebar data-status card and the shared card options |
+| `tests/test_dashboard_home.py` | 15 unittest tests for Home and the navigation: Home is the default page and renders cleanly; the agreed wording; every button and card link opens its section; no KPIs, charts, tables or figures; Home reads only the sidebar's shell source; local images with alt text and credits; the visible disclaimer; the hidden About page and its sidebar link; and the navigation order |
 | `tests/test_dashboard_executive_summary.py` | 15 unittest tests that check every number on the Executive Summary page against the source CSVs |
 | `tests/test_dashboard_operations_capacity.py` | 47 unittest tests for the Operations & Capacity page: figures, charts, failure handling and the source boundary |
 | `tests/test_dashboard_no_shows_booking.py` | 42 unittest tests for the No-Shows & Booking Behaviour page: figures, denominators, both rate bases, every factor, wording, failure handling and the source boundary |
@@ -47,9 +51,9 @@ The app runs locally. It has not been deployed anywhere.
 | `tests/test_dashboard_patient_experience.py` | 40 unittest tests for the Patient Experience page: the overall survey figures, sample sizes, both views, missing values, unsupported breakdowns, wording, failure handling and the source boundary |
 | `tests/test_dashboard_noshow_prediction.py` | 46 unittest tests for the No-Show Prediction page: the model-versus-baseline comparison, metrics recalculated from the confusion matrix, charts, subgroups, wording, failure handling and the source boundary |
 | `tests/test_dashboard_forecast_accuracy.py` | 41 unittest tests for the Forecast Accuracy page: the headline figures, WAPE and bias recalculated from every stored forecast, charts for every level, wording, failure handling and the source boundary |
-| `tests/test_dashboard_data_quality_methodology.py` | 35 unittest tests for the Data Quality & Methodology page: check counts and statuses, row counts, recorded and on-disk checksums, every quoted provenance fact, wording, failure handling, the source boundary and the landing page's eight sections |
+| `tests/test_dashboard_data_quality_methodology.py` | 35 unittest tests for the Data Quality & Methodology page: check counts and statuses, row counts, recorded and on-disk checksums, every quoted provenance fact, wording, failure handling, the source boundary and the About page's eight sections |
 
-Each section is a page file in `src/dashboard/views/`, registered with `st.navigation` in `app.py`. A page loads its data through `data.load(...)`, styles its figures with `charts.style_figure(...)` and builds its layout from `ui`. Its data-preparation and figure functions can be imported by tests without running the page. The sources listed for each section below are the ones its page loads; in addition, the app shell reads `sql/data_quality_checks.csv` on every page for the sidebar's data-status card (section 4, rule 11).
+Each section is a page file in `src/dashboard/views/`, registered with `st.navigation` in `app.py`; Home and the About page are page files there too. A page loads its data through `data.load(...)`, styles its figures with `charts.style_figure(...)` and builds its layout from `ui`. Its data-preparation and figure functions can be imported by tests without running the page. The sources listed for each section below are the ones its page loads; in addition, the app shell reads `sql/data_quality_checks.csv` on every page for the sidebar's data-status card (section 4, rule 11).
 
 ### Section 1: Executive Summary
 
@@ -181,7 +185,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 
 1. **Committed outputs only.** The dashboard reads the 28 registered CSV and JSON files under `reports/sql/`, `reports/forecasting/` and `reports/noshow/` (listed in `data.SOURCES`). It does not read `data/raw/`, `data/processed/` or any ignored local file, so waiting-time breakdowns that exist only in local EDA files are not used.
 2. **No invented values.** Figures are displayed as stored. KPIs keep their stored definitions and units (`count`, `%`, `LKR`, `days`, `minutes`, `score 1-5`). Nothing is replaced by sample, simulated or default data.
-3. **Fail loudly.** A missing file raises `MissingSourceError`. A missing column or key, an empty file or a file that cannot be parsed raises `SchemaError`. Both errors name the file. The landing page lists the status of every source.
+3. **Fail loudly.** A missing file raises `MissingSourceError`. A missing column or key, an empty file or a file that cannot be parsed raises `SchemaError`. Both errors name the file. The About page lists the status of every source.
 4. **Schema checks.** Each CSV source must contain its full committed header. Each JSON source must contain its expected top-level keys.
 5. **Text stays as written.** Only truly empty cells are treated as missing. Values such as `NA` or `None` in a text column are kept.
 6. **Paths stay inside `reports/`.** Paths that lead outside the folder are refused.
@@ -189,7 +193,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 8. **Module 6 is excluded.** The experimental operations-optimisation outputs (`reports/optimization/`) are refused by design. The check is made on the resolved path, so a path such as `sql/../optimization/...` is refused too.
 9. **Caching.** Loads are cached with `st.cache_data`. The file's modification time is part of the cache key, so an updated report is read again.
 10. **Read-only.** Nothing in the dashboard writes to disk.
-11. **One shell source on every page.** The sidebar's data-status card reads `sql/data_quality_checks.csv` on every page, including the landing page (`data.SHELL_SOURCE_KEYS`). `data.quality_status` summarises it exactly as recorded (checks, passed, failed, violations) and refuses results that contradict themselves: a missing column, no rows, a pass flag that is not True or False or that disagrees with its violation count, or a violation count that is not a whole number of at least 0. The card then shows the passed or failed counts and the violations, with the note that the data is synthetic and not live. If the file cannot be read or is refused, the card says the validation results could not be read; the sidebar never stops a page. This file is one of the 28 registered sources and is also read by Sections 5 and 8.
+11. **One shell source on every page.** The sidebar's data-status card reads `sql/data_quality_checks.csv` on every page, including Home and the About page (`data.SHELL_SOURCE_KEYS`). `data.quality_status` summarises it exactly as recorded (checks, passed, failed, violations) and refuses results that contradict themselves: a missing column, no rows, a pass flag that is not True or False or that disagrees with its violation count, or a violation count that is not a whole number of at least 0. The card then shows the passed or failed counts and the violations, with the note that the data is synthetic and not live. If the file cannot be read or is refused, the card says the validation results could not be read; the sidebar never stops a page. This file is one of the 28 registered sources and is also read by Sections 5 and 8.
 
 ## 5. Presentation rules
 
@@ -201,7 +205,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 
 ## 6. Analytical safeguards
 
-- **No-show model performance is modest.** The landing page reads the test ROC-AUC (0.594) and the lead-time-only baseline (0.597) from `reports/noshow/final_test_metrics.json`. There are no patient-level risk scores.
+- **No-show model performance is modest.** The About page reads the test ROC-AUC (0.594) and the lead-time-only baseline (0.597) from `reports/noshow/final_test_metrics.json`. There are no patient-level risk scores.
 - **Forecasts are 2025 historical backtests**, not forecasts of future demand.
 - **Potential no-show billing (K25) is an estimate**, not confirmed lost revenue.
 - **Satisfaction covers survey respondents only.** The response rate (K27) limits how representative it is.
@@ -221,6 +225,7 @@ Sources read by the page: `sql/data_quality_checks.csv`, `sql/sql_run_summary.js
 | 7 | Forecast Accuracy (2025 backtest, built) | `forecasting/final_test_metrics.json`, `forecasting/model_comparison_test.csv`, `forecasting/metrics_by_series_test.csv`, `forecasting/metrics_by_horizon_test.csv`, `forecasting/forecasts_selected_test.csv` |
 | 8 | Data Quality & Methodology (built) | `sql/data_quality_checks.csv`, `sql/sql_run_summary.json`, `sql/overall_kpis.csv`, `noshow/final_test_metrics.json`, `forecasting/final_test_metrics.json` |
 | All | Sidebar data-status card (app shell, every page) | `sql/data_quality_checks.csv` |
+| – | Home (welcome page, no figures) | None of its own; only the sidebar's shell source |
 
 ## 8. Testing
 
@@ -235,7 +240,8 @@ The tests cover:
 - that every registered source loads from the committed reports without changing them
 - formatting edge cases
 - the chart theme, including title wrapping, the room kept above wrapped titles and legends, and the vertical toolbar
-- a headless run of the landing page with Streamlit's `AppTest`
+- a headless run of the About page (the former landing page) with Streamlit's `AppTest`
+- Home and the navigation (`test_dashboard_home.py`): Home is the default page and runs with no errors or warnings; the agreed wording, one page title and a visible disclaimer; every button and card link opens its section; no KPI cards, charts, metrics or tables, and no number other than the reporting year; only the sidebar's shell source is read; five local images, each with alt text and a credit; the About page is hidden from the navigation but linked from the sidebar; the navigation lists Home and then the eight numbered sections
 - the sidebar data-status card: its counts equal the check file read independently, a failed check is shown as failed, contradictory or incomplete results are refused, and the headless app run shows the recorded counts with no invented update date
 - the shared card options: a highlighted card needs an accent colour, and only the documented hero layouts are accepted
 - source boundaries (Sections 2–8): each page's source-boundary test allows exactly the page's own sources plus the sidebar's shell source (`data.SHELL_SOURCE_KEYS`); for Sections 5 and 8 that file is already one of the page's own sources
@@ -300,12 +306,12 @@ The tests cover:
   - every provenance, workflow, tool and limitation fact appears in the file it is quoted from; every number in the page text traces back to a source
   - no realism, representativeness, "every issue" or real-hospital claims unless negated; tests, checks, model evaluation and backtesting distinguished; Module 6 only described as experimental and not shown
   - a missing source, column or field, an invalid or disagreeing pass flag, totals that do not match, a missing or mislabelled check, row counts that contradict a passed check, a bad hash record or a missing limitation figure stops the page with no success message; a consistent failed check is shown as failed
-  - the page reads exactly its five registered sources; the landing page lists eight built sections with no Planned badge, and each section's listed sources, together with the sidebar's shell source, equal the files its page loads
+  - the page reads exactly its five registered sources; the About page lists eight built sections with no Planned badge, and each section's listed sources, together with the sidebar's shell source, equal the files its page loads
 
 ## 9. Current limitations
 
-- The landing page and all eight sections exist. Section 8 quotes provenance facts instead of loading them, because the data layer reads only `reports/`; it does not re-hash the raw files.
+- Home, the About page and all eight sections exist. Section 8 quotes provenance facts instead of loading them, because the data layer reads only `reports/`; it does not re-hash the raw files.
 - The theme applies only when the app is launched from the repository root.
-- The app has been checked headlessly (Streamlit `AppTest` and an HTTP check of a local server) and in Chrome. In the final review every page was checked in Chrome at the real window width of about 661 px (the window could not be resized), and at 375, 800 and 1440 px by loading the page in a frame of exactly that width inside the same window (1440 px scaled down to fit). The frame checks are layout checks, not a resized browser window or a real phone. In each, a script compared every chart's text with its chart's edges, the toolbar with the title, and the page width with the frame; the alternative views (measures, rate bases, breakdowns, subgroups and forecast levels) were checked at 375 px. On Forecast Accuracy the network actual and forecast lines lie close together on most days, so the forecast-minus-actual bars below them carry the differences. At narrow widths daily date labels rotate, and wide tables scroll sideways inside their own frame. Other browsers and real mobile devices have not been checked.
+- The app has been checked headlessly (Streamlit `AppTest` and an HTTP check of a local server) and in Chrome. In the final review every page was checked in Chrome at the real window width of about 661 px (the window could not be resized), and at 375, 800 and 1440 px by loading the page in a frame of exactly that width inside the same window (1440 px scaled down to fit). The frame checks are layout checks, not a resized browser window or a real phone. In each, a script compared every chart's text with its chart's edges, the toolbar with the title, and the page width with the frame; the alternative views (measures, rate bases, breakdowns, subgroups and forecast levels) were checked at 375 px. On Forecast Accuracy the network actual and forecast lines lie close together on most days, so the forecast-minus-actual bars below them carry the differences. At narrow widths daily date labels rotate, and wide tables scroll sideways inside their own frame. Other browsers and real mobile devices have not been checked. Home was added later and checked in headless Chrome at 1920, 1440, 1280, 800 and 375 px viewport widths (emulated, not a real phone): no sideways scrolling, clipped text or overlaps, images loaded, the four cards four across at 1280 px and wider and one per row at 800 and 375 px (where the photo moves above the text), and each button opening its section when clicked.
 - On the doctor chart, doctors with nearly equal values overlap; the hover and the table view show each one.
 - Deployment has not been decided. The app runs locally only.

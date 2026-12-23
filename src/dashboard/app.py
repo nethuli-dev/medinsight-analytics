@@ -1,10 +1,13 @@
-"""MedInsight Analytics: executive dashboard (Streamlit). Entry point: navigation and the landing page.
+"""MedInsight Analytics: executive dashboard (Streamlit). Entry point: navigation, the sidebar and the About page.
 
 Run from the repository root, so Streamlit finds .streamlit/config.toml:
     venv/bin/streamlit run src/dashboard/app.py
 
 A presentation layer alongside the Power BI report (Module 8). It reads only the committed outputs in
 reports/ and never recalculates or invents figures. All appointment data is SYNTHETIC.
+
+Home (views/home.py) is the default page: a welcome page with no figures. The overview below, which explains
+how the dashboard works and checks every source, is the hidden "About this dashboard" page (views/about.py).
 """
 
 from __future__ import annotations
@@ -69,6 +72,8 @@ BUILT_PAGES = {"Executive Summary": "views/executive_summary.py",
                "No-Show Prediction": "views/noshow_prediction.py",
                "Forecast Accuracy": "views/forecast_accuracy.py",
                "Data Quality & Methodology": "views/data_quality_methodology.py"}
+HOME_PAGE = "views/home.py"
+ABOUT_PAGE = "views/about.py"
 
 
 def section_cards() -> str:
@@ -178,6 +183,8 @@ def sidebar() -> None:
         st.html(ui.status_card(data_status()))
         st.page_link(BUILT_PAGES["Data Quality & Methodology"], label="View data quality checks",
                      icon=":material/fact_check:")
+        html(ui.about_card())
+        st.page_link(ABOUT_PAGE, label="About this dashboard", icon=":material/info:")
         html(f'<p style="color:{charts.TEXT_SUBTLE};font-size:0.8rem;line-height:1.5;margin:0.75rem 0 0">'
              "Executive dashboard. All data is synthetic.</p>")
         planned = [(number, title) for number, (title, _, _) in enumerate(PLANNED_SECTIONS, start=1)
@@ -194,7 +201,9 @@ def main() -> None:
     ui.apply_style()
     st.logo(LOGO_SVG, size="large", icon_image=ICON_SVG)
     page = st.navigation({
-        "Home": [st.Page(overview, title="Overview", icon=":material/dashboard:", default=True)],
+        "Home": [st.Page(HOME_PAGE, title="Home", icon=":material/home:", default=True),
+                 st.Page(ABOUT_PAGE, title="About this dashboard", icon=":material/info:", url_path="about",
+                         visibility="hidden")],
         "Analysis": [st.Page(BUILT_PAGES["Executive Summary"], title="1 · Executive Summary",
                              icon=":material/insights:", url_path="executive-summary"),
                      st.Page(BUILT_PAGES["Operations & Capacity"], title="2 · Operations & Capacity",
@@ -216,4 +225,6 @@ def main() -> None:
     page.run()
 
 
-main()
+# Streamlit runs this file as the main script; views/about.py imports it only for overview().
+if __name__ == "__main__":
+    main()

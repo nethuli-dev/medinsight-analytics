@@ -206,6 +206,15 @@ CSS = f"""
   .mi-status-row + .mi-status-row {{ margin-top: 0.2rem; }}
   .mi-dot {{ width: 8px; height: 8px; border-radius: 50%; flex: none; }}
   .mi-status-note {{ color: {charts.TEXT_SUBTLE}; font-size: 0.78rem; line-height: 1.45; margin-top: 0.5rem; }}
+  .mi-about {{ background: {charts.CARD_BG}; border: 1px solid {charts.BORDER}; border-radius: 0.85rem;
+               padding: 0.85rem 0.95rem; margin-top: 0.5rem; }}
+  .mi-about-title {{ display: flex; align-items: center; gap: 0.45rem; color: {charts.TEXT}; font-size: 0.88rem;
+                     font-weight: 650; margin-bottom: 0.4rem; }}
+  .mi-about-title svg {{ width: 17px; height: 17px; color: {charts.ELECTRIC_BLUE}; flex: none; }}
+  .mi-about p {{ color: {charts.TEXT_MUTED}; font-size: 0.83rem; line-height: 1.45; margin: 0 0 0.55rem; }}
+  .mi-about-badge {{ display: inline-block; background: rgba(111, 92, 242, 0.22); border: 1px solid rgba(111, 92, 242, 0.6);
+                     color: {charts.TEXT}; border-radius: 999px; font-size: 0.75rem; font-weight: 600; padding: 0.15rem 0.6rem; }}
+  [data-testid="stSidebar"] [data-testid="stElementContainer"]:has(.mi-about) {{ margin-bottom: 0.35rem; }}
 </style>
 """
 
@@ -239,6 +248,12 @@ ICONS = {
     "database": '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
     "file": '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13l2 2 4-4"/>',
     "grid": '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/>',
+    # Home page and sidebar
+    "stethoscope": '<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+    "hospital": '<path d="M4 21V7l8-4 8 4v14"/><path d="M2 21h20M10 21v-4h4v4M12 7.5v5M9.5 10h5"/>',
+    "bars": '<path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16V5"/>',
+    "bulb": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
 }
 
 
@@ -381,3 +396,13 @@ def status_card(status: dict | None) -> str:
                    f"<span>{escape(text)}</span></div>" for colour, text in rows)
     return (f'<div class="mi-status"><div class="mi-status-title">Data status</div>{body}'
             '<div class="mi-status-note">Synthetic data from the committed Module 7 run; not live.</div></div>')
+
+
+ABOUT_TEXT = "Synthetic data for analytical demonstration."
+
+
+def about_card() -> str:
+    """The sidebar's About This Project panel: what the data is, stated plainly, on every page."""
+    return (f'<div class="mi-about"><div class="mi-about-title">{icon("info")}<span>About This Project</span></div>'
+            f"<p>{escape(ABOUT_TEXT)}</p>"
+            '<span class="mi-about-badge">Not a live system</span></div>')

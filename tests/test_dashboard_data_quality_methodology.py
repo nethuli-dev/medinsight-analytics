@@ -447,10 +447,13 @@ class DataQualityFailureTests(unittest.TestCase):
 
 # ------------------------------------------------------------------------------------ landing page
 class LandingPageTests(unittest.TestCase):
+    """The former landing page, now the hidden "About this dashboard" page (Home is the default page)."""
+
     @classmethod
     def setUpClass(cls):
         from streamlit.testing.v1 import AppTest
         cls.app = AppTest.from_file(str(APP), default_timeout=90).run()
+        cls.app.switch_page("views/about.py").run()
         cls.raw = " ".join(m.value for m in cls.app.markdown)
 
     def test_all_eight_sections_are_built_and_navigable(self):
